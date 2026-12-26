@@ -1,0 +1,500 @@
+{
+  "checks": [
+    "Hebrew default, local font, unchanged coordinates, GPU brightness only changes on playable bases, selection brighter and steady",
+    "Measured a smooth shared cycle near one second",
+    "Keyboard announcement, English switch and persistence, language changes preserve state and projection",
+    "HUD, help, settings, restart, labels and tooltips in Hebrew at ten viewport sizes",
+    "Locked pointer, wheel and keyboard, warning layout and pulse reset after starting over",
+    "Hebrew draw result using a test-only one-turn draw limit",
+    "Localized no-script fallback and startup failure with WebGL unavailable"
+  ],
+  "viewportSizes": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "fonts": [
+    {
+      "familyName": "Heebo",
+      "postScriptName": "Heebo-Black",
+      "isCustomFont": true,
+      "glyphCount": 11
+    }
+  ],
+  "opening": [
+    {
+      "square": 1,
+      "bright": 227,
+      "dim": 227,
+      "delta": 0
+    },
+    {
+      "square": 3,
+      "bright": 232,
+      "dim": 232,
+      "delta": 0
+    },
+    {
+      "square": 5,
+      "bright": 238,
+      "dim": 238,
+      "delta": 0
+    },
+    {
+      "square": 7,
+      "bright": 250,
+      "dim": 250,
+      "delta": 0
+    },
+    {
+      "square": 8,
+      "bright": 232,
+      "dim": 232,
+      "delta": 0
+    },
+    {
+      "square": 10,
+      "bright": 233,
+      "dim": 233,
+      "delta": 0
+    },
+    {
+      "square": 12,
+      "bright": 233,
+      "dim": 233,
+      "delta": 0
+    },
+    {
+      "square": 14,
+      "bright": 244,
+      "dim": 244,
+      "delta": 0
+    },
+    {
+      "square": 17,
+      "bright": 219,
+      "dim": 219,
+      "delta": 0
+    },
+    {
+      "square": 19,
+      "bright": 222,
+      "dim": 222,
+      "delta": 0
+    },
+    {
+      "square": 21,
+      "bright": 228,
+      "dim": 228,
+      "delta": 0
+    },
+    {
+      "square": 23,
+      "bright": 240,
+      "dim": 240,
+      "delta": 0
+    },
+    {
+      "square": 40,
+      "bright": 383,
+      "dim": 295,
+      "delta": 88
+    },
+    {
+      "square": 42,
+      "bright": 380,
+      "dim": 294,
+      "delta": 86
+    },
+    {
+      "square": 44,
+      "bright": 387,
+      "dim": 300,
+      "delta": 87
+    },
+    {
+      "square": 46,
+      "bright": 393,
+      "dim": 307,
+      "delta": 86
+    },
+    {
+      "square": 49,
+      "bright": 297,
+      "dim": 297,
+      "delta": 0
+    },
+    {
+      "square": 51,
+      "bright": 299,
+      "dim": 299,
+      "delta": 0
+    },
+    {
+      "square": 53,
+      "bright": 305,
+      "dim": 305,
+      "delta": 0
+    },
+    {
+      "square": 55,
+      "bright": 354,
+      "dim": 354,
+      "delta": 0
+    },
+    {
+      "square": 56,
+      "bright": 274,
+      "dim": 274,
+      "delta": 0
+    },
+    {
+      "square": 58,
+      "bright": 272,
+      "dim": 272,
+      "delta": 0
+    },
+    {
+      "square": 60,
+      "bright": 274,
+      "dim": 274,
+      "delta": 0
+    },
+    {
+      "square": 62,
+      "bright": 285,
+      "dim": 285,
+      "delta": 0
+    }
+  ],
+  "selected": [
+    {
+      "square": 1,
+      "bright": 227,
+      "dim": 227,
+      "delta": 0
+    },
+    {
+      "square": 3,
+      "bright": 232,
+      "dim": 232,
+      "delta": 0
+    },
+    {
+      "square": 5,
+      "bright": 238,
+      "dim": 238,
+      "delta": 0
+    },
+    {
+      "square": 7,
+      "bright": 250,
+      "dim": 250,
+      "delta": 0
+    },
+    {
+      "square": 8,
+      "bright": 232,
+      "dim": 232,
+      "delta": 0
+    },
+    {
+      "square": 10,
+      "bright": 233,
+      "dim": 233,
+      "delta": 0
+    },
+    {
+      "square": 12,
+      "bright": 233,
+      "dim": 233,
+      "delta": 0
+    },
+    {
+      "square": 14,
+      "bright": 244,
+      "dim": 244,
+      "delta": 0
+    },
+    {
+      "square": 17,
+      "bright": 219,
+      "dim": 219,
+      "delta": 0
+    },
+    {
+      "square": 19,
+      "bright": 222,
+      "dim": 222,
+      "delta": 0
+    },
+    {
+      "square": 21,
+      "bright": 228,
+      "dim": 228,
+      "delta": 0
+    },
+    {
+      "square": 23,
+      "bright": 240,
+      "dim": 240,
+      "delta": 0
+    },
+    {
+      "square": 40,
+      "bright": 383,
+      "dim": 295,
+      "delta": 88
+    },
+    {
+      "square": 42,
+      "bright": 439,
+      "dim": 439,
+      "delta": 0
+    },
+    {
+      "square": 44,
+      "bright": 387,
+      "dim": 300,
+      "delta": 87
+    },
+    {
+      "square": 46,
+      "bright": 393,
+      "dim": 307,
+      "delta": 86
+    },
+    {
+      "square": 49,
+      "bright": 297,
+      "dim": 297,
+      "delta": 0
+    },
+    {
+      "square": 51,
+      "bright": 299,
+      "dim": 299,
+      "delta": 0
+    },
+    {
+      "square": 53,
+      "bright": 305,
+      "dim": 305,
+      "delta": 0
+    },
+    {
+      "square": 55,
+      "bright": 354,
+      "dim": 354,
+      "delta": 0
+    },
+    {
+      "square": 56,
+      "bright": 274,
+      "dim": 274,
+      "delta": 0
+    },
+    {
+      "square": 58,
+      "bright": 272,
+      "dim": 272,
+      "delta": 0
+    },
+    {
+      "square": 60,
+      "bright": 274,
+      "dim": 274,
+      "delta": 0
+    },
+    {
+      "square": 62,
+      "bright": 285,
+      "dim": 285,
+      "delta": 0
+    }
+  ],
+  "period": 999.3999999761581,
+  "amber": [
+    {
+      "square": 1,
+      "bright": 227,
+      "dim": 227,
+      "delta": 0
+    },
+    {
+      "square": 3,
+      "bright": 232,
+      "dim": 232,
+      "delta": 0
+    },
+    {
+      "square": 5,
+      "bright": 238,
+      "dim": 238,
+      "delta": 0
+    },
+    {
+      "square": 7,
+      "bright": 250,
+      "dim": 250,
+      "delta": 0
+    },
+    {
+      "square": 8,
+      "bright": 232,
+      "dim": 232,
+      "delta": 0
+    },
+    {
+      "square": 10,
+      "bright": 233,
+      "dim": 233,
+      "delta": 0
+    },
+    {
+      "square": 12,
+      "bright": 233,
+      "dim": 233,
+      "delta": 0
+    },
+    {
+      "square": 14,
+      "bright": 244,
+      "dim": 244,
+      "delta": 0
+    },
+    {
+      "square": 17,
+      "bright": 299,
+      "dim": 220,
+      "delta": 79
+    },
+    {
+      "square": 19,
+      "bright": 300,
+      "dim": 223,
+      "delta": 77
+    },
+    {
+      "square": 21,
+      "bright": 305,
+      "dim": 229,
+      "delta": 76
+    },
+    {
+      "square": 23,
+      "bright": 319,
+      "dim": 242,
+      "delta": 77
+    },
+    {
+      "square": 35,
+      "bright": 291,
+      "dim": 291,
+      "delta": 0
+    },
+    {
+      "square": 40,
+      "bright": 293,
+      "dim": 293,
+      "delta": 0
+    },
+    {
+      "square": 44,
+      "bright": 298,
+      "dim": 298,
+      "delta": 0
+    },
+    {
+      "square": 46,
+      "bright": 306,
+      "dim": 306,
+      "delta": 0
+    },
+    {
+      "square": 49,
+      "bright": 297,
+      "dim": 297,
+      "delta": 0
+    },
+    {
+      "square": 51,
+      "bright": 299,
+      "dim": 299,
+      "delta": 0
+    },
+    {
+      "square": 53,
+      "bright": 305,
+      "dim": 305,
+      "delta": 0
+    },
+    {
+      "square": 55,
+      "bright": 354,
+      "dim": 354,
+      "delta": 0
+    },
+    {
+      "square": 56,
+      "bright": 274,
+      "dim": 274,
+      "delta": 0
+    },
+    {
+      "square": 58,
+      "bright": 272,
+      "dim": 272,
+      "delta": 0
+    },
+    {
+      "square": 60,
+      "bright": 274,
+      "dim": 274,
+      "delta": 0
+    },
+    {
+      "square": 62,
+      "bright": 285,
+      "dim": 285,
+      "delta": 0
+    }
+  ]
+}

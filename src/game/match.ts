@@ -14,7 +14,7 @@ export type Speed = 'cinematic' | 'fast' | 'reduced'
 
 const durations = {
   MOVE_ANIMATION: 660,
-  CAPTURE_ANIMATION: 1490,
+  CAPTURE_ANIMATION: 1980,
   BURN_ANIMATION: 1630,
   PROMOTION_ANIMATION: 650,
 }

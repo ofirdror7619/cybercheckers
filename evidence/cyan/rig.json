@@ -1,0 +1,49 @@
+{
+  "guards": 12,
+  "geometries": 1,
+  "materials": 1,
+  "rigs": 12,
+  "influences": 1,
+  "boneTextures": 0,
+  "triangles": 10812,
+  "vertices": 14058,
+  "runs": [
+    {
+      "king": false,
+      "poses": 402,
+      "gripError": 9.214521216577247e-8,
+      "closestHead": 0.10787106827519465,
+      "closestHaft": 0.007452055200660092,
+      "minSpacing": 0.10499997846543607,
+      "maxSpacing": 0.2190000463524493,
+      "maxStretch": 1.1344540716490645,
+      "maxStep": 0.02345642330936753,
+      "impactDistance": 0.08026890222074336,
+      "impactHeight": 0.8680482528209686,
+      "closestSample": {
+        "phase": "strike",
+        "t": 0.77,
+        "j": 8
+      }
+    },
+    {
+      "king": true,
+      "poses": 402,
+      "gripError": 7.815025068550337e-8,
+      "closestHead": 0.06498748161932738,
+      "closestHaft": 0.0021483232233029254,
+      "closestCrown": 0.02886045750023552,
+      "minSpacing": 0.09051721846987393,
+      "maxSpacing": 0.18879314534253377,
+      "maxStretch": 1.1344540716490645,
+      "maxStep": 0.02345642330936753,
+      "impactDistance": 0.023267842409537123,
+      "impactHeight": 0.9537436475729942,
+      "closestSample": {
+        "phase": "strike",
+        "t": 0.77,
+        "j": 8
+      }
+    }
+  ]
+}

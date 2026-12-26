@@ -1,6 +1,7 @@
 import { initializeLanguage, t } from './i18n/index.ts'
 import { Match } from './game/match.ts'
 import { Renderer } from './view/renderer.ts'
+import { loadWarrior } from './view/warrior-skin.ts'
 import { Sound } from './audio.ts'
 import { controls } from './input.ts'
 import { element, HUD } from './ui.ts'
@@ -44,6 +45,7 @@ function start() {
   let lostTimeout: ReturnType<typeof setTimeout>
   view.engine.onContextLostObservable.add(() => {
     recovering = true
+    view.combat.restore()
     game.finish()
     error(t.restoring)
     lostTimeout = setTimeout(() => error(t.lost), 10000)
@@ -89,6 +91,14 @@ function start() {
         loading.hidden = true
       }
     } catch (e) {
+      if (game.action) {
+        // The planned result already exists. Recover a failed visual frame once,
+        // even when the failure occurred halfway through the camera move.
+        console.warn('Interrupted animation', e)
+        view.combat.restore()
+        game.finish()
+        return
+      }
       view.engine.stopRenderLoop()
       game.finish()
       error(t.stopped, e)
@@ -105,8 +115,6 @@ function start() {
     view.dispose()
   })
 }
-try {
-  start()
-} catch (e) {
-  error(t.failed, e)
-}
+void loadWarrior()
+  .then(start)
+  .catch((e) => error(t.failed, e))

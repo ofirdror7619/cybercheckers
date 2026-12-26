@@ -13,9 +13,7 @@ const pass = (note) => {
 }
 const shot = (name) => p.screenshot({ path: 'evidence/' + name + '.png' })
 const frame = () =>
-  p.evaluate(
-    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
-  )
+  p.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 const size = async (width, height) => {
   await p.setViewportSize({ width, height })
   await frame()
@@ -87,90 +85,68 @@ async function layout() {
   assert.deepEqual(result, [], JSON.stringify(p.viewportSize()) + ' ' + JSON.stringify(result))
 }
 
-// Pause immediately after an unmodified render. Sample a small patch on the near edge
-// of each band in WebGL before the browser discards its back buffer.
-async function sample(peak, name) {
-  const result = await p.evaluate(
-    (peak) =>
-      new Promise((resolve, reject) => {
-        const { game, view, ui } = arenaTest
-        const timeout = setTimeout(() => reject(Error('No pulse extremum')), 3600)
-        const hook = view.scene.onAfterRenderObservable.add(() => {
-          const level = view.director.playableBase.emissiveIntensity
-          if (peak ? level < 1.86 : level > 0.48) return
-          view.scene.onAfterRenderObservable.remove(hook)
-          clearTimeout(timeout)
-          const gl = document.querySelector('canvas').getContext('webgl2')
-          const samples = []
-          for (const [square, piece] of game.position.board.entries()) {
-            if (!piece) continue
-            const actor = view.director.actors.get(piece.id)
-            const [x, y] = view.project(square)
-            const j = square < 56 ? 8 : -8
-            const [nx, ny] = view.project(square + j)
-            const dx = Math.abs(view.project(square % 8 === 7 ? square - 1 : square + 1)[0] - x)
-            const px = Math.round(
-              x + (nx - x) * 0.34 * Math.sign(j) - 5 + (square === 55 ? dx * 0.23 : 0),
-            )
-            const py = Math.round(
-              y + (ny - y) * (square === 55 ? 0.25 : 0.34) * Math.sign(j) - dx * 0.044,
-            )
-            const bytes = new Uint8Array(10 * 16 * 4)
-            gl.readPixels(
-              px,
-              gl.drawingBufferHeight - py - 8,
-              10,
-              16,
-              gl.RGBA,
-              gl.UNSIGNED_BYTE,
-              bytes,
-            )
-            let sum = 0
-            for (let c = 0; c < bytes.length; c += 4) sum += bytes[c] + bytes[c + 1] + bytes[c + 2]
-            samples.push({
-              square,
-              material: actor.plinth.material.name,
-              intensity: actor.plinth.material.emissiveIntensity,
-              rgb: Math.round(sum / 160),
-            })
-          }
-          Object.defineProperty(ui, 'paused', { configurable: true, value: true })
-          resolve({ time: performance.now(), samples })
-        })
-      }),
-    peak,
-  )
-  if (name) await shot(name)
-  await p.evaluate(() => {
-    delete arenaTest.ui.paused
-  })
-  return result.samples
-}
-async function comparePulse(selected = null, screenshots = true) {
+// Read the visible front arcs in two real frames. Sampling both tracks
+// detects motion even if average brightness stays constant.
+async function compareRings(selected = null) {
   const [position] = await state()
-  const high = await sample(
-    true,
-    screenshots ? (selected === null ? 'pulse-bright' : 'selected') : null,
-  )
-  const low = await sample(false, screenshots && selected === null ? 'pulse-dim' : null)
-  const legalSquares = position.board.flatMap((_, i) => (legal(position, i).length ? [i] : []))
-  const pixels = []
-
-  high.forEach((h, i) => {
-    const l = low[i]
-    const delta = h.rgb - l.rgb
-    const playable = legalSquares.includes(h.square) && h.square !== selected
-    pixels.push({ square: h.square, bright: h.rgb, dim: l.rgb, delta })
-    if (playable) {
-      assert(h.intensity - l.intensity > 1.3)
-      assert(delta > 15, 'No visible change on ' + h.square + ' ' + delta)
-    } else {
-      assert.equal(h.intensity, l.intensity)
-      assert(Math.abs(delta) < 6, 'Unexpected change on ' + h.square + ' ' + delta)
-      if (h.square === selected) assert(h.intensity > 1.87)
-    }
+  const samples = await p.evaluate(async () => {
+    const { view, game } = arenaTest
+    const gl = document.querySelector('canvas').getContext('webgl2')
+    const w = gl.drawingBufferWidth,
+      h = gl.drawingBufferHeight
+    const bytes = new Uint8Array(w * h * 4)
+    const viewport = view.camera.viewport.toGlobal(w, h)
+    const read = () =>
+      new Promise((resolve,reject) => {
+        const timeout = setTimeout(() => reject(Error("No ring samples")), 3000)
+        view.scene.onAfterRenderObservable.addOnce(() => {
+          gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, bytes)
+          const matrix = view.scene.getTransformMatrix()
+          const pixels = {}
+          game.position.board.forEach((piece, i) => {
+            if (!piece) return
+            const origin = view.director.actors.get(piece.id).plinth.position
+            const arc = (pixels[i] = [])
+            for (const radius of [0.291, 0.356, 0.369]) {
+              for (let j = -26; j <= 26; j++) {
+                const point = new origin.constructor(
+                  origin.x + radius * Math.sin(j / 25),
+                  0.076,
+                  origin.z - radius * Math.cos(j / 25),
+                )
+                const screen = origin.constructor.Project(
+                  point,
+                  matrix.constructor.IdentityReadOnly,
+                  matrix,
+                  viewport,
+                )
+                const at = 4 * ((h - 1 - Math.floor(screen.y)) * w + Math.floor(screen.x))
+                arc.push(bytes[at] + bytes[at + 1] + bytes[at + 2])
+              }
+            }
+          })
+          clearTimeout(timeout)
+          resolve(pixels)
+        })
+      })
+    const first = await read()
+    await new Promise((resolve) => setTimeout(resolve, 460))
+    const second = await read()
+    return Object.entries(first).map(([i, arc]) => ({
+      square: Number(i),
+      change: Math.round(arc.reduce((sum, v, j) => sum + Math.abs(v - second[i][j]), 0) / arc.length),
+    }))
   })
-  return pixels
+  assert.equal(samples.length, 24)
+  for (const { square, change } of samples) {
+    const active = legal(position, square).length > 0
+    assert(
+      active ? change > 18 : change < 6,
+      'Unexpected motion on ' + square + ' (delta ' + change + ')',
+    )
+  }
+  assert.equal((await state())[1], selected)
+  return samples
 }
 
 const report = { checks, viewportSizes }
@@ -194,45 +170,19 @@ try {
   await p.selectOption('#speed', 'reduced')
   await p.click('#done')
   await frame()
-  report.opening = await comparePulse()
+  report.opening = await compareRings()
   await click(42)
   await frame()
-  report.selected = await comparePulse(42)
-  assert(
-    report.selected.find((x) => x.square === 42).bright >
-      report.opening.find((x) => x.square === 42).bright,
-  )
+  report.selected = await compareRings(42)
   await press('Escape')
   pass(
-    'Hebrew default, local font, unchanged coordinates, GPU brightness only changes on playable bases, selection brighter and steady',
+    'Hebrew default, local font, unchanged coordinates, only playable rings rotate, including selection',
   )
-  report.period = await p.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const { view } = arenaTest
-        let last = view.director.actors.get(42).plinth.material.emissiveIntensity,
-          first = 0
-        const hook = view.scene.onAfterRenderObservable.add(() => {
-          const level = view.director.actors.get(42).plinth.material.emissiveIntensity
-          if (last < 1.1 && level >= 1.1) {
-            if (first) {
-              view.scene.onAfterRenderObservable.remove(hook)
-              resolve(performance.now() - first)
-            } else first = performance.now()
-          }
-          last = level
-        })
-      }),
-  )
-  assert(Math.abs(report.period - 1000) < 80)
-  pass('Measured a smooth shared cycle near one second')
   await p.locator('canvas').focus()
   await press('Enter')
   const announcement = await p.textContent('#sr')
   assert(
-    announcement.includes(he.man.Cyan) &&
-      announcement.includes('C3') &&
-      announcement.includes('D4'),
+    announcement.includes(he.man.Cyan) && announcement.includes('C3') && announcement.includes('D4'),
   )
   const before = await state()
   await p.click('#settings')
@@ -274,9 +224,9 @@ try {
     assert(await p.isDisabled('#reset'))
     await layout()
     if (w === 390) {
-      await p.locator('#rotate').evaluate((button) =>
-        Promise.all(button.getAnimations().map((animation) => animation.finished)),
-      )
+      await p
+        .locator('#rotate')
+        .evaluate((button) => Promise.all(button.getAnimations().map((animation) => animation.finished)))
       await shot('mobile-rotate')
     }
     await p.click('#rotate')
@@ -347,12 +297,12 @@ try {
   await p.click('#settings')
   await p.selectOption('#speed', 'reduced')
   await p.click('#done')
-  await comparePulse(null, false)
+  await compareRings()
   await click(42)
   await click(35)
   await ready()
-  report.amber = await comparePulse(null, false)
-  pass('Locked pointer, wheel and keyboard, warning layout and pulse reset after starting over')
+  report.amber = await compareRings()
+  pass('Locked pointer, wheel and keyboard, warning layout and ring reset after starting over')
 
   await p.evaluate(() => {
     arenaTest.game.drawLimit = 1

@@ -1,8 +1,25 @@
 # CYBERCHECKERS — Game Specification
 
-## Current iteration — gameplay first
+## Unified warriors and battle-worn arena
 
-This iteration implements Ofir and Adam’s custom rules, including free path choice and end-of-turn promotion. Preserve Hebrew localization, the board, environment, models, effects and overall layout. Defer new factions, art assets, textures, cinematic changes and UI redesign to a separately approved phase.
+Ofir verified the gameplay baseline at `5e94847`. Protect all rules below, board coordinates, strategic view, controls, Hebrew localization and playable indicators. Ofir approved the [warrior design sheet](reference/warrior-reference.png) for character geometry, armor, materials, hammer and combat, and the [battle-worn arena](reference/board-reference.png) for concrete, surface damage and atmosphere. Use Blender, Babylon.js and zero-cost local tools. No paid assets or services.
+
+- Build a human silhouette with layered blue and gunmetal plates, articulated joints, an angular visor, worn surfaces and a two-handed mechanical hammer. Aim for about 1.1–1.3 squares in height, 0.55–0.65 across the shoulders and 0.8 across the base. Preserve selection and landing visibility with all 24 warriors present.
+- Both armies use one mesh, one armor and hammer construction, the same 16-joint skeleton layout and identical motion. Each warrior has independent animation state. Share the texture maps and vary only paint and light palettes. Cyan has worn blue gunmetal with cyan lighting. Amber has worn orange gunmetal with amber lighting. Match each circular base to its army. Use portraits rendered from the same model and preserve the card dimensions, typography, Hebrew labels and counters.
+- A king of either army uses the same armor with 115% body height, 125% hammer size and the existing crown. Apply growth only when the engine orders final-square promotion.
+- At normal speed a capture lasts 1.98 seconds. Plant and flex the legs, wind up from the hips, follow with the torso, sweep the hammer with both hands and trail its head. At contact synchronize the metallic strike, sparks, burst, gentle camera impulse and brief held pose. Let the defender fall in the direction of the blow, then clear it. Recover and land on the planned square. Keep combat child-friendly.
+- Enable **מצלמת קרב קולנועית** by default and remember the choice in local storage. Ease a dedicated camera toward the pair and back. Keep the player's orbit, tilt, zoom and rotation lock intact. Use shallower camera moves on successive jumps and at fast speed. Turning the camera off keeps the animations, effects, sounds and rules. Reduced motion also keeps the board camera.
+- Keep the legal action locked during playback. Only the match can commit it. On interruption, restore the strategic view and either reconcile to the planned result or honor an explicit restart. A camera failure must never strand a turn.
+- Keep Cyan at the bottom and Amber at the top by default. Preserve the manual camera controls and the independent cinematic view. Never transform logical board coordinates to implement rotation.
+- Preserve arena architecture, square dimensions and interface. Industrial concrete uses varied fissures, chipped corners, shallow baked craters, dust, discoloration and soot. Worn steel rails, exposed ties, small stones and vents support the setting. Use controlled faction lighting, contact shadows and restrained perimeter haze. Keep some slabs relatively intact. Maintain clear contrast, markers and the uninterrupted picking plane.
+
+### Match damage
+
+- Separate permanent board wear from match damage. The renderer observes the existing match plan and animation clock. No cosmetic state enters the rules engine.
+- The opponent hit starts the spark burst at 60% of the jump. Continuing jumps have a high follow-through and leave the floor intact. On a final jump a low follow-through brings the hammer shoe down at 73.6%. Verify the actual contact vertex against the board plane before emitting concrete dust, small chips and a persistent mark. Never stamp the board for an airborne hit.
+- A burn leaves soot at the penalty square, including when the penalty falls on a different warrior. Retain the existing fire and let the residual smoke and embers dissipate. Clear all match marks and residual particles at restart while keeping the original wear.
+- Batch permanent rubble and contact shadows. Use a single 24-slot decal mesh, shared texture atlases and fixed-capacity particle pools. Each eliminated warrior can leave at most one mark. Keep all decorative surfaces unpickable.
+- Check both factions in Chrome, including kings, edges, interruptions, choice during chains and a full restart. Compare the opening and a heavily damaged late game at 1080p against the approved gameplay baseline. Review the [browser recordings and results](docs/arena-review.md). Wait for Ofir’s explicit approval before adding features.
 
 **Review gate.** Ofir must explicitly approve this game before anyone presents it to Adam. A passing test suite or a local build does not grant that approval.
 

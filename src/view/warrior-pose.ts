@@ -1,0 +1,232 @@
+import { Bone } from '@babylonjs/core/Bones/bone'
+import type { Skeleton } from '@babylonjs/core/Bones/skeleton'
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector'
+import { bind } from './warrior-skin.ts'
+
+// Time, grip XYZ (mm), shaft pitch/roll, die twist, hand separation,
+// hip yaw, shoulder yaw, forward lean, compression, lateral and forward weight shift.
+const guard = [124, 557, 246, 0.23, 1.31, -0.36, 243, 0, 0, 0, 0, 0, 0]
+const strike = [
+  [0, ...guard],
+  [0.19, ...guard],
+  [0.32, 116, 527, 263, 0.18, 1.43, -0.22, 243, -0.49, -0.42, 0.15, 74, -34, -50],
+  [0.405, 87, 684, 280, 0.16, 1.07, -0.3, 212, -0.74, -1.06, -0.04, 56, -41, -54],
+  [0.46, 54, 812, 267, 0.16, 0.81, -0.34, 180, -0.69, -1.32, -0.12, 38, -42, -51],
+  [0.505, 45, 869, 277, 0.26, 0.72, -0.44, 162, -0.51, -1.22, -0.09, 32, -35, -40],
+  [0.541, 35, 848, 295, 0.8, 0.61, -0.85, 138, -0.15, -0.915, 0.02, 38, -22, -18],
+  [0.576, 35, 805, 296, 1.18, 0.328, -1.26, 119, 0.1, -0.456, 0.08, 54, -8, 3],
+  [0.6, 29, 752, 290, 1.34, 0.196, -1.54, 108, 0.29, -0.192, 0.095, 69, 9, 13],
+  [0.649, 29, 752, 290, 1.34, 0.196, -1.54, 108, 0.29, -0.192, 0.095, 69, 9, 13],
+  [0.696, -14, 728, 289, 1.51, -0.14, -1.64, 112, 0.6, 0.46, 0.2, 78, 32, 35],
+  [0.735, -29, 676, 259, 1.53, -0.15, -1.68, 125, 0.67, 0.82, 0.24, 81, 46, 31],
+  [0.786, 50, 595, 258, 1.19, 0.28, -1.18, 154, 0.39, 0.64, 0.19, 47, 35, 14],
+  [0.87, ...guard],
+  [1, ...guard],
+]
+
+// Monotone tangents keep the swing accelerating into the contact hold and avoid
+// overshooting it. Compute once outside the render loop.
+const tangents = strike.map((p, i) =>
+  p.map((y, k) => {
+    if (!i || i === strike.length - 1 || k === 0) return 0
+    const a = strike[i - 1],
+      b = strike[i + 1]
+    const entering = (y - a[k]) / (p[0] - a[0]),
+      leaving = (b[k] - y) / (b[0] - p[0])
+    return entering * leaving > 0 ? (2 * entering * leaving) / (entering + leaving) : 0
+  }),
+)
+const names = [
+  'spine',
+  'helmet',
+  'left upper arm',
+  'right upper arm',
+  'hammer',
+  'left leg',
+  'right leg',
+  'left forearm',
+  'right forearm',
+  'left glove',
+  'right glove',
+  'pelvis',
+  'left shin',
+  'right shin',
+  'left boot',
+  'right boot',
+]
+// The last jump drives the striking shoe into the floor. Intermediate
+// jumps keep the high follow-through, ready for the next opponent.
+// Pitch compensates for the longer haft. Both scales meet y=0 on the
+// same bevel vertex, checked against the entire head in the pose tests.
+export const floorTime = 0.736
+const downstroke = [0, -39, 623, 264, 1.564014, -0.04, -2.62, 115, 0.55, 0.19, 0.33, 120, 40, 31]
+const hip = bind[0][1]
+const height = 0.568
+const size = 1.085
+
+export class WarriorPose {
+  private axes = Vector3.Zero()
+  private origin = Vector3.Zero()
+  private elbow = Vector3.Zero()
+  private palm = Vector3.Zero()
+  private shoulder = Vector3.Zero()
+  private bend = Vector3.Zero()
+  private x = Vector3.Zero()
+  private y = Vector3.Zero()
+  private z = Vector3.Zero()
+  private q = Quaternion.Identity()
+  private rotation = Quaternion.Identity()
+  private grip = Array<number>(strike[0].length).fill(0)
+  private waist = Vector3.Zero()
+  private knee = Vector3.Zero()
+  private foot = Vector3.Zero()
+  private bones: Bone[]
+  constructor(rig: Skeleton, bones: Bone[]) {
+    this.bones = bones
+    bind.forEach(([x, y, z], i) => {
+      const parent = i !== 0 && i !== 5 && i !== 6 && i < 11
+      bones.push(
+        new Bone(
+          names[i],
+          rig,
+          parent ? bones[0] : null,
+          Matrix.Translation(x / 1000, (y - (parent ? hip : 0)) / 1000, z / 1000),
+        ),
+      )
+    })
+    bones[0].setScale(this.axes.setAll(size))
+    bones[11].setScale(this.axes.setAll(size))
+  }
+
+  breathe(shift: number) {
+    this.bones[0].position = this.axes.set(0, height + shift, 0)
+  }
+
+  // Orient the segment along local -Y, keeping its armored outside facing out.
+  private segment(i: number, start: Vector3, end: Vector3, length: number) {
+    const b = this.bones[i]
+    b.position = start
+    start.subtractToRef(end, this.y)
+    const scale = this.y.length() / length
+    this.y.normalize()
+    this.x.set(1, 0, 0)
+    Vector3.CrossToRef(this.x, this.y, this.z)
+    this.z.normalize()
+    Vector3.CrossToRef(this.y, this.z, this.x)
+    Quaternion.RotationQuaternionFromAxisToRef(this.x, this.y, this.z, this.q)
+    b.setRotationQuaternion(this.q)
+    b.setScale(this.axes.set(1, scale, 1))
+  }
+
+  private arm(s: number, spacing: number) {
+    const i = s < 0 ? 2 : 3
+    const palm = this.palm
+    palm.set(0, spacing, 0).rotateByQuaternionToRef(this.rotation, palm).addInPlace(this.origin)
+    const hand = this.bones[i + 7]
+    hand.position = palm
+    // Orient each glove around the axis independently of the striking faces.
+    this.y.set(0, 1, 0).rotateByQuaternionToRef(this.rotation, this.y)
+    this.x.set(1, -0.18 * s, -0.98 * s)
+    Vector3.CrossToRef(this.x, this.y, this.z)
+    this.z.normalize()
+    Vector3.CrossToRef(this.y, this.z, this.x)
+    Quaternion.RotationQuaternionFromAxisToRef(this.x, this.y, this.z, this.q)
+    hand.setRotationQuaternion(this.q)
+    palm.addInPlace(this.x.scaleInPlace(s * 0.094))
+    const shoulder = this.shoulder.set(s * 0.175, 0.266, 0)
+    // Two-link solution. The elbow pole stays outside the breastplate.
+    palm.subtractToRef(shoulder, this.y)
+    const d = this.y.length()
+    this.y.normalize()
+    const along = (d * d + 0.186 ** 2 - 0.218 ** 2) / (2 * d)
+    // Ease the last few degrees of extension instead of snapping to a straight elbow.
+    const reach = 0.186 ** 2 - along ** 2
+    const lift = Math.sqrt((reach + Math.hypot(reach, 0.002)) / 2)
+    this.bend.set(s * 0.92, -1, -0.18)
+    this.y.scaleToRef(Vector3.Dot(this.bend, this.y), this.x)
+    this.bend.subtractInPlace(this.x).normalize().scaleInPlace(lift)
+    this.y.scaleToRef(along, this.elbow)
+    this.elbow.addInPlace(shoulder).addInPlace(this.bend)
+    this.segment(i, shoulder, this.elbow, 0.186)
+    this.segment(i + 5, this.elbow, palm, 0.2)
+  }
+
+  private leg(s: number, stride: number) {
+    const g = this.grip
+    const hip = this.waist.set(s * 0.086, 0, s * 0.036)
+    Quaternion.RotationYawPitchRollToRef(g[8], 0, 0, this.q)
+    hip.rotateByQuaternionToRef(this.q, hip)
+    hip.addInPlaceFromFloats(g[12] * 0.001, height - g[11] * 0.001, g[13] * 0.001)
+    const k = s < 0 ? 0 : 1
+    const knee = this.knee.set(
+      s * (0.139 + g[11] * 0.00027) + g[12] * 0.00051,
+      0.329 - g[11] * 0.00053,
+      0.012 + s * 0.036 + g[11] * 0.00103 + s * stride * 0.101,
+    )
+    const foot = this.foot.set(
+      s * 0.17,
+      0.147 + Math.max(0, stride * s) * 0.047,
+      s * (0.036 + stride * 0.197),
+    )
+    this.link(5 + k, 12 + k, hip, knee)
+    this.link(12 + k, 14 + k, knee, foot)
+    this.bones[14 + k].position = foot
+    this.bones[14 + k].setRotation(this.axes.set(-stride * s * 0.17, g[8] * 0.11, 0))
+  }
+
+  private link(i: number, j: number, start: Vector3, end: Vector3) {
+    const a = bind[i],
+      b = bind[j]
+    this.x.set(b[0] - a[0], b[1] - a[1], b[2] - a[2])
+    end.subtractToRef(start, this.y)
+    const stretch = (this.y.length() * 1000) / this.x.length()
+    Quaternion.FromUnitVectorsToRef(this.x.normalize(), this.y.normalize(), this.q)
+    const bone = this.bones[i]
+    bone.position = start
+    bone.setRotationQuaternion(this.q)
+    bone.setScale(this.axes.set(1, stretch, 1))
+  }
+
+  pose(stride: number, t: number, ground: boolean) {
+    let j = 1
+    while (j < strike.length - 1 && t > strike[j][0]) j++
+    const a = strike[j - 1],
+      b = strike[j]
+    const u = Math.max(0, (t - a[0]) / (b[0] - a[0]))
+    const k = u * u * (3 - 2 * u)
+    const g = this.grip
+    for (let i = 1; i < g.length; i++)
+      g[i] =
+        a[i] +
+        (b[i] - a[i]) * k +
+        (b[0] - a[0]) * u * (1 - u) * ((1 - u) * tangents[j - 1][i] - u * tangents[j][i])
+    if (ground && t > 0.649 && t < 0.854) {
+      const fade = Math.min(1, (t - 0.649) / (floorTime - 0.649), (0.854 - t) / 0.105)
+      const weight = fade * fade * (3 - 2 * fade)
+      for (let i = 1; i < g.length; i++) {
+        const target = i === 4 && this.bones[4].getScale().x > 1 ? 1.433582 : downstroke[i]
+        g[i] += (target - g[i]) * weight
+      }
+    }
+    const step = Math.max(0, stride)
+    this.origin.set(g[1] / 1000, (g[2] - hip) / 1000 + step * 0.052, g[3] / 1000 + step * 0.032)
+    Quaternion.RotationAxisToRef(Vector3.RightReadOnly, g[4] + stride * 0.05, this.rotation)
+    Quaternion.RotationAxisToRef(this.axes.set(0, 0, 1), g[5] + stride * 0.045, this.q)
+    this.rotation.multiplyInPlace(this.q)
+    Quaternion.RotationAxisToRef(Vector3.UpReadOnly, g[6], this.q)
+    this.rotation.multiplyInPlace(this.q)
+    // Keep translation separate from rotation and uniform king scaling. Editing
+    // the matrix here would decompose it every frame and drift from unit scale.
+    this.bones[4].position = this.origin
+    this.bones[4].setRotationQuaternion(this.rotation)
+    this.arm(-1, g[7] / 1000)
+    this.arm(1, 0)
+    this.bones[0].position = this.axes.set(g[12] * 0.001, height - g[11] * 0.001, g[13] * 0.001)
+    this.bones[11].position = this.axes
+    this.bones[11].setRotation(this.axes.set(0, g[8], 0))
+    this.bones[0].setRotation(this.axes.set(g[10], g[9] + stride * 0.1, 0))
+    this.bones[1].setRotation(this.axes.set(-0.7 * g[10], -0.68 * g[9], 0))
+    this.leg(-1, stride)
+    this.leg(1, stride)
+  }
+}

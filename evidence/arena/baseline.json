@@ -1,0 +1,190 @@
+{
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "ramGiB": 32,
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "preset": "high",
+      "fire": false,
+      "attack": false,
+      "late": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 36319885,
+      "heapEnd": 60667297,
+      "frames": 1600,
+      "replays": 0,
+      "cpuSubmitMs": 2.37,
+      "gpuMs": 3.87,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6,
+      "fps": 200.04,
+      "low1": 159.84,
+      "draws": 136,
+      "triangles": 410660,
+      "activeParticles": 0
+    },
+    {
+      "preset": "high",
+      "fire": true,
+      "attack": false,
+      "late": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 59784805,
+      "heapEnd": 59302501,
+      "frames": 1599,
+      "replays": 0,
+      "cpuSubmitMs": 2.51,
+      "gpuMs": 4.08,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 5.9,
+      "fps": 199.98,
+      "low1": 162.93,
+      "draws": 139,
+      "triangles": 410662,
+      "activeParticles": 108.55
+    },
+    {
+      "preset": "balanced",
+      "fire": true,
+      "attack": false,
+      "late": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 46600165,
+      "heapEnd": 47861361,
+      "frames": 1600,
+      "replays": 0,
+      "cpuSubmitMs": 2.15,
+      "gpuMs": 2.81,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6.1,
+      "fps": 200.01,
+      "low1": 157.64,
+      "draws": 82,
+      "triangles": 252394,
+      "activeParticles": 108.51
+    },
+    {
+      "preset": "high",
+      "fire": false,
+      "attack": true,
+      "late": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 56983940,
+      "heapEnd": 62399884,
+      "frames": 1486,
+      "replays": 5,
+      "cpuSubmitMs": 2.24,
+      "gpuMs": 3.95,
+      "gpuSamples": 149,
+      "frameMs": 5.02,
+      "p99Ms": 6.5,
+      "fps": 199.03,
+      "low1": 125.42,
+      "draws": 135.66,
+      "triangles": 408621.89,
+      "activeParticles": 39.3
+    },
+    {
+      "preset": "high",
+      "fire": false,
+      "attack": false,
+      "late": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 6,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 67476801,
+      "heapEnd": 67721037,
+      "frames": 1600,
+      "replays": 0,
+      "cpuSubmitMs": 0.91,
+      "gpuMs": 1.82,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 5.4,
+      "fps": 200,
+      "low1": 179.37,
+      "draws": 52,
+      "triangles": 178508,
+      "activeParticles": 0
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

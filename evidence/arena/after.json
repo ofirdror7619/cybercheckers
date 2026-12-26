@@ -1,0 +1,330 @@
+{
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "ramGiB": 32,
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "preset": "high",
+      "fire": false,
+      "attack": false,
+      "late": false,
+      "damage": {
+        "impacts": 0,
+        "burns": 0
+      },
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 15460,
+      "textures": [
+        {
+          "name": "Cyan enamel",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/titanium.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "Cyan lights",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/alloy.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "/cyan/etch.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 67197422,
+      "heapEnd": 46294558,
+      "frames": 1597,
+      "replays": 0,
+      "cpuSubmitMs": 2.44,
+      "gpuMs": 4.44,
+      "gpuSamples": 160,
+      "frameMs": 5.01,
+      "p99Ms": 6,
+      "fps": 199.74,
+      "low1": 140.11,
+      "draws": 139,
+      "triangles": 1268631,
+      "activeParticles": 0
+    },
+    {
+      "preset": "high",
+      "fire": true,
+      "attack": false,
+      "late": false,
+      "damage": {
+        "impacts": 0,
+        "burns": 0
+      },
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 15460,
+      "textures": [
+        {
+          "name": "Cyan enamel",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/titanium.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "Cyan lights",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/alloy.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "/cyan/etch.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 46375642,
+      "heapEnd": 55555210,
+      "frames": 1600,
+      "replays": 0,
+      "cpuSubmitMs": 2.39,
+      "gpuMs": 4.57,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6,
+      "fps": 200.05,
+      "low1": 159.05,
+      "draws": 142,
+      "triangles": 1268633,
+      "activeParticles": 108.75
+    },
+    {
+      "preset": "balanced",
+      "fire": true,
+      "attack": false,
+      "late": false,
+      "damage": {
+        "impacts": 0,
+        "burns": 0
+      },
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 15460,
+      "textures": [
+        {
+          "name": "Cyan enamel",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/titanium.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "Cyan lights",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/alloy.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "/cyan/etch.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 45872326,
+      "heapEnd": 57931210,
+      "frames": 1600,
+      "replays": 0,
+      "cpuSubmitMs": 2.13,
+      "gpuMs": 2.54,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6,
+      "fps": 200.02,
+      "low1": 154.59,
+      "draws": 85,
+      "triangles": 824600,
+      "activeParticles": 108.23
+    },
+    {
+      "preset": "high",
+      "fire": false,
+      "attack": true,
+      "late": false,
+      "damage": {
+        "impacts": 1,
+        "burns": 0
+      },
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 15460,
+      "textures": [
+        {
+          "name": "Cyan enamel",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/titanium.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "Cyan lights",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/alloy.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "/cyan/etch.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 52729005,
+      "heapEnd": 50215357,
+      "frames": 1970,
+      "replays": 5,
+      "cpuSubmitMs": 2.07,
+      "gpuMs": 3.88,
+      "gpuSamples": 197,
+      "frameMs": 5.04,
+      "p99Ms": 6.7,
+      "fps": 198.44,
+      "low1": 109.65,
+      "draws": 117.16,
+      "triangles": 1117450.64,
+      "activeParticles": 15.58
+    },
+    {
+      "preset": "high",
+      "fire": false,
+      "attack": false,
+      "late": true,
+      "damage": {
+        "impacts": 13,
+        "burns": 2
+      },
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 6,
+      "shadows": true,
+      "cyanBodyTriangles": 15460,
+      "textures": [
+        {
+          "name": "Cyan enamel",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/titanium.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "Cyan lights",
+          "width": 32,
+          "height": 32,
+          "rgba8Bytes": 5460
+        },
+        {
+          "name": "/cyan/alloy.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "/cyan/etch.png",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 62757268,
+      "heapEnd": 71211628,
+      "frames": 1600,
+      "replays": 0,
+      "cpuSubmitMs": 1.58,
+      "gpuMs": 3.73,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 5.8,
+      "fps": 200.01,
+      "low1": 157.02,
+      "draws": 56,
+      "triangles": 412719,
+      "activeParticles": 0
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

@@ -3,8 +3,8 @@ import { build, preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-export async function launch(production = false) {
-  const outDir = production ? 'dist' : '.local/validation'
+export async function launch(production = false, record = false) {
+  const outDir = production ? 'dist' : record ? '.local/validation-record' : '.local/validation'
   await mkdir('evidence', { recursive: true })
   await build({
     mode: production ? 'production' : 'validation',
@@ -25,6 +25,7 @@ export async function launch(production = false) {
     })
     const page = await browser.newPage({
       viewport: { width: 1920, height: 1080 },
+      recordVideo: record ? { dir: '.local/replays', size: { width: 1920, height: 1080 } } : undefined,
       hasTouch: true,
       deviceScaleFactor: 1,
     })
@@ -49,6 +50,7 @@ export async function launch(production = false) {
       page,
       browser,
       close: async () => {
+        await page.context().close()
         await browser.close()
         await server.close()
         assert.deepEqual(errors, [])

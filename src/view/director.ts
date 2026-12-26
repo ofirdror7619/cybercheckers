@@ -1,8 +1,13 @@
 import type { Scene } from '@babylonjs/core/scene'
+import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector'
 import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator'
 import type { Match } from '../game/match.ts'
 import type { Side } from '../game/rules.ts'
-import { Warrior, baseplate, forge } from './warrior.ts'
+import { ringMaterial } from './rings.ts'
+import { forge } from './armor.ts'
+import { floorTime } from './warrior-pose.ts'
+import { Warrior, baseplate } from './warrior.ts'
+import { BattleDamage } from './damage.ts'
 import { Effects, marker } from './effects.ts'
 import { metal, X, Z, TAU } from './geometry.ts'
 import type { Sound } from '../audio.ts'
@@ -10,49 +15,53 @@ import type { Sound } from '../audio.ts'
 const span = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)))
 const ease = (t: number) => t * t * (3 - 2 * t)
 const heading = (side: Side) => (side === 'Cyan' ? 0.31 : Math.PI + 0.31)
-const pulsePeriodMs = 1000
 
 export class Director {
   readonly actors = new Map<number, Warrior>()
   readonly effects: Effects
+  readonly damage: BattleDamage
   private warning
   private idleBase
   private playableBase
   private selectedBase
-  private pulseTime = 0
+  private ringSeconds = 0
+  private previousPosition?: Match['position']
   private revision = -1
   private impact = false
+  private swung = false
+  private landed = false
+  private contact = Vector3.Zero()
+  private lean = Quaternion.Identity()
+  private facing = Quaternion.Identity()
+  private pivot = Vector3.Zero()
+  private grounded = false
   private fired = false
   private steps = 0
   private time = 0
-  private lastTurn = 1
   private audio: Sound
 
   constructor(scene: Scene, game: Match, shadows: ShadowGenerator, audio: Sound) {
     this.audio = audio
     const alloy = metal(scene, 'armored alloy', 0.48, 0.33)
-    // The diode map carries both team colors. One material per state serves both armies.
-    this.idleBase = metal(scene, 'idle base', 0.39, 0.48)
-    this.playableBase = metal(scene, 'playable base', 0.39, 0.48)
-    this.selectedBase = metal(scene, 'selected base', 0.39, 0.48)
-    this.idleBase.emissiveIntensity = 0.47
-    this.selectedBase.emissiveIntensity = 2.8
-    // The diode's strongest channel can saturate. Lift the same metal disc as well
-    // so selection stays distinct even at the crest of the pulse or with glow off.
-    this.selectedBase.albedoColor.set(3, 3, 3)
+    this.idleBase = ringMaterial(scene, 'idle')
+    this.playableBase = ringMaterial(scene, 'playable')
+    this.selectedBase = ringMaterial(scene, 'selected')
+    const armor = forge(scene)
+    const crown = baseplate(scene, 'Cyan', alloy, true)
     for (const faction of ['Cyan', 'Amber'] as const) {
-      const body = forge(scene, faction, alloy)
       const foot = baseplate(scene, faction, this.idleBase)
-      const crown = baseplate(scene, faction, alloy, true)
       for (const piece of game.position.board)
         if (piece?.side === faction) {
-          const w = new Warrior(scene, piece.id, body, foot, crown)
+          const w = new Warrior(scene, piece.id, armor.model, armor[faction], foot, crown, faction)
           this.actors.set(piece.id, w)
           shadows.addShadowCaster(w.body, false)
         }
-      for (const m of [body, foot, crown]) m.dispose()
+      foot.dispose()
     }
+    armor.model.dispose()
+    crown.dispose()
     this.effects = new Effects(scene)
+    this.damage = new BattleDamage(scene)
     this.warning = marker(scene, 'burn')
     this.warning.setEnabled(false)
   }
@@ -61,7 +70,8 @@ export class Director {
     this.revision = game.revision
     // The final frame still belongs to the same action. Keep its one-shot cues latched.
     if (game.phase === 'TURN_RESOLUTION') return
-    if (this.lastTurn !== game.position.turn) this.pulseTime = 0
+    if (this.previousPosition !== game.position && !game.last) this.ringSeconds = 0
+    this.previousPosition = game.position
     for (const w of this.actors.values()) {
       w.body.setEnabled(false)
       w.crown.setEnabled(false)
@@ -88,8 +98,8 @@ export class Director {
     this.warning.setEnabled(false)
     this.effects.stop(!game.action)
     if (game.phase === 'PROMOTION_ANIMATION') this.audio.cue('crown')
-    this.lastTurn = game.position.turn
-    this.impact = false
+    this.grounded = this.impact = false
+    this.swung = this.landed = false
     this.fired = false
     this.steps = 0
   }
@@ -97,12 +107,15 @@ export class Director {
   frame(game: Match, ms: number) {
     if (game.revision !== this.revision) this.align(game)
     const reduced = (this.effects.reduced = game.speed === 'reduced')
-    // Update just one shared uniform on the existing frame clock.
-    if (!game.locked && game.phase !== 'CHAIN_CAPTURE') {
-      this.pulseTime = (this.pulseTime + ms) % pulsePeriodMs
-      this.playableBase.emissiveIntensity = 1.17 + 0.7 * Math.cos((TAU * this.pulseTime) / pulsePeriodMs)
+    // Both rotations wrap together at 40 seconds. Selection and chain input
+    // keep the same phase, while every locked stage freezes the clock.
+    if (!game.locked) {
+      this.ringSeconds = (this.ringSeconds + ms / 1000) % 40
+      this.playableBase.setFloat('seconds', this.ringSeconds)
+      this.selectedBase.setFloat('seconds', this.ringSeconds)
     }
     this.time += ms * 0.002
+    this.damage.sync(game, this.time, this.effects.low)
     for (const [id, w] of this.actors)
       if (w.body.isEnabled() && !reduced) {
         const action = game.action
@@ -122,17 +135,22 @@ export class Director {
       const capture = victim !== null
       const burning =
         burn !== null && (game.phase === 'BURN_ANIMATION' || game.phase === 'TURN_RESOLUTION')
-      const walk = burning ? 1 : t
-      const stride = capture ? span(walk, 0, 0.31) + span(walk, 0.68, 1) : walk
+      const ground = capture && act.next.chain === null
+      const strikeFloor = ground && !this.grounded && this.impact && t >= floorTime && t < 1
+      const walk = burning ? 1 : strikeFloor ? floorTime : t
+      const approachEnd = 0.22
+      const landStart = 0.8
+      const stride = capture ? span(walk, 0, approachEnd) + span(walk, landStart, 1) : walk
       const step = Math.floor(stride * 2.35)
       if (step > this.steps && !burning && !reduced) this.audio.cue('step')
       this.steps = step
       const dx = X(to) - X(from),
         dz = Z(to) - Z(from)
       // Keep the original hammer reach regardless of the distance to the planned victim.
-      const approach = capture ? (Math.abs(X(victim) - X(from)) - 0.72) / Math.abs(dx) : 0
+      const reach = p.board[from]!.king ? 0.835 : 0.72
+      const approach = capture ? (Math.abs(X(victim) - X(from)) - reach) / Math.abs(dx) : 0
       const travel = capture
-        ? approach * ease(span(walk, 0, 0.32)) + (1 - approach) * ease(span(walk, 0.69, 1))
+        ? approach * ease(span(walk, 0, approachEnd)) + (1 - approach) * ease(span(walk, landStart, 1))
         : ease(walk)
       const x = X(from) + dx * travel,
         z = Z(from) + dz * travel
@@ -144,19 +162,69 @@ export class Director {
       attacker.body.position.set(x, bob, z)
       attacker.plinth.position.set(x, 0, z)
       attacker.body.rotation.y = turn + angle * face
-      attacker.pose(reduced ? 0 : Math.sin(stride * TAU), capture ? walk : -1)
+      const hit = capture && t >= 0.6 && !this.impact
+      attacker.pose(reduced ? 0 : Math.sin(stride * TAU), capture ? (hit ? 0.6 : walk) : -1, ground)
       if (capture) {
         const victimBody = at(victim)
-        const crush = ease(span(t, 0.602, 0.785))
-        victimBody.body.rotation.x = -crush * 1.3
-        victimBody.scaleBody(1 - crush)
-        victimBody.plinth.scaling.setAll(1 - crush)
-        const hit = t >= 0.6 && !this.impact
+        this.effects.trail.update(attacker, t, !reduced)
+        if (t >= 0.505 && !this.swung) {
+          this.swung = true
+          if (!reduced) this.audio.cue('swing')
+        }
         if (hit) {
           this.impact = true
+
+          attacker.body.skeleton!.bones[4].getAbsolutePositionFromLocalToRef(
+            this.pivot.set(0, 0.652, -0.195),
+            attacker.body,
+            this.contact,
+          )
           this.audio.cue('strike')
         }
-        this.effects.set(X(victim), Z(victim), t >= 0.6 ? 1 - span(t, 0.6, 0.74) : 0, false, hit)
+        this.effects.contact(this.contact, t, hit, attacker.side)
+        if (strikeFloor) {
+          this.grounded = true
+          attacker.body.skeleton!.bones[4].getAbsolutePositionFromLocalToRef(
+            this.pivot.set(0.093, 0.729, -0.182),
+            attacker.body,
+            this.contact,
+          )
+          // Gate the decal on physical contact. A skipped or interrupted
+          // swing cannot leave a mark from a raised hammer.
+          if (Math.abs(this.contact.y) < 0.002) this.damage.impact(this.contact, reduced)
+        }
+        // Start the fall after the held impact pose. The impact tangent carries
+        // the defender off the landing line before the attacker's recovery step.
+        const fall = hit ? 0 : span(t, 0.65, 0.777)
+        const impulse = ease(span(fall, 0, 0.18))
+        const tilt = 0.215 * impulse + 1.335 * fall ** 1.68
+        const fade = ease(span(t, 0.792, 0.86))
+        const axis = Math.atan2(dx, dz)
+        const direction = axis + 0.99
+        const initial = heading(p.board[victim]!.side)
+        const turnToFace = axis + Math.PI + 0.04 - initial
+        const yaw =
+          initial + ease(span(t, 0, 0.24)) * Math.atan2(Math.sin(turnToFace), Math.cos(turnToFace))
+        const distance = 0.1 * impulse + 0.15 * ease(fall)
+        const retreat = 0.14 * impulse
+        Quaternion.RotationAxisToRef(
+          this.pivot.set(Math.cos(direction), 0, -Math.sin(direction)),
+          tilt,
+          this.lean,
+        )
+        Quaternion.RotationYawPitchRollToRef(yaw, 0, 0, this.facing)
+        this.lean.multiplyInPlace(this.facing).toEulerAnglesToRef(victimBody.body.rotation)
+        victimBody.body.position.set(
+          X(victim) + Math.sin(direction) * distance + Math.sin(axis) * retreat,
+          0.28 * Math.sin(tilt) * (1 - fade),
+          Z(victim) + Math.cos(direction) * distance + Math.cos(axis) * retreat,
+        )
+        victimBody.scaleBody(1 - fade)
+        victimBody.plinth.scaling.setAll(1 - ease(span(t, 0.668, 0.755)))
+        if (!this.landed && fall >= 1) {
+          this.landed = true
+          this.audio.cue('fall')
+        }
       }
       if (burning) {
         const coward = burn === to ? attacker : at(burn)

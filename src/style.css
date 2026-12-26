@@ -294,12 +294,12 @@ nav button:not(:first-child),
 .portrait {
   position: relative;
   aspect-ratio: 1;
-  background: url('/factions.png') 0 0/200% 100%;
+  background: url('/cyan.webp') center/cover;
   clip-path: var(--cut);
   mask-image: linear-gradient(black 52%, #000b 67%, transparent 97%);
 }
 #Amber .portrait {
-  background-position: 100% 0;
+  background-image: url('/amber.webp');
 }
 .info {
   position: relative;

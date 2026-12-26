@@ -4,7 +4,9 @@ A two-player, pass-and-play 3D checkers game built with Babylon.js, TypeScript a
 
 **Review status** — The build is for Ofir’s review. Obtain Ofir’s explicit approval before showing it to Adam.
 
-![Hebrew game board with four available warriors in the first row](evidence/pulse-bright.png)
+[Open the arena gallery](evidence/arena/index.html), [watch the board change during play](evidence/arena/arena.mp4) or [review the screenshots and measurements](docs/arena-review.md).
+
+![Hebrew game board with 24 warriors](evidence/arena/opening.png)
 
 ## Run locally
 
@@ -15,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. This is usually [http://localhost:5173](http://localhost:5173). No account, game server, API key or asset download is required while playing.
+Open the local URL printed by Vite. This is usually [http://localhost:5173](http://localhost:5173). If Vite reports an existing process for this project, use the URL in that message. No account, game server, API key or asset download is required while playing.
 
 For a type-checked production build and local preview, run the following.
 
@@ -52,6 +54,10 @@ Try **C3 → D4**, then **B6 → C5**. Cyan can now jump from D4 to B6. To see a
 | Escape | Clear a selection outside a forced chain, or close a dialog |
 | R or Reset view | After rotating, restore the original view and lock rotation again. Zoom alone leaves reset disabled. |
 
+**מצלמת קרב קולנועית** (Cinematic combat camera) is on by default. Turn it off in Settings to keep the strategic view during attacks. The browser remembers this choice. Reduced motion keeps the board view too. A normal capture takes 1.98 seconds. Chain captures use a shallower camera move and return to the board for each choice.
+
+Cyan and Amber share the same armored warrior. A ground strike leaves a chipped patch and a burn leaves soot. Intermediate jumps keep the hammer high. These marks persist until restart and never change the legal squares.
+
 Settings offer cinematic, fast and reduced motion plus three graphics presets. The system reduced-motion preference sets the initial speed. High uses a glow pass and 2048-pixel shadow map. Balanced uses 1024-pixel shadows without glow. Low disables shadows and reduces particle counts. The sound control mutes all effects.
 
 ## Verify
@@ -61,14 +67,19 @@ Use the [local review positions](docs/scenarios.md) to replay the custom rules o
 ```sh
 npm test
 npm run test:browser
-npm run profile
+node tests/cyan.mjs
+node tests/warrior-review.mjs
+node tests/combat.mjs --record
+node tests/arena.mjs --record
+node tests/profile.mjs evidence/arena/after.json
 ```
 
 - The first command runs deterministic rule and match tests directly in Node without a renderer.
 - The browser and profiling scripts use Playwright and installed Chrome. For a different installed Chromium channel set `BROWSER_CHANNEL`, for example `msedge`. Run these scripts sequentially. They share `.local/validation/` and write local evidence.
-- The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, reads brightness directly from WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects.
+- The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, reads brightness directly from WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects, five captures from the same 24-piece position and the final six-piece position of a 46-action replay.
+- The rig and camera scripts check both armies and write real Babylon views to `evidence/arena/`. Omit `--record` to run without recording. The optional video exports need local FFmpeg and ffprobe. The arena tour additionally uses Playwright’s recording helper, available through `npx playwright install ffmpeg`.
 
-See the [validation and performance report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
+See the [current validation and performance report](docs/arena-review.md). Earlier results include the [gameplay report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
 
 ## Project map
 
@@ -80,7 +91,7 @@ See the [validation and performance report](docs/validation.md), [browser result
 | [src/game/match.ts](src/game/match.ts) | Phases, bounded progress, selection, cancellation and one authoritative commit |
 | [src/input.ts](src/input.ts), [src/ui.ts](src/ui.ts) | Controls, accessibility, HUD and dialogs |
 | [src/i18n](src/i18n) | Typed English and Hebrew resources, language preference, direction and isolated board coordinates |
-| [src/view](src/view) | Procedural models, camera, picking, shadows, animation and particles |
+| [src/view](src/view) | Shared warrior mesh loader and rig, procedural models, camera, picking, shadows, animation and particles |
 | [src/audio.ts](src/audio.ts) | Impact sample and synthesized sound effects |
 | [docs/assets.md](docs/assets.md) | Asset provenance, prompts and license references |
 
@@ -91,7 +102,7 @@ For future models, `importModel(scene, urlOrFile)` in [src/view/import.ts](src/v
 ## Limits of this build
 
 - Local play only. There is no AI, online play or saved match after reloading the page.
-- The warriors use first-pass procedural armor and rigid joint animation. They can be replaced with authored assets later. At low camera angles some figures can overlap visually. Reset view restores the elevated board.
+- The warriors use rigid armor plates. Both armies have an articulated two-handed grip. At low camera angles some figures can overlap visually. Reset view restores the elevated board.
 - No automatic draw is enabled. For rule experiments, a positive `Match.drawLimit` counts consecutive turns without capture, burn or promotion. The default is zero. The help text describes the default game.
-- The build emits a Vite size warning for the main game and engine bundle. Initial loading also includes a local 2.49 MB portrait sheet.
+- The build emits a Vite size warning for the main game and engine bundle. Initial loading also includes local surface maps and two WebP portraits.
 - Browser coverage is limited to the documented Chrome environment. Touch and phone dimensions were emulated on the desktop GPU.

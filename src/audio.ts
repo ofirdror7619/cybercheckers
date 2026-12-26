@@ -31,7 +31,7 @@ export class Sound {
     if (on) this.cue('select')
   }
 
-  cue(which: 'select' | 'step' | 'strike' | 'burn' | 'crown') {
+  cue(which: 'select' | 'step' | 'strike' | 'burn' | 'crown' | 'fall' | 'swing') {
     const c = this.ctx
     if (!c || !this.master || !this.enabled) return
     const t = c.currentTime
@@ -44,12 +44,25 @@ export class Sound {
     }
     const gain = c.createGain()
     gain.connect(this.master)
-    const length = { select: 0.115, step: 0.16, strike: 0.35, burn: 1.2, crown: 0.45 }[which]
-    const freq = { select: 890, step: 122, strike: 160, burn: 405, crown: 440 }[which]
+    const length = {
+      select: 0.115,
+      step: 0.16,
+      strike: 0.35,
+      burn: 1.2,
+      crown: 0.45,
+      fall: 0.35,
+      swing: 0.22,
+    }[which]
+    const freq = { select: 890, step: 122, strike: 160, burn: 405, crown: 440, fall: 94, swing: 65 }[
+      which
+    ]
     gain.gain.setValueAtTime(0.001, t)
-    gain.gain.linearRampToValueAtTime(which === 'select' ? 0.105 : 0.21, t + 0.008)
+    gain.gain.linearRampToValueAtTime(
+      which === 'select' ? 0.105 : which === 'swing' ? 0.125 : 0.21,
+      t + (which === 'swing' ? 0.15 : 0.008),
+    )
     gain.gain.exponentialRampToValueAtTime(0.001, t + length)
-    if (which === 'burn' || which === 'step') {
+    if (which === 'burn' || which === 'step' || which === 'fall' || which === 'swing') {
       const noise = c.createBuffer(1, Math.round(c.sampleRate * length), c.sampleRate)
       const data = noise.getChannelData(0)
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
@@ -57,10 +70,26 @@ export class Sound {
       source.buffer = noise
       const filter = c.createBiquadFilter()
       filter.frequency.setValueAtTime(220, t)
-      filter.frequency.linearRampToValueAtTime(which === 'burn' ? 3800 : 1120, t + length * 0.24)
+      filter.frequency.linearRampToValueAtTime(
+        which === 'burn' ? 3800 : which === 'swing' ? 2300 : 1120,
+        t + length * (which === 'swing' ? 0.77 : 0.24),
+      )
       filter.frequency.exponentialRampToValueAtTime(100, t + length)
       source.connect(filter).connect(gain)
       source.start()
+    }
+    if (which === 'swing') return
+    if (which === 'fall') {
+      // Damped plate resonance over the landing thud.
+      for (const hz of [373, 814, 1297]) {
+        const plate = c.createOscillator()
+        const ring = c.createGain()
+        ring.gain.value = 0.14
+        plate.frequency.value = hz
+        plate.connect(ring).connect(gain)
+        plate.start(t + 0.03)
+        plate.stop(t + length)
+      }
     }
     const wave = c.createOscillator()
     wave.type = which === 'select' ? 'sine' : 'triangle'

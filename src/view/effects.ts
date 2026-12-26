@@ -1,12 +1,18 @@
 import { ParticleSystem } from '@babylonjs/core/Particles/particleSystem'
+import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial'
+import type { Side } from '../game/rules.ts'
+import type { Mesh } from '@babylonjs/core/Meshes/mesh'
 import { PointLight } from '@babylonjs/core/Lights/pointLight'
 import { Color4 } from '@babylonjs/core/Maths/math.color'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector'
 import { Constants } from '@babylonjs/core/Engines/constants'
 import type { Scene } from '@babylonjs/core/scene'
 import { Assembly, flat, rgb, TAU, texture } from './geometry.ts'
+import { HammerTrail } from './hammer-trail.ts'
 
 export class Effects {
+  readonly trail: HammerTrail
+  private pulse: Mesh
   readonly flame: ParticleSystem
   readonly sparks: ParticleSystem
   readonly smoke: ParticleSystem
@@ -19,6 +25,15 @@ export class Effects {
   low = false
 
   constructor(scene: Scene) {
+    this.trail = new HammerTrail(scene)
+    const ring = new Assembly()
+    ring.arc(0, 0, 0, 1, 0.035, 'ffffff', 0, TAU, 48)
+    const plasma = flat(scene, 'discharge', '63ebff')
+    plasma.alphaMode = Constants.ALPHA_ADD
+    plasma.backFaceCulling = false
+    plasma.disableDepthWrite = true
+    this.pulse = ring.build('pressure front', scene, plasma)
+    this.pulse.setEnabled(false)
     const soft = texture(scene, 'soft particles', 64, (g) => {
       const r = g.createRadialGradient(32, 32, 0, 32, 32, 31)
       r.addColorStop(0, '#fff')
@@ -124,12 +139,31 @@ export class Effects {
   }
 
   stop(clear = false) {
+    this.trail.clear()
+    this.pulse.setEnabled(false)
     this.set(0, 0, 0)
     if (clear)
       for (const p of this.systems) {
         p.reset()
         p.manualEmitCount = -1
       }
+  }
+
+  contact(point: Vector3, t: number, hit: boolean, side: Side) {
+    const a = Math.min(1, Math.max(0, (t - 0.6) / 0.105))
+    this.set(point.x, point.z, t >= 0.6 ? 1 - a : 0, false, hit)
+    if (hit) {
+      this.source.copyFrom(point)
+      ;(this.pulse.material as StandardMaterial).emissiveColor = rgb(
+        side === 'Amber' ? 'ff9125' : '63ebff',
+      )
+      this.pulse.position.copyFrom(point)
+      this.pulse.rotation.set(0.54, 0, 0.45)
+      this.sparks.manualEmitCount = this.reduced ? 16 : 58
+    }
+    this.pulse.setEnabled(!this.reduced && t >= 0.6 && a < 1)
+    this.pulse.scaling.setAll(0.09 + Math.sqrt(a) * 0.57)
+    this.pulse.material!.alpha = (1 - a) ** 2
   }
 }
 

@@ -1,47 +1,55 @@
 import type { Scene } from '@babylonjs/core/scene'
 import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder'
-import '@babylonjs/core/Meshes/instancedMesh'
+import { Texture } from '@babylonjs/core/Materials/Textures/texture'
+import type { Mesh } from '@babylonjs/core/Meshes/mesh'
+import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial'
 import { Constants } from '@babylonjs/core/Engines/constants'
-import { dark } from '../game/rules.ts'
 import { Assembly, flat, metal, TAU, texture, X, Z } from './geometry.ts'
 
-function tileSurface(scene: Scene) {
-  return texture(scene, 'machined surface', 512, (g) => {
-    g.fillStyle = '#eeeeee'
-    g.fillRect(0, 0, 512, 512)
-    let seed = 7
-    function random() {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-      return seed / 4294967296
-    }
-    for (let i = 0; i < 17000; i++) {
-      g.fillStyle = random() > 0.5 ? '#00000008' : '#ffffff35'
-      g.fillRect(random() * 512, random() * 512, random() * 75 + 2, random() * 2)
-    }
-    g.lineWidth = 3
-    g.strokeStyle = '#131b2330'
-    g.strokeRect(15, 15, 482, 482)
-    g.lineWidth = 2
-    g.strokeStyle = '#ffffffcc'
-    g.strokeRect(18, 18, 476, 476)
-    g.translate(256, 256)
-    for (let i = 0; i < 4; i++) {
-      g.rotate(Math.PI / 2)
-      g.fillStyle = '#12192950'
-      g.beginPath()
-      g.moveTo(222, 222)
-      g.lineTo(222, 202)
-      g.lineTo(202, 222)
-      g.fill()
-      g.fillStyle = '#10152030'
-      for (let j = 0; j < 3; j++) g.fillRect(148 + j * 10, 229, 5, 6)
-    }
-    const film = g.createRadialGradient(0, 0, 122, 0, 0, 327)
-    film.addColorStop(0, '#0b172000')
-    film.addColorStop(1, '#030b145c')
-    g.fillStyle = film
-    g.fillRect(-256, -256, 512, 512)
-  })
+function surface(scene: Scene, name: string, linear = false) {
+  const map = new Texture('/arena/' + name + '.webp', scene)
+  map.gammaSpace = !linear
+  map.anisotropicFilteringLevel = 4
+  return map
+}
+
+// UV1 already points at the LED palette. Project a second channel across the
+// assembled structure so scratches run continuously over the rail segments.
+function wear(mesh: Mesh) {
+  const points = mesh.getVerticesData('position')!
+  const uv = new Float32Array((points.length * 2) / 3)
+  for (let i = 0; i < points.length; i += 3) {
+    uv[(i / 3) * 2] = (points[i] + points[i + 1] * 0.67) * 0.85
+    uv[(i / 3) * 2 + 1] = (points[i + 2] + points[i + 1] * 0.37) * 0.85
+  }
+  mesh.setVerticesData('uv2', uv, false, 2)
+  const m = mesh.material as PBRMaterial
+  const scene = mesh.getScene()
+  const map =
+    scene.getTextureByName('weathered steel') ??
+    texture(scene, 'weathered steel', 512, (g) => {
+      let seed = 317
+      const rand = () => (seed = Math.imul(16807, seed) >>> 0) / 4294967296
+      g.fillStyle = '#acb4bf'
+      g.fillRect(0, 0, 512, 512)
+      for (let i = 0; i < 12000; i++) {
+        g.fillStyle = rand() < 0.5 ? '#090c1134' : '#fff8df2f'
+        g.fillRect(rand() * 512, rand() * 512, rand() * 60, rand() * 1.35)
+      }
+      for (let i = 0; i < 1150; i++) {
+        const x = rand() * 512,
+          y = rand() * 512
+        g.strokeStyle = rand() < 0.44 ? '#ffbb6699' : '#ffffffaa'
+        g.lineWidth = 0.4 + rand() * 1.75
+        g.beginPath()
+        g.moveTo(x, y)
+        g.lineTo(x + rand() * 24, y + rand() * 21 - 9)
+        g.stroke()
+      }
+    })
+  map.coordinatesIndex = 1
+  m.albedoTexture = map
+  m.emissiveIntensity = 1.73
 }
 
 function deck(scene: Scene) {
@@ -89,6 +97,7 @@ function deck(scene: Scene) {
     a.lamp = 0
   }
   const floor = a.build('arena', scene, metal(scene, 'arena metal', 0.6, 0.55))
+  wear(floor)
   floor.freezeWorldMatrix()
 
   // Indirect pools of colored light around the rim and the guard rails.
@@ -181,6 +190,7 @@ function frame(scene: Scene) {
     }
   }
   const frame = a.build('titanium rail', scene, metal(scene, 'rails', 0.43, 0.4))
+  wear(frame)
   frame.freezeWorldMatrix()
   atlas.hasAlpha = true
   const ink = flat(scene, 'coordinate ink', 'a4bed3')
@@ -194,24 +204,133 @@ export function buildArena(scene: Scene) {
   frame(scene)
   const tile = new Assembly()
   tile.mapped = true
-  tile.box(0, -0.052, 0, 0.991, 0.104, 0.991, 'ffffff', 0.025, 0.016)
-  const surface = tileSurface(scene)
-  for (const shade of [false, true]) {
-    const m = metal(scene, 'tile', shade ? 0.23 : 0.18, shade ? 0.51 : 0.44, false)
-    m.albedoTexture = surface
-    if (shade) m.albedoColor.copyFromFloats(0.012, 0.022, 0.039)
-    else m.albedoColor.copyFromFloats(0.245, 0.34, 0.431)
-    const base = tile.build(shade ? 'graphite' : 'steel', scene, m)
-    base.receiveShadows = true
-    let count = 0
-    for (let i = 0; i < 64; i++)
-      if (dark(i) === shade) {
-        const sq = count++ ? base.createInstance('tile') : base
-        sq.position.set(X(i), 0, Z(i))
-        sq.freezeWorldMatrix()
-      }
-  }
+  for (let i = 0; i < 64; i++) tile.box(X(i), -0.052, Z(i), 0.993, 0.104, 0.993, 'ffffff', 0.021, 0.011)
+  const concrete = metal(scene, 'cast basalt', 1, 1, false)
+  concrete.albedoTexture = surface(scene, 'concrete')
+  concrete.bumpTexture = surface(scene, 'relief', true)
+  concrete.bumpTexture.level = 0.92
+  concrete.metallicTexture = surface(scene, 'packed', true)
+  concrete.useRoughnessFromMetallicTextureAlpha = false
+  concrete.useRoughnessFromMetallicTextureGreen = true
+  concrete.useMetallnessFromMetallicTextureBlue = true
+  concrete.useAmbientOcclusionFromMetallicTextureRed = true
+  concrete.environmentIntensity = 0.32
+  concrete.albedoColor.set(0.8, 0.842, 0.96)
+  const slab = tile.build('wear surface', scene, concrete)
+  slab.receiveShadows = true
+  slab.freezeWorldMatrix()
+  fragments(scene)
   const grid = CreateGround('picking plane', { width: 8, height: 8 }, scene)
   grid.visibility = 0
   return grid
+}
+
+// All fragments are part of a single unpickable static draw. Their footprints
+// stay below the move markers. Give each broken edge a different profile.
+function fragments(scene: Scene) {
+  let seed = 5159
+  const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296
+  const stones = new Assembly()
+  const contact = new Assembly()
+  const shades = ['93887d', '5e5b58', '998b79', '7a7975', 'c3b8ab', '716b65']
+  function chip(x: number, z: number, r: number, h: number) {
+    const n = 4 + Math.floor(rand() * 4),
+      turn = rand() * TAU
+    const pts: [number, number, number][] = []
+    for (let j = 0; j < n; j++) {
+      const angle = turn + (j * TAU) / n
+      const radius = r * (0.65 + rand() * 0.47)
+      pts.push([x + Math.cos(angle) * radius, 0.002, z + Math.sin(angle) * radius * 0.84])
+    }
+    const a = 0.45 + rand() * 0.37
+    const center: [number, number, number] = [
+      x + r * (rand() - 0.5) * 0.54,
+      h,
+      z + r * (rand() - 0.5) * 0.46,
+    ]
+    const top = pts.map(([u, , v]): [number, number, number] => [
+      center[0] + (u - x) * a,
+      h * (0.5 + rand() * 0.44),
+      center[2] + (v - z) * a,
+    ])
+    for (let j = 0; j < n; j++) {
+      const k = (j + 1) % n
+      const tone = shades[Math.floor(rand() * shades.length)]
+      stones.face([pts[j], pts[k], top[j]], '3b3632')
+      stones.face([pts[k], top[k], top[j]], tone)
+      stones.face([top[j], top[k], center], shades[Math.floor(rand() * shades.length)])
+    }
+    contact.decal(x + 0.19 * r, 0.0017, z + 0.24 * r, r * 3.86, r * 3.64)
+  }
+  // Broken aggregate around the old strikes, then larger spalls on the rim.
+  for (const [cx, cy, r, count] of [
+    [6.48, 3.53, 0.143, 41],
+    [4.39, 5.54, 0.081, 16],
+    [1.78, 3.84, 0.054, 14],
+    [2.16, 1.31, 0.065, 12],
+    [7.67, 6.3, 0.09, 14],
+    [7.62, 7.69, 0.1, 8],
+    [0.32, 5.8, 0.05, 12],
+    [3.2, 2.3, 0.043, 6],
+  ]) {
+    for (let j = 0; j < count; j++) {
+      const angle = TAU * rand(),
+        d = r * (1 + rand() ** 2 * 1.94)
+      const rock = 0.009 + r * rand() ** 3 * 0.4
+      chip(
+        cx - 4 + d * Math.cos(angle),
+        4 - cy + d * Math.sin(angle),
+        rock,
+        rock * (0.56 + rand() * 0.54),
+      )
+    }
+  }
+  for (const [x, z, r] of [
+    [3.31, -2.31, 0.128],
+    [3.58, -2.19, 0.119],
+    [3.21, -2.43, 0.07],
+    [3.83, -3.66, 0.155],
+    [3.51, -3.75, 0.119],
+    [2.64, 0.65, 0.069],
+    [2.29, 0.53, 0.071],
+    [2.51, 0.27, 0.052],
+  ]) {
+    chip(x, z, r, r * 0.81)
+    for (let j = 0; j < 20; j++)
+      chip(
+        x + (rand() - 0.5) * r * 3.95,
+        z + (rand() - 0.5) * r * 3.85,
+        0.004 + rand() ** 3 * 0.031,
+        0.006 + rand() * 0.021,
+      )
+  }
+  for (let j = 0; j < 158; j++) {
+    const x = rand() * 7.86 - 3.93,
+      z = Math.floor(rand() * 7) - 3 + rand() * 0.09 - 0.045
+    chip(x, z, 0.008 + rand() ** 3 * 0.022, 0.006 + rand() * 0.016)
+  }
+  // A recessed inspection strip exposed through broken concrete in one seam.
+  for (const [x, z] of [
+    [3, 1.05],
+    [-2, -2.9],
+    [-3, 2.3],
+  ]) {
+    stones.box(x, 0.001, z, 0.068, 0.004, 0.29, '14191d', 0.009)
+    for (let i = -2; i <= 2; i++)
+      stones.box(x, 0.004, z + i * 0.052, 0.074, 0.009, 0.015, '9e7452', 0.003)
+    for (let i = 0; i < 11; i++) chip(x + rand() * 0.13 - 0.065, z + rand() * 0.35 - 0.175, 0.016, 0.012)
+  }
+  const rubble = stones.build(
+    'embedded aggregate',
+    scene,
+    metal(scene, 'broken concrete', 0.06, 0.86, false),
+  )
+  wear(rubble)
+  const shade = flat(scene, 'crevice', '060606')
+  shade.opacityTexture = scene.getTextureByName('falloff')
+  shade.disableDepthWrite = true
+  shade.alpha = 0.94
+  contact.build('stone occlusion', scene, shade).freezeWorldMatrix()
+  rubble.receiveShadows = true
+  rubble.freezeWorldMatrix()
 }

@@ -136,6 +136,7 @@ export class HUD {
       <label>${t.language}<select id="language">${options(t.languages)}</select></label>
       <label>${t.speed}<select id="speed">${options(t.speeds)}</select></label>
       <label>${t.quality}<select id="quality">${options(t.qualities)}</select></label>
+        <label>${t.combatCamera}<input type="checkbox" id="combatCamera"></label>
       <label>${t.sound}<input type="checkbox" id="effects"></label>
       <p>${t.settingsHint}</p>
       <div class="actions"><button id="done" class="primary">${t.done}</button></div>`,
@@ -160,6 +161,9 @@ export class HUD {
       this.view.setQuality(this.quality)
     }
     const effects = element<HTMLInputElement>('effects')
+    const camera = element<HTMLInputElement>('combatCamera')
+    camera.checked = this.view.combat.enabled
+    camera.onchange = () => this.view.combat.setEnabled(camera.checked)
     effects.checked = this.sound.enabled
     effects.onchange = () => {
       this.sound.set(effects.checked)

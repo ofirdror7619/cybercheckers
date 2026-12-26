@@ -81,7 +81,7 @@ export class Assembly {
     this.oz = z
   }
 
-  private face(points: Ring, color: string, uv?: number[]) {
+  face(points: Ring, color: string, uv?: number[]) {
     const c = rgb(color).toLinearSpace()
     const base = this.positions.length / 3
     const cos = Math.cos(this.yaw),
@@ -94,7 +94,7 @@ export class Assembly {
         this.weights.push(1, 0, 0, 0)
       }
       if (uv) this.uv.push(uv[i * 2], uv[i * 2 + 1])
-      else if (this.mapped) this.uv.push(x + 0.5, z + 0.5)
+      else if (this.mapped) this.uv.push((x + 4) / 8, (z + 4) / 8)
       else this.uv.push((this.lamp + 0.5) / 8, 0.5)
       if (i >= 2) this.indices.push(base, base + i - 1, base + i)
     })

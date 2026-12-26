@@ -17,12 +17,15 @@ import type { Sound } from '../audio.ts'
 import type { Match } from '../game/match.ts'
 import { buildArena } from './arena.ts'
 import { Director } from './director.ts'
+import { CombatCamera } from './combat-camera.ts'
 import { marker, type Marker } from './effects.ts'
 import { rgb, X, Z } from './geometry.ts'
 
 export type Quality = 'high' | 'balanced' | 'low'
 const homeAlpha = -Math.PI / 2
 const homeBeta = 0.71
+// Wheel and pinch scale the fitted field of view at a fixed camera radius.
+const closestZoom = 0.93
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
 
 // Bright softboxes and a cool horizon reflected in the armor and beveled edges.
@@ -65,12 +68,13 @@ export class Renderer {
   readonly engine: Engine
   readonly scene: Scene
   readonly director: Director
+  readonly combat: CombatCamera
   private camera: ArcRotateCamera
   private shadow: ShadowGenerator
   private glow: GlowLayer
   private grid
   private markers = new Map<Marker, Mesh[]>()
-  private zoom = 1
+  private zoom = closestZoom
   private canvas: HTMLCanvasElement
   private quality: Quality = 'high'
   private active = -1
@@ -108,6 +112,7 @@ export class Renderer {
     camera.upperBetaLimit = 0.935
     camera.lowerAlphaLimit = -Math.PI + 0.04
     camera.upperAlphaLimit = -0.04
+    this.combat = new CombatCamera(scene, camera)
     const sky = new HemisphericLight('skylight', new Vector3(0.09, 1, -0.06), scene)
     sky.intensity = 0.55
     sky.diffuse = rgb('d3e6ff')
@@ -128,6 +133,7 @@ export class Renderer {
     shadows.normalBias = 0.015
     shadows.darkness = 0.13
     this.grid = buildArena(scene)
+    shadows.addShadowCaster(scene.getMeshByName('embedded aggregate')!,false)
     this.director = new Director(scene, game, shadows, audio)
     this.glow = new GlowLayer('bloom', scene, { blurKernelSize: 24, mainTextureRatio: 0.5 })
     this.glow.intensity = 0.46
@@ -216,14 +222,14 @@ export class Renderer {
     if (wasRotated !== this.rotated) this.onRotationChange?.()
   }
   scale(change: number) {
-    this.zoom = clamp(this.zoom * change, 0.93, 1.48)
+    this.zoom = clamp(this.zoom * change, closestZoom, 1.48)
     this.fit()
   }
   home() {
     this.rotationEnabled = false
     this.camera.alpha = homeAlpha
     this.camera.beta = homeBeta
-    this.zoom = 1
+    this.zoom = closestZoom
     this.fit()
     this.onRotationChange?.()
   }
@@ -290,6 +296,7 @@ export class Renderer {
   paint(game: Match, ms: number) {
     if (this.active !== game.revision) this.mark(game)
     this.director.frame(game, ms)
+    this.combat.update(game)
     this.scene.render()
   }
   dispose() {

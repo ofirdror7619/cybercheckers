@@ -1,0 +1,127 @@
+{
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "ramGiB": 32,
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "preset": "high",
+      "fire": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 10812,
+      "textures": [
+        {
+          "name": "Brushed alloy",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 54138434,
+      "heapEnd": 52879102,
+      "frames": 1599,
+      "cpuSubmitMs": 2.39,
+      "gpuMs": 3.86,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6.5,
+      "fps": 199.99,
+      "low1": 149.11,
+      "draws": 136,
+      "triangles": 658916,
+      "activeParticles": 0
+    },
+    {
+      "preset": "high",
+      "fire": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 10812,
+      "textures": [
+        {
+          "name": "Brushed alloy",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 52312362,
+      "heapEnd": 52150134,
+      "frames": 1598,
+      "cpuSubmitMs": 2.54,
+      "gpuMs": 4.23,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6.7,
+      "fps": 199.88,
+      "low1": 140.35,
+      "draws": 139,
+      "triangles": 658918,
+      "activeParticles": 108.26
+    },
+    {
+      "preset": "balanced",
+      "fire": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 10812,
+      "textures": [
+        {
+          "name": "Brushed alloy",
+          "width": 512,
+          "height": 512,
+          "rgba8Bytes": 1398100
+        },
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 40042174,
+      "heapEnd": 41426986,
+      "frames": 1599,
+      "cpuSubmitMs": 2.65,
+      "gpuMs": 4.1,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6.7,
+      "fps": 200.01,
+      "low1": 143.5,
+      "draws": 82,
+      "triangles": 417898,
+      "activeParticles": 108.08
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

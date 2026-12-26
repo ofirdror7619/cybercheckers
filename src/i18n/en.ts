@@ -63,6 +63,7 @@ export const en = {
   speed: 'Animation speed',
   speeds: { cinematic: 'Cinematic', fast: 'Fast', reduced: 'Reduced motion' },
   quality: 'Graphics quality',
+  combatCamera: 'Cinematic combat camera',
   qualities: { high: 'High', balanced: 'Balanced', low: 'Low' },
   settingsHint:
     'Low turns off shadows and reduces sparks. Reduced motion shortens moves and keeps resting warriors still.',
@@ -71,7 +72,7 @@ export const en = {
     intro: 'Each player starts with 12 warriors. Cyan goes first, then you take turns.',
     victory: 'You win when the other player has no warriors or moves left. There are no automatic draws.',
     moveTitle: 'How do I move?',
-    select: 'Choose a warrior with a pulsing light. Its light stays bright. Now choose a marked square.',
+    select: 'Choose a warrior with spinning rings. A bright circle shows who you picked. Now choose a marked square.',
     move: 'A regular warrior moves one square diagonally forward onto an empty dark square. Cyan heads toward row 8 and Amber toward row 1.',
     jumpTitle: 'How do I capture?',
     jump: 'A regular warrior’s first jump each turn must go diagonally forward. Jump over an adjacent enemy and land on the empty square immediately behind it. The captured warrior leaves the board.',

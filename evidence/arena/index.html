@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CyberCheckers • Arena review</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      background: #0a1019;
+      color: #e6eef8;
+      font:
+        16px/1.45 'Segoe UI',
+        sans-serif;
+    }
+    body {
+      width: min(1480px, 95%);
+      margin: 3vh auto;
+    }
+    header,
+    footer {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: clamp(21px, 3vw, 36px);
+      line-height: 1.1;
+      margin: 6px 0 18px;
+      letter-spacing: -0.035em;
+    }
+    small,
+    h2 {
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #59e7fb;
+    }
+    h2 {
+      margin: 16px 0 7px;
+    }
+    h2:first-of-type {
+      margin-top: 0;
+    }
+    main {
+      display: grid;
+      gap: 2vw;
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    #stage {
+      background: #060c14;
+      border: 1px solid #283c52;
+      display: grid;
+      place-items: center;
+      height: min(73vh, 62vw);
+    }
+    video,
+    #still,
+    img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+    #still {
+      overflow: hidden;
+    }
+    nav {
+      padding-top: 2px;
+    }
+    section {
+      display: grid;
+      gap: 5px;
+      grid-template-columns: 1fr 1fr;
+    }
+    button,
+    a {
+      font: inherit;
+      font-size: 14px;
+      color: #dce7f6;
+      cursor: pointer;
+    }
+    button {
+      padding: 10px 7px;
+      border-radius: 4px;
+      border: 1px solid #2c4055;
+      background: #101f2e;
+    }
+    button:hover,
+    button:focus-visible {
+      background: #1e364b;
+    }
+    button[aria-pressed='true'] {
+      color: #061018;
+      background: #59e7fb;
+      border-color: #59e7fb;
+      font-weight: 600;
+    }
+    a {
+      color: #81e4f1;
+      text-underline-offset: 4px;
+    }
+    figcaption,
+    footer {
+      color: #a8b9ce;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+    footer {
+      border-top: 1px solid #283c52;
+      padding: 16px 0;
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section {
+        grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      }
+      #stage {
+        height: 55vh;
+      }
+    }
+    figure {
+      position: sticky;
+      top: 14px;
+      align-self: start;
+    }
+    nav {
+      display: grid;
+      gap: 0;
+    }
+    button {
+      padding: 7px 5px;
+    }
+    @media (max-width: 850px) {
+      figure {
+        position: static;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>CyberCheckers &nbsp; / &nbsp; Visual review</small>
+      <h1>Warriors &amp; arena</h1>
+    </div>
+    <a id="source" href="arena.mp4">Open recording</a>
+  </header>
+  <main>
+    <figure>
+      <div id="stage">
+        <video controls playsinline preload="metadata" poster="opening.png" src="arena.mp4"></video>
+        <a hidden id="still" target="_blank" rel="noopener"><img alt="" /></a>
+      </div>
+      <figcaption aria-live="polite"></figcaption>
+    </figure>
+    <nav aria-label="Review views"></nav>
+  </main>
+  <footer>
+    <span>Chrome &nbsp; / &nbsp; 1920 × 1080 &nbsp; / &nbsp; Babylon.js</span>
+    <a href="baseline.json">Before measurements</a><a href="after.json">After measurements</a>
+  </footer>
+  <script>
+    const groups = {
+      Recordings: {
+        'Arena tour': 'arena.mp4',
+        'Cyan strike': 'attack.mp4',
+        'Amber strike': 'amber-attack.mp4',
+        'Slow motion': 'slow',
+      },
+      'Two factions': {
+        'Both warriors': 'pair',
+        '24 warriors': 'opening',
+        'Cyan card': 'Cyan-card',
+        'Amber card': 'Amber-card',
+        'Cyan king': 'king',
+        'Amber king': 'amber-king',
+      },
+      'Permanent wear': {
+        Cracks: 'cracks',
+        'Old impact': 'old',
+        Fragments: 'gravel',
+        'Legal moves': 'selected',
+      },
+      'Match damage': {
+        'Floor contact': 'grounded',
+        'New impact': 'fresh',
+        Burn: 'fire',
+        Scorch: 'scorch',
+        'Both marks': 'both-marks',
+        Endgame: 'endgame',
+        'New game': 'new-match',
+        'Camera off': 'disabled',
+      },
+      'Hammer attack': {
+        Anticipation: 'anticipation',
+        'Wind-up': 'wind-up',
+        Swing: 'swing',
+        Contact: 'contact',
+        Reaction: 'reaction',
+        Restored: 'restored',
+      },
+    }
+    const link = document.querySelector('#source')
+    const video = document.querySelector('video')
+    const still = document.querySelector('#still')
+    const img = still.firstElementChild
+    const caption = document.querySelector('figcaption')
+    const gallery = document.querySelector('nav')
+    for (const [group, views] of Object.entries(groups)) {
+      const title = document.createElement('h2')
+      title.textContent = group
+      const choices = document.createElement('section')
+      gallery.append(title, choices)
+      for (const [label, value] of Object.entries(views)) {
+        const button = document.createElement('button')
+        button.textContent = label
+        button.onclick = (event) => {
+          if (value === 'slow') {
+            const slow = button.getAttribute('aria-pressed') !== 'true'
+            button.setAttribute('aria-pressed', String(slow))
+            video.playbackRate = slow ? 0.25 : 1
+            video.defaultPlaybackRate = video.playbackRate
+            return
+          }
+          for (const b of gallery.querySelectorAll('button'))
+            if (b.textContent !== 'Slow motion') b.setAttribute('aria-pressed', String(button === b))
+          video.hidden = !value.endsWith('.mp4')
+          still.hidden = !video.hidden
+          if (video.hidden) {
+            video.pause()
+            img.src = still.href = link.href = value + '.png'
+            link.textContent = 'Open full resolution'
+            img.alt = group + ' • ' + label
+            caption.textContent = img.alt + ' — Select the image to inspect it at full resolution.'
+          } else {
+            link.href = value
+            link.textContent = 'Open recording'
+            if (video.getAttribute('src') !== value) {
+              video.poster = value === 'arena.mp4' ? 'opening.png' : 'pair.png'
+              video.src = value
+            }
+            if (video.ended) video.currentTime = 0
+            if (event.isTrusted) video.play()
+            caption.textContent =
+              value === 'arena.mp4'
+                ? 'Silent Chrome recording with the Hebrew interface. The close-ups use a review camera. The endgame replays 46 legal actions at reduced motion.'
+                : label + ' • Live canvas and game audio. Use slow motion to inspect the two contacts.'
+          }
+        }
+        choices.append(button)
+      }
+    }
+    gallery.querySelector('button').click()
+  </script>
+</html>

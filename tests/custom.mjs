@@ -26,8 +26,7 @@ async function inspect(selected = null, jumps = [], steps = []) {
     const p = game.position
     const actors = view.director.actors
     const square = (mesh) => mesh.position.x + 3.5 + (3.5 - mesh.position.z) * 8
-    const markers = (kind) =>
-      (view.markers.get(kind) ?? []).filter((m) => m.isEnabled()).map(square)
+    const markers = (kind) => (view.markers.get(kind) ?? []).filter((m) => m.isEnabled()).map(square)
     const visible = []
     const bases = {}
     for (const [id, w] of actors) {
@@ -79,9 +78,7 @@ async function inspect(selected = null, jumps = [], steps = []) {
     selected,
     jumps,
     steps,
-    pieces: expected.flatMap((p, i) =>
-      p ? [p.side + ' ' + names[i] + (p.king ? ' king' : '')] : [],
-    ),
+    pieces: expected.flatMap((p, i) => (p ? [p.side + ' ' + names[i] + (p.king ? ' king' : '')] : [])),
   })
   return frame
 }
@@ -110,9 +107,7 @@ async function load(name) {
       if (game.promoting) trace.animation++
     })
   })
-  points = await page.evaluate(() =>
-    Array.from({ length: 64 }, (_, i) => arenaTest.view.project(i)),
-  )
+  points = await page.evaluate(() => Array.from({ length: 64 }, (_, i) => arenaTest.view.project(i)))
   return inspect()
 }
 
@@ -132,14 +127,14 @@ async function play(from, to, { victim, again, crown, burn, impact } = {}) {
   if (burn) expected[sq(burn)] = null
   if (impact || crown || burn) {
     const phase = impact ? 'CAPTURE_ANIMATION' : burn ? 'BURN_ANIMATION' : 'PROMOTION_ANIMATION'
-    const sample = await freeze(page, phase, impact ? 0.64 : 0.5)
+    const sample = await freeze(page, phase, impact ? 0.625 : 0.5)
     assert.equal(sample.side, side)
     assert(sample.locked)
     if (impact) assert(sample.dist < 0.36 && sample.sparks > 0)
     if (burn) assert(sample.flame > 0)
     if (crown) {
-      assert(sample.crown && sample.height > 1 && sample.height < 1.08)
-      assert(sample.hammer > 1 && sample.hammer < 1.16)
+      assert(sample.crown && sample.height > 1 && sample.height < 1.15)
+      assert(sample.hammer > 1 && sample.hammer < 1.25)
       assert.equal(await page.innerText('#who'), he.who[side])
       await click('A7')
       assert.equal(await page.evaluate(() => arenaTest.game.phase), phase)

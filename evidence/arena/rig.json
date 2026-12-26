@@ -1,0 +1,58 @@
+{
+  "dimensions": {
+    "sole": 0.07900000363588333,
+    "top": 1.1365400552749634,
+    "shoulderWidth": 0.6524918675422668,
+    "baseDiameter": 0.76908
+  },
+  "guards": 24,
+  "geometries": 1,
+  "materials": 2,
+  "crowns": 1,
+  "rigs": 24,
+  "influences": 1,
+  "boneTextures": 0,
+  "triangles": 15460,
+  "vertices": 25985,
+  "runs": [
+    {
+      "king": false,
+      "poses": 603,
+      "gripError": 1.0137162737341441e-7,
+      "closestHead": 0.09424505092693945,
+      "closestHaft": 0.010467085377971294,
+      "minSpacing": 0.10800002345529669,
+      "maxSpacing": 0.24300002661852682,
+      "maxStretch": 1.146969092868767,
+      "maxStep": 0.03878158101852667,
+      "floorHeight": -5.425317084473136e-9,
+      "impactDistance": 0.11173078700098277,
+      "impactHeight": 0.8257047175355255,
+      "closestSample": {
+        "phase": "strike",
+        "t": 0.545,
+        "j": 8
+      }
+    },
+    {
+      "king": true,
+      "poses": 603,
+      "gripError": 7.230722061737498e-8,
+      "closestHead": 0.18379608800191372,
+      "closestHaft": 0.0021736902099299057,
+      "closestCrown": 0.11106376752934435,
+      "minSpacing": 0.08640001329130942,
+      "maxSpacing": 0.19440003683426071,
+      "maxStretch": 1.146969092868767,
+      "maxStep": 0.03878158101852667,
+      "floorHeight": 1.103015634384974e-7,
+      "impactDistance": 0.13700192675217399,
+      "impactHeight": 0.9800258420087397,
+      "closestSample": {
+        "phase": "strike",
+        "t": 0.545,
+        "j": 8
+      }
+    }
+  ]
+}

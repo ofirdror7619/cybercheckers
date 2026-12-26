@@ -1,0 +1,109 @@
+{
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "ramGiB": 32,
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "preset": "high",
+      "fire": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 67867514,
+      "heapEnd": 33822101,
+      "frames": 1599,
+      "cpuSubmitMs": 1.86,
+      "gpuMs": 3.05,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 6,
+      "fps": 199.94,
+      "low1": 156.4,
+      "draws": 136,
+      "triangles": 410660,
+      "activeParticles": 0
+    },
+    {
+      "preset": "high",
+      "fire": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 60021093,
+      "heapEnd": 59144325,
+      "frames": 1599,
+      "cpuSubmitMs": 2.27,
+      "gpuMs": 4.12,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 5.9,
+      "fps": 199.99,
+      "low1": 163.43,
+      "draws": 139,
+      "triangles": 410662,
+      "activeParticles": 107.67
+    },
+    {
+      "preset": "balanced",
+      "fire": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "cyanBodyTriangles": 3916,
+      "textures": [
+        {
+          "name": "diodes",
+          "width": 64,
+          "height": 64,
+          "rgba8Bytes": 21844
+        }
+      ],
+      "gpuTimerAvailable": true,
+      "heapStart": 46515545,
+      "heapEnd": 47125129,
+      "frames": 1599,
+      "cpuSubmitMs": 1.88,
+      "gpuMs": 2.85,
+      "gpuSamples": 160,
+      "frameMs": 5,
+      "p99Ms": 5.8,
+      "fps": 200.01,
+      "low1": 169.67,
+      "draws": 82,
+      "triangles": 252394,
+      "activeParticles": 108.58
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

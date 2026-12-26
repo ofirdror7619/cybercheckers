@@ -1,0 +1,1450 @@
+{
+  "chrome": "159.0.8154.113",
+  "log": [
+    {
+      "name": "amber-chain",
+      "start": "Amber",
+      "frames": [
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Amber C5",
+            "Cyan D4",
+            "Cyan F4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "C5",
+          "jumps": [
+            "E3"
+          ],
+          "steps": [
+            "B4"
+          ],
+          "pieces": [
+            "Amber A7",
+            "Amber C5",
+            "Cyan D4",
+            "Cyan F4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "E3",
+          "jumps": [
+            "G5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Cyan F4",
+            "Amber E3",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "E3",
+          "jumps": [
+            "G5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Cyan F4",
+            "Amber E3",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Amber G5",
+            "Cyan H2"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "C5",
+          "to": "E3",
+          "frames": 394,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "E3",
+          "to": "G5",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "forward-chain",
+      "start": "Amber",
+      "frames": [
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Cyan B6",
+            "Cyan D4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "A7",
+          "jumps": [
+            "C5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Cyan B6",
+            "Cyan D4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "C5",
+          "jumps": [
+            "E3"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber C5",
+            "Cyan D4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber E3",
+            "Cyan H2"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "A7",
+          "to": "C5",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "C5",
+          "to": "E3",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "triple-chain",
+      "start": "Amber",
+      "frames": [
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A5",
+            "Cyan B4",
+            "Cyan D4",
+            "Cyan F4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "A5",
+          "jumps": [
+            "C3"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber A5",
+            "Cyan B4",
+            "Cyan D4",
+            "Cyan F4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "C3",
+          "jumps": [
+            "E5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Cyan D4",
+            "Cyan F4",
+            "Amber C3",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": "E5",
+          "jumps": [
+            "G3"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber E5",
+            "Cyan F4",
+            "Cyan H2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber G3",
+            "Cyan H2"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "A5",
+          "to": "C3",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "C3",
+          "to": "E5",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "E5",
+          "to": "G3",
+          "frames": 386,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "free-path",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Amber D4",
+            "Amber F4",
+            "Cyan C3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "C3",
+          "jumps": [
+            "A5",
+            "E5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Amber D4",
+            "Amber F4",
+            "Cyan C3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Cyan A5",
+            "Amber D4",
+            "Amber F4",
+            "Amber F2"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "C3",
+          "to": "A5",
+          "frames": 397,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "free-path",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Amber D4",
+            "Amber F4",
+            "Cyan C3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "C3",
+          "jumps": [
+            "A5",
+            "E5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Amber D4",
+            "Amber F4",
+            "Cyan C3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "E5",
+          "jumps": [
+            "G3",
+            "G7"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Cyan E5",
+            "Amber B4",
+            "Amber F4",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan G7",
+            "Amber B4",
+            "Amber F4",
+            "Amber F2"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "C3",
+          "to": "E5",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "E5",
+          "to": "G7",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "free-path",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Amber D4",
+            "Amber F4",
+            "Cyan C3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "C3",
+          "jumps": [
+            "A5",
+            "E5"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Amber D4",
+            "Amber F4",
+            "Cyan C3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "E5",
+          "jumps": [
+            "G3",
+            "G7"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Cyan E5",
+            "Amber B4",
+            "Amber F4",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "G3",
+          "jumps": [
+            "E1"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Cyan G3",
+            "Amber F2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber F6",
+            "Amber B4",
+            "Cyan E1"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "C3",
+          "to": "E5",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "E5",
+          "to": "G3",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "G3",
+          "to": "E1",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "backward-only",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan C3",
+            "Amber D2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "C3",
+          "jumps": [],
+          "steps": [
+            "B4",
+            "D4"
+          ],
+          "pieces": [
+            "Cyan C3",
+            "Amber D2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "C3",
+          "jumps": [],
+          "steps": [
+            "B4",
+            "D4"
+          ],
+          "pieces": [
+            "Cyan C3",
+            "Amber D2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan B4",
+            "Amber D2"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "C3",
+          "to": "B4",
+          "frames": 133,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "king-travel",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan D4 king",
+            "Amber A3"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D4",
+          "jumps": [],
+          "steps": [
+            "A1",
+            "A7",
+            "B2",
+            "B6",
+            "C3",
+            "C5",
+            "E3",
+            "E5",
+            "F2",
+            "F6",
+            "G1",
+            "G7",
+            "H8"
+          ],
+          "pieces": [
+            "Cyan D4 king",
+            "Amber A3"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan H8 king",
+            "Amber A3"
+          ]
+        }
+      ],
+      "animation": []
+    },
+    {
+      "name": "king-travel",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan D4 king",
+            "Amber A3"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D4",
+          "jumps": [],
+          "steps": [
+            "A1",
+            "A7",
+            "B2",
+            "B6",
+            "C3",
+            "C5",
+            "E3",
+            "E5",
+            "F2",
+            "F6",
+            "G1",
+            "G7",
+            "H8"
+          ],
+          "pieces": [
+            "Cyan D4 king",
+            "Amber A3"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A3",
+            "Cyan A1 king"
+          ]
+        }
+      ],
+      "animation": []
+    },
+    {
+      "name": "king-blocked",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Amber G7",
+            "Amber B6",
+            "Cyan F6",
+            "Cyan D4 king",
+            "Amber F2",
+            "Amber G1 king"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D4",
+          "jumps": [],
+          "steps": [
+            "A1",
+            "B2",
+            "C3",
+            "C5",
+            "E3",
+            "E5"
+          ],
+          "pieces": [
+            "Amber A7",
+            "Amber G7",
+            "Amber B6",
+            "Cyan F6",
+            "Cyan D4 king",
+            "Amber F2",
+            "Amber G1 king"
+          ]
+        }
+      ],
+      "animation": []
+    },
+    {
+      "name": "king-capture",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber D4",
+            "Amber H2",
+            "Cyan A1 king"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "A1",
+          "jumps": [
+            "E5"
+          ],
+          "steps": [
+            "B2",
+            "C3"
+          ],
+          "pieces": [
+            "Amber D4",
+            "Amber H2",
+            "Cyan A1 king"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "A1",
+          "jumps": [
+            "E5"
+          ],
+          "steps": [
+            "B2",
+            "C3"
+          ],
+          "pieces": [
+            "Amber D4",
+            "Amber H2",
+            "Cyan A1 king"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan E5 king",
+            "Amber H2"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "CAPTURE_ANIMATION",
+          "t": 0.6262626262626263,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.15,
+          "hammer": 1.25,
+          "head": [
+            -0.7670853154659272,
+            0.9627323916554451,
+            -0.26154344034194943
+          ],
+          "dist": 0.35804482482154004,
+          "sparks": 58,
+          "flame": 0,
+          "smoke": 0
+        }
+      ]
+    },
+    {
+      "name": "king-chain",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber B8",
+            "Amber D4",
+            "Cyan A3",
+            "Amber G3",
+            "Cyan A1 king"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "A1",
+          "jumps": [
+            "E5"
+          ],
+          "steps": [
+            "B2",
+            "C3"
+          ],
+          "pieces": [
+            "Amber B8",
+            "Amber D4",
+            "Cyan A3",
+            "Amber G3",
+            "Cyan A1 king"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "E5",
+          "jumps": [
+            "H2"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber B8",
+            "Cyan E5 king",
+            "Cyan A3",
+            "Amber G3"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber B8",
+            "Cyan A3",
+            "Cyan H2 king"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "CAPTURE_ANIMATION",
+          "t": 0.6261111111351938,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.15,
+          "hammer": 1.25,
+          "head": [
+            2.738456559658051,
+            0.9627323916554451,
+            -1.2329148037433624
+          ],
+          "dist": 0.3580447358967873,
+          "sparks": 58,
+          "flame": 0,
+          "smoke": 0
+        }
+      ]
+    },
+    {
+      "name": "king-burn",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan F6 king",
+            "Cyan A3",
+            "Amber C3",
+            "Amber H2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "F6",
+          "jumps": [
+            "B2"
+          ],
+          "steps": [
+            "E7",
+            "D8",
+            "G7",
+            "H8",
+            "E5",
+            "D4",
+            "G5",
+            "H4"
+          ],
+          "pieces": [
+            "Cyan F6 king",
+            "Cyan A3",
+            "Amber C3",
+            "Amber H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan A3",
+            "Cyan B2 king",
+            "Amber H2"
+          ]
+        }
+      ],
+      "animation": []
+    },
+    {
+      "name": "king-burn",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan F6 king",
+            "Cyan A3",
+            "Amber C3",
+            "Amber H2"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "F6",
+          "jumps": [
+            "B2"
+          ],
+          "steps": [
+            "E7",
+            "D8",
+            "G7",
+            "H8",
+            "E5",
+            "D4",
+            "G5",
+            "H4"
+          ],
+          "pieces": [
+            "Cyan F6 king",
+            "Cyan A3",
+            "Amber C3",
+            "Amber H2"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan A3",
+            "Amber C3",
+            "Amber H2"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "BURN_ANIMATION",
+          "t": 0.5028834355755086,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.15,
+          "hammer": 1.25,
+          "head": [
+            2.911759114265442,
+            0.954673653960228,
+            4.023282189130783
+          ],
+          "dist": null,
+          "sparks": 46,
+          "flame": 79,
+          "smoke": 18
+        }
+      ]
+    },
+    {
+      "name": "leave-row",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber E7",
+            "Amber G7",
+            "Cyan D6",
+            "Amber C5"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D6",
+          "jumps": [
+            "F8"
+          ],
+          "steps": [
+            "C7"
+          ],
+          "pieces": [
+            "Amber E7",
+            "Amber G7",
+            "Cyan D6",
+            "Amber C5"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "F8",
+          "jumps": [
+            "H6"
+          ],
+          "steps": [],
+          "pieces": [
+            "Cyan F8",
+            "Amber G7",
+            "Amber C5"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "F8",
+          "jumps": [
+            "H6"
+          ],
+          "steps": [],
+          "pieces": [
+            "Cyan F8",
+            "Amber G7",
+            "Amber C5"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan H6",
+            "Amber C5"
+          ]
+        }
+      ],
+      "animation": [],
+      "crowns": [
+        {
+          "from": "D6",
+          "to": "F8",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "F8",
+          "to": "H6",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        }
+      ]
+    },
+    {
+      "name": "return-row",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber C7",
+            "Amber E7",
+            "Amber G7",
+            "Cyan B6",
+            "Amber D4"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "B6",
+          "jumps": [
+            "D8"
+          ],
+          "steps": [
+            "A7"
+          ],
+          "pieces": [
+            "Amber C7",
+            "Amber E7",
+            "Amber G7",
+            "Cyan B6",
+            "Amber D4"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D8",
+          "jumps": [
+            "F6"
+          ],
+          "steps": [],
+          "pieces": [
+            "Cyan D8",
+            "Amber E7",
+            "Amber G7",
+            "Amber D4"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "F6",
+          "jumps": [
+            "H8"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber G7",
+            "Cyan F6",
+            "Amber D4"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "F6",
+          "jumps": [
+            "H8"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber G7",
+            "Cyan F6",
+            "Amber D4"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan H8 king",
+            "Amber D4"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "PROMOTION_ANIMATION",
+          "t": 0.5001538461905259,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.075034615391776,
+          "hammer": 1.1250576923196265,
+          "head": [
+            2.9915013756752016,
+            0.8685856765508652,
+            3.9922827610969542
+          ],
+          "dist": null,
+          "sparks": 0,
+          "flame": 0,
+          "smoke": 0
+        }
+      ],
+      "crowns": [
+        {
+          "from": "B6",
+          "to": "D8",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "D8",
+          "to": "F6",
+          "frames": 396,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "F6",
+          "to": "H8",
+          "frames": 521,
+          "visible": 125,
+          "animation": 125
+        }
+      ]
+    },
+    {
+      "name": "walk-crown",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan C7",
+            "Amber H6"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "C7",
+          "jumps": [],
+          "steps": [
+            "B8",
+            "D8"
+          ],
+          "pieces": [
+            "Cyan C7",
+            "Amber H6"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan B8 king",
+            "Amber H6"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "PROMOTION_ANIMATION",
+          "t": 0.5001538461905259,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.075034615391776,
+          "hammer": 1.1250576923196265,
+          "head": [
+            -3.0084986243247984,
+            0.8685856765508652,
+            3.9922827610969542
+          ],
+          "dist": null,
+          "sparks": 0,
+          "flame": 0,
+          "smoke": 0
+        }
+      ],
+      "crowns": [
+        {
+          "from": "C7",
+          "to": "B8",
+          "frames": 256,
+          "visible": 125,
+          "animation": 125
+        }
+      ]
+    },
+    {
+      "name": "jump-crown",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber E7",
+            "Cyan D6",
+            "Amber C5"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D6",
+          "jumps": [
+            "F8"
+          ],
+          "steps": [
+            "C7"
+          ],
+          "pieces": [
+            "Amber E7",
+            "Cyan D6",
+            "Amber C5"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan F8 king",
+            "Amber C5"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "PROMOTION_ANIMATION",
+          "t": 0.5075384615934813,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.0766960253389128,
+          "hammer": 1.127826708898188,
+          "head": [
+            0.9897342324256897,
+            0.8704575327634811,
+            3.9929697481393815
+          ],
+          "dist": null,
+          "sparks": 0,
+          "flame": 0,
+          "smoke": 0
+        }
+      ],
+      "crowns": [
+        {
+          "from": "D6",
+          "to": "F8",
+          "frames": 520,
+          "visible": 125,
+          "animation": 125
+        }
+      ]
+    },
+    {
+      "name": "chain-crown",
+      "start": "Cyan",
+      "frames": [
+        {
+          "side": "Cyan",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Amber E7",
+            "Amber C5",
+            "Cyan B4"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "B4",
+          "jumps": [
+            "D6"
+          ],
+          "steps": [
+            "A5"
+          ],
+          "pieces": [
+            "Amber A7",
+            "Amber E7",
+            "Amber C5",
+            "Cyan B4"
+          ]
+        },
+        {
+          "side": "Cyan",
+          "selected": "D6",
+          "jumps": [
+            "F8"
+          ],
+          "steps": [],
+          "pieces": [
+            "Amber A7",
+            "Amber E7",
+            "Cyan D6"
+          ]
+        },
+        {
+          "side": "Amber",
+          "selected": null,
+          "jumps": [],
+          "steps": [],
+          "pieces": [
+            "Cyan F8 king",
+            "Amber A7"
+          ]
+        }
+      ],
+      "animation": [
+        {
+          "phase": "PROMOTION_ANIMATION",
+          "t": 0.5001538461905259,
+          "side": "Cyan",
+          "locked": true,
+          "crown": true,
+          "height": 1.075034615391776,
+          "hammer": 1.1250576923196265,
+          "head": [
+            0.9915013756752014,
+            0.8685856765508652,
+            3.9922827610969542
+          ],
+          "dist": null,
+          "sparks": 0,
+          "flame": 0,
+          "smoke": 0
+        }
+      ],
+      "crowns": [
+        {
+          "from": "B4",
+          "to": "D6",
+          "frames": 395,
+          "visible": 0,
+          "animation": 0
+        },
+        {
+          "from": "D6",
+          "to": "F8",
+          "frames": 519,
+          "visible": 125,
+          "animation": 125
+        }
+      ]
+    }
+  ]
+}
