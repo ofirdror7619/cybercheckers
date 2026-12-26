@@ -65,6 +65,13 @@ const hip = bind[0][1]
 const height = 0.568
 const size = 1.085
 
+function ramp(t: number, start: number, end: number) {
+  if (t <= start) return 0
+  if (t >= end) return 1
+  const x = (t - start) / (end - start)
+  return x * x * (3 - 2 * x)
+}
+
 export class WarriorPose {
   private axes = Vector3.Zero()
   private origin = Vector3.Zero()
@@ -274,6 +281,103 @@ export class WarriorPose {
     this.bones[4].setRotationQuaternion(this.rotation)
     this.arm(-1, g[7] / 1000, idle)
     this.arm(1, 0, idle)
+    this.body(stride, t, idle, headRoom, crownTilt)
+  }
+
+  // In guard the glove sits on the forearm axis. Solve to the knuckles,
+  // then back up along the forearm to find the cuff of the gauntlet.
+  private fist(s: number, x: number, y: number, z: number, idle?: IdleMotion) {
+    const i = s < 0 ? 2 : 3
+    const palm = this.palm.set(x, y, z)
+    const shoulder = this.shoulder.set(
+      s * 0.175,
+      0.266 + (idle?.shoulder ?? 0) * 0.001,
+      (idle?.retract ?? 0) * 0.001,
+    )
+    palm.subtractToRef(shoulder, this.y)
+    const d = this.y.length()
+    this.y.normalize()
+    const along = (d * d + 0.186 ** 2 - 0.312 ** 2) / (2 * d)
+    const lift = Math.sqrt(Math.max(0, 0.186 ** 2 - along ** 2))
+    this.bend.set(s * 0.57, -1, -0.27)
+    this.y.scaleToRef(Vector3.Dot(this.bend, this.y), this.x)
+    this.bend.subtractInPlace(this.x).normalize().scaleInPlace(lift)
+    this.y.scaleToRef(along, this.elbow)
+    this.elbow.addInPlace(shoulder).addInPlace(this.bend)
+
+    this.elbow.subtractToRef(palm, this.x)
+    this.x.normalize().scaleInPlace(s)
+    Vector3.CrossToRef(this.x, Vector3.UpReadOnly, this.z)
+    this.z.normalize()
+    Vector3.CrossToRef(this.z, this.x, this.y)
+    Quaternion.RotationQuaternionFromAxisToRef(this.x, this.y, this.z, this.q)
+    const hand = this.bones[i + 7]
+    hand.position = palm
+    hand.setRotationQuaternion(this.q)
+    palm.addInPlace(this.x.scaleInPlace(s * 0.094))
+    this.segment(i, shoulder, this.elbow, 0.186)
+    this.segment(i + 5, this.elbow, palm, 0.2)
+  }
+
+  box(stride: number, t: number, idle: IdleMotion | undefined, targetScale: number, defend: number) {
+    // Load the back leg, drive through the hips, then turn the shoulder
+    // and extend the rear hand. Return the glove before resetting the feet.
+    const load = ramp(t, 0.19, 0.468)
+    const plant = ramp(t, 0.442, 0.58)
+    const turn = ramp(t, 0.493, 0.6)
+    // The fist still has forward speed at contact. Carry the shoulder
+    // through the hit while the elbow folds back along a lower arc.
+    const snap = Math.max(0, Math.min(1, (t - 0.527) / (0.6 - 0.527)))
+    const pull = ramp(t, 0.628, 0.76)
+    const extend = snap * snap * (2 - snap) * (1 - pull)
+    const follow = ramp(t, 0.6, 0.638) * (1 - ramp(t, 0.638, 0.745))
+    const recover = ramp(t, 0.649, 0.84)
+    const tuck = pull - recover
+    const coil = load - turn
+    const drive = turn - recover
+    const g = this.grip
+    g[8] = 0.08 + 0.29 * load - 0.78 * plant + 0.49 * recover + (idle?.hips ?? 0)
+    g[9] = 0.16 + 0.45 * coil - 0.88 * drive - 0.075 * follow + (idle?.twist ?? 0) - 0.13 * defend
+    g[10] = 0.055 - 0.085 * coil + 0.065 * drive + 0.04 * follow - 0.012 * (idle?.breath ?? 0)
+    g[11] = 21 + 47 * load - 8 * plant - 39 * recover + 8 * follow + (idle?.lower ?? 0)
+    g[12] = 35 * load - 65 * plant + 30 * recover + (idle?.shift ?? 0)
+    g[13] = -52 * load + 127 * plant - 75 * recover + 19 * follow
+
+    const lift = (idle?.lift ?? 0) * 0.001
+    const slide = (idle?.slide ?? 0) * 0.001
+    // Lead hand stays up through the punch. The defender opens the
+    // guard just enough for contact with the center of the breastplate.
+    this.fist(
+      -1,
+      -0.136 - slide * 0.6 - 0.081 * drive - 0.115 * defend,
+      0.269 + lift + 0.048 * coil - 0.034 * drive - 0.084 * defend - 0.046 * stride,
+      0.315 + 0.076 * stride - 0.068 * drive - 0.074 * defend,
+      idle,
+    )
+    const reach = idle?.reach ?? 0
+    const shake = idle?.release ?? 0
+    const arc = 4 * reach * (1 - reach)
+    const x = 0.145 + 0.068 * coil + 0.111 * defend + 0.109 * arc + 0.095 * shake
+    const y = 0.243 + lift - 0.09 * coil - 0.067 * defend + 0.046 * stride
+    const z = 0.268 - 0.075 * stride - 0.067 * coil - 0.06 * defend
+    // Match the height of the opponent's armor, including mixed ranks.
+    const aim = 0.75 * (targetScale - 1)
+    this.fist(
+      1,
+      x + (0.415 - x) * extend + 0.035 * follow + 0.055 * tuck,
+      y +
+        (0.35 + aim - y) * extend -
+        0.095 * tuck +
+        (0.438 + 0.014 * (idle?.scratch ?? 0) - y) * reach +
+        (-0.046 + 0.018 * (idle?.flick ?? 0) - y) * shake,
+      z + (0.406 - 0.12 * aim - z) * extend + (0.039 - z) * reach + (0.16 - z) * shake + 0.085 * arc,
+      idle,
+    )
+    this.body(stride, t, idle)
+  }
+
+  private body(stride: number, t: number, idle?: IdleMotion, headRoom = 0, crownTilt = 0) {
+    const g = this.grip
     this.bones[0].position = this.axes.set(g[12] * 0.001, height - g[11] * 0.001, g[13] * 0.001)
     this.bones[11].position = this.axes
     this.bones[11].setRotation(this.axes.set(0, g[8], 0))

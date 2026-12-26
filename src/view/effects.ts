@@ -149,7 +149,7 @@ export class Effects {
       }
   }
 
-  contact(point: Vector3, t: number, hit: boolean, side: Side) {
+  contact(point: Vector3, t: number, hit: boolean, side: Side, unarmed = false) {
     const a = Math.min(1, Math.max(0, (t - 0.6) / 0.105))
     this.set(point.x, point.z, t >= 0.6 ? 1 - a : 0, false, hit)
     if (hit) {
@@ -159,10 +159,10 @@ export class Effects {
       )
       this.pulse.position.copyFrom(point)
       this.pulse.rotation.set(0.54, 0, 0.45)
-      this.sparks.manualEmitCount = this.reduced ? 16 : 58
+      this.sparks.manualEmitCount = this.reduced ? 16 : unarmed ? 24 : 58
     }
     this.pulse.setEnabled(!this.reduced && t >= 0.6 && a < 1)
-    this.pulse.scaling.setAll(0.09 + Math.sqrt(a) * 0.57)
+    this.pulse.scaling.setAll(0.09 + Math.sqrt(a) * (unarmed ? 0.34 : 0.57))
     this.pulse.material!.alpha = (1 - a) ** 2
   }
 }

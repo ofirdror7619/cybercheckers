@@ -72,12 +72,14 @@ try {
               const p = actor.body.getPositionData(true)
               const a = Math.cos(actor.body.rotation.y),
                 b = Math.sin(actor.body.rotation.y)
-              for (let j = 0; j < p.length; j += 3)
+              for (const index of actor.body.getIndices()) {
+                const j = index * 3
                 extent = Math.max(
                   extent,
                   Math.abs(a * p[j] + b * p[j + 2]),
                   Math.abs(a * p[j + 2] - b * p[j]),
                 )
+              }
               poses++
             }
           }

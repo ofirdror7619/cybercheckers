@@ -63,6 +63,14 @@ export async function launch(production = false, record = false) {
   }
 }
 
+// Keep the original hammer-specific visual and audio regressions intact.
+export async function useHammers(page) {
+  await page.click('#settings')
+  await page.selectOption('#combatStyle', 'hammers')
+  await page.click('#done')
+  await page.waitForFunction(() => arenaTest.view.director.revision === arenaTest.game.revision)
+}
+
 export async function freeze(p, stage, t) {
   // Inspect a real rendered frame before compositor screenshot overhead advances playback.
   return p.evaluate(
@@ -82,7 +90,9 @@ export async function freeze(p, stage, t) {
           const attacker = v.director.actors.get(g.position.board[action.from].id)
           const rig = attacker.body.skeleton
           const local = attacker.body.position.clone().set(0, 0.652, 0)
-          const head = rig.bones[4].getAbsolutePositionFromLocal(local, attacker.body)
+          const head = attacker.unarmed
+            ? rig.bones[10].getAbsolutePositionFromLocal(local.set(-0.03, 0, 0), attacker.body)
+            : rig.bones[4].getAbsolutePositionFromLocal(local, attacker.body)
           const victim =
             stage === 'CAPTURE_ANIMATION'
               ? v.director.actors.get(g.position.board[action.victim].id)

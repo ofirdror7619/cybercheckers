@@ -17,7 +17,12 @@ const span = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a
 const ease = (t: number) => t * t * (3 - 2 * t)
 const heading = (side: Side) => (side === 'Cyan' ? 0.31 : Math.PI + 0.31)
 
+type CombatStyle = 'fists' | 'hammers'
+const styleKey = 'cybercheckers.combatStyle'
+
 export class Director {
+  private style: CombatStyle = 'fists'
+  private equip: (hammer: boolean) => void
   readonly actors = new Map<number, Warrior>()
   readonly effects: Effects
   readonly damage: BattleDamage
@@ -50,12 +55,20 @@ export class Director {
     this.playableBase = ringMaterial(scene, 'playable')
     this.selectedBase = ringMaterial(scene, 'selected')
     const armor = forge(scene)
+    this.equip = armor.equip
+    try {
+      if (localStorage.getItem(styleKey) === 'hammers') this.style = 'hammers'
+    } catch {
+      // Use the default if browser storage is unavailable.
+    }
+    if (this.style === 'fists') this.equip(false)
     const crown = baseplate(scene, 'Cyan', alloy, true)
     for (const faction of ['Cyan', 'Amber'] as const) {
       const foot = baseplate(scene, faction, this.idleBase)
       for (const piece of game.position.board)
         if (piece?.side === faction) {
           const w = new Warrior(scene, piece.id, armor.model, armor[faction], foot, crown, faction)
+          w.unarmed = this.style === 'fists'
           this.actors.set(piece.id, w)
           this.cast.push(w)
           shadows.addShadowCaster(w.body, false)
@@ -68,6 +81,23 @@ export class Director {
     this.damage = new BattleDamage(scene)
     this.warning = marker(scene, 'burn')
     this.warning.setEnabled(false)
+  }
+
+  get combatStyle() {
+    return this.style
+  }
+
+  setCombatStyle(style: CombatStyle) {
+    if (this.style === style) return
+    this.style = style
+    this.equip(style === 'hammers')
+    for (const w of this.cast) w.unarmed = style === 'fists'
+    this.revision = -1
+    try {
+      localStorage.setItem(styleKey, style)
+    } catch {
+      // Keep the choice for the current session.
+    }
   }
 
   private align(game: Match) {
@@ -143,7 +173,10 @@ export class Director {
         if (!promoting) continue
         w.setKing(true, ease(game.progress))
       }
-      if (sample) w.pose(0, -1, false, w.idle)
+      if (sample) {
+        const defend = i === act?.victim && w.unarmed ? ease(span(game.progress, 0.31, 0.565)) : 0
+        w.pose(0, -1, false, w.idle, 1, defend)
+      }
     }
     if (act && !promoting) {
       const p = game.position
@@ -155,7 +188,8 @@ export class Director {
       const burning =
         burn !== null && (game.phase === 'BURN_ANIMATION' || game.phase === 'TURN_RESOLUTION')
       const ground = capture && act.next.chain === null
-      const strikeFloor = ground && !this.grounded && this.impact && t >= floorTime && t < 1
+      const unarmed = attacker.unarmed
+      const strikeFloor = !unarmed && ground && !this.grounded && this.impact && t >= floorTime && t < 1
       const walk = burning ? 1 : strikeFloor ? floorTime : t
       const approachEnd = 0.22
       const landStart = 0.8
@@ -165,8 +199,8 @@ export class Director {
       this.steps = step
       const dx = X(to) - X(from),
         dz = Z(to) - Z(from)
-      // Keep the original hammer reach regardless of the distance to the planned victim.
-      const reach = p.board[from]!.king ? 0.835 : 0.72
+      // Stop at contact distance even on a long diagonal capture.
+      const reach = unarmed ? 0.65 : p.board[from]!.king ? 0.835 : 0.72
       const approach = capture ? (Math.abs(X(victim) - X(from)) - reach) / Math.abs(dx) : 0
       const travel = capture
         ? approach * ease(span(walk, 0, approachEnd)) + (1 - approach) * ease(span(walk, landStart, 1))
@@ -187,10 +221,11 @@ export class Director {
         capture ? (hit ? 0.6 : walk) : -1,
         ground,
         attacker.idle,
+        capture && unarmed ? (p.board[victim]!.king ? 1.15 : 1) / attacker.body.scaling.y : 1,
       )
       if (capture) {
         const victimBody = at(victim)
-        this.effects.trail.update(attacker, t, !reduced)
+        if (!unarmed) this.effects.trail.update(attacker, t, !reduced)
         if (t >= 0.505 && !this.swung) {
           this.swung = true
           if (!reduced) this.audio.cue('swing')
@@ -198,14 +233,19 @@ export class Director {
         if (hit) {
           this.impact = true
 
-          attacker.body.skeleton!.bones[4].getAbsolutePositionFromLocalToRef(
-            this.pivot.set(0, 0.652, -0.195),
+          const rig = attacker.body.skeleton!
+          if (unarmed) {
+            rig.computeAbsoluteMatrices(true)
+            attacker.body.computeWorldMatrix(true)
+          }
+          rig.bones[unarmed ? 10 : 4].getAbsolutePositionFromLocalToRef(
+            unarmed ? this.pivot.set(-0.03, 0, 0) : this.pivot.set(0, 0.652, -0.195),
             attacker.body,
             this.contact,
           )
-          this.audio.cue('strike')
+          this.audio.cue(unarmed ? 'punch' : 'strike')
         }
-        this.effects.contact(this.contact, t, hit, attacker.side)
+        this.effects.contact(this.contact, t, hit, attacker.side, unarmed)
         if (strikeFloor) {
           this.grounded = true
           attacker.body.skeleton!.bones[4].getAbsolutePositionFromLocalToRef(
@@ -221,7 +261,10 @@ export class Director {
         // the defender off the landing line before the attacker's recovery step.
         const fall = hit ? 0 : span(t, 0.65, 0.777)
         const impulse = ease(span(fall, 0, 0.18))
-        const tilt = 0.215 * impulse + 1.335 * fall ** 1.68
+        // The glove, recoil, pulse, camera impulse and thump share the hit frame.
+        const recoil =
+          unarmed && this.impact ? (0.023 + 0.12 * ease(span(t, 0.6, 0.65))) * (1 - impulse) : 0
+        const tilt = recoil + 0.215 * impulse + 1.335 * fall ** 1.68
         const fade = ease(span(t, 0.792, 0.86))
         const axis = Math.atan2(dx, dz)
         const direction = axis + 0.99
@@ -230,7 +273,7 @@ export class Director {
         const yaw =
           initial + ease(span(t, 0, 0.24)) * Math.atan2(Math.sin(turnToFace), Math.cos(turnToFace))
         const distance = 0.1 * impulse + 0.15 * ease(fall)
-        const retreat = 0.14 * impulse
+        const retreat = recoil * 0.36 + 0.14 * impulse
         Quaternion.RotationAxisToRef(
           this.pivot.set(Math.cos(direction), 0, -Math.sin(direction)),
           tilt,
@@ -248,6 +291,7 @@ export class Director {
         if (!this.landed && fall >= 1) {
           this.landed = true
           this.audio.cue('fall')
+          if (unarmed && ground) this.damage.impact(victimBody.body.position, reduced)
         }
       }
       if (burning) {

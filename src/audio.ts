@@ -1,7 +1,23 @@
+function punchImpact(c: AudioContext) {
+  // Short glove slap over a deeper, rapidly damped body hit.
+  const buffer = c.createBuffer(1, Math.ceil(c.sampleRate * 0.21), c.sampleRate)
+  const samples = buffer.getChannelData(0)
+  let phase = 0
+  let noise = 0
+  for (let i = 0; i < samples.length; i++) {
+    const seconds = i / c.sampleRate
+    phase += (2 * Math.PI * (62 + 145 * Math.exp(-seconds * 54))) / c.sampleRate
+    noise += 0.4 * (2 * Math.random() - 1 - noise)
+    samples[i] = 0.72 * Math.sin(phase) * Math.exp(-seconds * 28) + 0.9 * noise * Math.exp(-seconds * 78)
+  }
+  return buffer
+}
+
 export class Sound {
   enabled = true
   private ctx?: AudioContext
   private impact?: AudioBuffer
+  private punch?: AudioBuffer
   private master?: GainNode
   private loading = fetch('/impact.mp3')
     .then((r) => r.arrayBuffer())
@@ -11,6 +27,7 @@ export class Sound {
     if (!this.enabled || !window.AudioContext) return
     if (!this.ctx) {
       const ctx = (this.ctx = new AudioContext())
+      this.punch = punchImpact(ctx)
       this.master = ctx.createGain()
       this.master.gain.value = 0.48
       this.master.connect(ctx.destination)
@@ -31,13 +48,13 @@ export class Sound {
     if (on) this.cue('select')
   }
 
-  cue(which: 'select' | 'step' | 'strike' | 'burn' | 'crown' | 'fall' | 'swing') {
+  cue(which: 'select' | 'step' | 'strike' | 'burn' | 'crown' | 'fall' | 'swing' | 'punch') {
     const c = this.ctx
     if (!c || !this.master || !this.enabled) return
     const t = c.currentTime
-    if (which === 'strike' && this.impact) {
+    if (which === 'punch' || (which === 'strike' && this.impact)) {
       const hit = c.createBufferSource()
-      hit.buffer = this.impact
+      hit.buffer = which === 'punch' ? this.punch! : this.impact!
       hit.connect(this.master)
       hit.start()
       return

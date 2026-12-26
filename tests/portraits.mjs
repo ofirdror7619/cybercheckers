@@ -1,8 +1,9 @@
 // Studio renders of the playable rigs. Run when changing their art or materials.
-import { launch } from './harness.mjs'
+import { launch, useHammers } from './harness.mjs'
 import { writeFile } from 'node:fs/promises'
 const { page, close } = await launch()
 try {
+  await useHammers(page)
   for (const side of ['Cyan', 'Amber']) {
     const encoded = await page.evaluate(async (side) => {
       Object.defineProperty(arenaTest.ui, 'paused', { configurable: true, value: true })

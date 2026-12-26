@@ -1,4 +1,4 @@
-import { launch, freeze, resume } from './harness.mjs'
+import { launch, freeze, resume, useHammers } from './harness.mjs'
 import { boardAt } from './scenarios.ts'
 import { endgame, moveIndices } from './endgame.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -84,6 +84,7 @@ async function reset() {
 }
 
 try {
+  await useHammers(p)
   await p.waitForTimeout(680)
   report.opening = await read()
   assert.equal(report.opening.pieces, 24)

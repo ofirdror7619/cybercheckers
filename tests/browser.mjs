@@ -1,5 +1,5 @@
 import { he } from '../src/i18n/he-IL.ts'
-import { freeze, launch, resume } from './harness.mjs'
+import { freeze, launch, resume, useHammers } from './harness.mjs'
 import { opening, turnStart } from '../src/game/rules.ts'
 import { writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -78,6 +78,7 @@ const warm = async () => {
 }
 let startPoint, endPoint
 try {
+  await useHammers(p)
   await p.evaluate(() => {
     const { audio, game } = arenaTest
     const cue = audio.cue.bind(audio)

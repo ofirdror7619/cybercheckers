@@ -82,7 +82,11 @@ function start() {
       const ms = Math.min(now - last, 80)
       last = now
       if (ui.paused && ready) return
-      if (ready) game.tick(ms)
+      if (ready) {
+        // Keep the punch, reaction, sound and camera on the same capture clock.
+        const punch = game.phase === 'CAPTURE_ANIMATION' && view.director.combatStyle === 'fists'
+        game.tick(punch && game.speed !== 'reduced' ? ms * 1.15 : ms)
+      }
       ui.update()
       view.paint(game, ms)
       if (!ready && view.scene.isReady()) {

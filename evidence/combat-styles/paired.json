@@ -1,0 +1,62 @@
+[
+  {
+    "build": "before",
+    "style": "hammers",
+    "actors": 24,
+    "draws": 115,
+    "directorMs": 0.1086,
+    "submitMs": 1.2289,
+    "frameMs": 4.9957,
+    "p99Ms": 6.8
+  },
+  {
+    "build": "after",
+    "style": "fists",
+    "actors": 24,
+    "draws": 115,
+    "directorMs": 0.0986,
+    "submitMs": 1.5624,
+    "frameMs": 4.9989,
+    "p99Ms": 6.2
+  },
+  {
+    "build": "after",
+    "style": "fists",
+    "actors": 24,
+    "draws": 115,
+    "directorMs": 0.1049,
+    "submitMs": 1.9634,
+    "frameMs": 4.9997,
+    "p99Ms": 6.3
+  },
+  {
+    "build": "before",
+    "style": "hammers",
+    "actors": 24,
+    "draws": 115,
+    "directorMs": 0.1147,
+    "submitMs": 1.9499,
+    "frameMs": 4.9977,
+    "p99Ms": 6.2
+  },
+  {
+    "build": "before",
+    "style": "hammers",
+    "actors": 24,
+    "draws": 115,
+    "directorMs": 0.09,
+    "submitMs": 1.8734,
+    "frameMs": 4.9979,
+    "p99Ms": 6.3
+  },
+  {
+    "build": "after",
+    "style": "fists",
+    "actors": 24,
+    "draws": 115,
+    "directorMs": 0.097,
+    "submitMs": 1.8546,
+    "frameMs": 4.9981,
+    "p99Ms": 6
+  }
+]

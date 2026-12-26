@@ -1,9 +1,10 @@
-import { launch } from './harness.mjs'
+import { launch, useHammers } from './harness.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 
 const { page, close } = await launch()
 try {
+  await useHammers(page)
   const report = await page.evaluate(() => {
     Object.defineProperty(arenaTest.ui, 'paused', { configurable: true, value: true })
     const actors = [...arenaTest.view.director.actors.values()].filter(

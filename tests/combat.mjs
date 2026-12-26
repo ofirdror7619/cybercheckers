@@ -1,4 +1,4 @@
-import { launch, freeze, resume } from './harness.mjs'
+import { launch, freeze, resume, useHammers } from './harness.mjs'
 import { boardAt } from './scenarios.ts'
 import { coordinate } from '../src/game/rules.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -70,6 +70,7 @@ async function frame(name, t) {
   return sample
 }
 try {
+  await useHammers(p)
   await reset()
   const home = await camera()
   await begin()

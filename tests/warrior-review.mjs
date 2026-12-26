@@ -1,4 +1,4 @@
-import { launch } from './harness.mjs'
+import { launch, useHammers } from './harness.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
@@ -6,6 +6,7 @@ const dest = 'evidence/arena/'
 await mkdir(dest, { recursive: true })
 const { page, close } = await launch()
 try {
+  await useHammers(page)
   const joints = await page.evaluate(
     () => arenaTest.view.director.actors.get(42).body.skeleton.bones.length,
   )

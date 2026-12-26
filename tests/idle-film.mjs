@@ -1,5 +1,5 @@
 import { mkdir } from 'node:fs/promises'
-import { launch } from './harness.mjs'
+import { launch, useHammers } from './harness.mjs'
 import { gestures } from '../src/view/idle.ts'
 import { startFilm, saveFilm } from './canvas-film.mjs'
 
@@ -9,6 +9,7 @@ const { page: p, close } = await launch()
 const click = async (i) => p.mouse.click(...(await p.evaluate((i) => arenaTest.view.project(i), i)))
 const ready = () => p.waitForFunction(() => arenaTest.game.phase === 'READY')
 try {
+  await useHammers(p)
   await ready()
   await startFilm(p)
   await p.waitForTimeout(1750)

@@ -1,0 +1,471 @@
+{
+  "opening": {
+    "impacts": 0,
+    "burns": 0,
+    "pieces": 24,
+    "turn": 1,
+    "markVertices": 96,
+    "marksEnabled": false,
+    "dust": 0,
+    "debris": 0,
+    "smoke": 0,
+    "fx": 8,
+    "meshCount": 86,
+    "materials": 20,
+    "first": null,
+    "burn": null
+  },
+  "floor": {
+    "impacts": 1,
+    "burns": 0,
+    "pieces": 6,
+    "turn": 1,
+    "markVertices": 96,
+    "marksEnabled": true,
+    "dust": 19,
+    "debris": 11,
+    "smoke": 0,
+    "fx": 8,
+    "meshCount": 90,
+    "materials": 22,
+    "first": [
+      0.005768810864537954,
+      0.003000000026077032,
+      -0.8628751635551453,
+      0.18304204940795898,
+      0.003000000026077032,
+      -0.021344279870390892,
+      -0.6584888100624084,
+      0.003000000026077032,
+      0.15592896938323975,
+      -0.835762083530426,
+      0.003000000026077032,
+      -0.6856018900871277
+    ],
+    "burn": null
+  },
+  "burned": {
+    "impacts": 1,
+    "burns": 1,
+    "pieces": 4,
+    "turn": 3,
+    "markVertices": 96,
+    "marksEnabled": true,
+    "dust": 0,
+    "debris": 0,
+    "smoke": 10,
+    "fx": 8,
+    "meshCount": 91,
+    "materials": 23,
+    "first": [
+      0.005768810864537954,
+      0.003000000026077032,
+      -0.8628751635551453,
+      0.18304204940795898,
+      0.003000000026077032,
+      -0.021344279870390892,
+      -0.6584888100624084,
+      0.003000000026077032,
+      0.15592896938323975,
+      -0.835762083530426,
+      0.003000000026077032,
+      -0.6856018900871277
+    ],
+    "burn": [
+      0.27030202746391296,
+      0.003000000026077032,
+      -2.265303134918213,
+      1.265303134918213,
+      0.003000000026077032,
+      -1.7296979427337646,
+      0.7296980023384094,
+      0.003000000026077032,
+      -0.7346969246864319,
+      -0.2653031051158905,
+      0.003000000026077032,
+      -1.2703020572662354
+    ]
+  },
+  "actions": [
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 0,
+      "burns": 0
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 0,
+      "burns": 0
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 0,
+      "burns": 0
+    },
+    {
+      "victim": 26,
+      "burn": null,
+      "chain": null,
+      "impacts": 1,
+      "burns": 0
+    },
+    {
+      "victim": 33,
+      "burn": null,
+      "chain": null,
+      "impacts": 2,
+      "burns": 0
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 2,
+      "burns": 0
+    },
+    {
+      "victim": 19,
+      "burn": null,
+      "chain": 12,
+      "impacts": 2,
+      "burns": 0
+    },
+    {
+      "victim": 21,
+      "burn": null,
+      "chain": null,
+      "impacts": 3,
+      "burns": 0
+    },
+    {
+      "victim": 30,
+      "burn": null,
+      "chain": null,
+      "impacts": 4,
+      "burns": 0
+    },
+    {
+      "victim": null,
+      "burn": 35,
+      "chain": null,
+      "impacts": 4,
+      "burns": 1
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 4,
+      "burns": 1
+    },
+    {
+      "victim": 37,
+      "burn": null,
+      "chain": null,
+      "impacts": 5,
+      "burns": 1
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 5,
+      "burns": 1
+    },
+    {
+      "victim": 21,
+      "burn": null,
+      "chain": null,
+      "impacts": 6,
+      "burns": 1
+    },
+    {
+      "victim": null,
+      "burn": 5,
+      "chain": null,
+      "impacts": 6,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 6,
+      "burns": 2
+    },
+    {
+      "victim": 14,
+      "burn": null,
+      "chain": null,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": 35,
+      "burn": null,
+      "chain": 44,
+      "impacts": 7,
+      "burns": 2
+    },
+    {
+      "victim": 53,
+      "burn": null,
+      "chain": null,
+      "impacts": 8,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 8,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 8,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 8,
+      "burns": 2
+    },
+    {
+      "victim": 44,
+      "burn": null,
+      "chain": null,
+      "impacts": 9,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 9,
+      "burns": 2
+    },
+    {
+      "victim": 53,
+      "burn": null,
+      "chain": null,
+      "impacts": 10,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 10,
+      "burns": 2
+    },
+    {
+      "victim": 46,
+      "burn": null,
+      "chain": null,
+      "impacts": 11,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 11,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 11,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 11,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 11,
+      "burns": 2
+    },
+    {
+      "victim": 17,
+      "burn": null,
+      "chain": null,
+      "impacts": 12,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 12,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 12,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 12,
+      "burns": 2
+    },
+    {
+      "victim": 33,
+      "burn": null,
+      "chain": 26,
+      "impacts": 12,
+      "burns": 2
+    },
+    {
+      "victim": 19,
+      "burn": null,
+      "chain": null,
+      "impacts": 13,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 13,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 13,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 13,
+      "burns": 2
+    },
+    {
+      "victim": null,
+      "burn": null,
+      "chain": null,
+      "impacts": 13,
+      "burns": 2
+    }
+  ],
+  "endgame": {
+    "impacts": 13,
+    "burns": 2,
+    "pieces": 6,
+    "turn": 44,
+    "markVertices": 96,
+    "marksEnabled": true,
+    "dust": 0,
+    "debris": 0,
+    "smoke": 0,
+    "fx": 8,
+    "meshCount": 91,
+    "materials": 23,
+    "first": [
+      -2.1832034587860107,
+      0.003000000026077032,
+      0.9596091508865356,
+      -1.9324960708618164,
+      0.003000000026077032,
+      0.13696354627609253,
+      -1.1098504066467285,
+      0.003000000026077032,
+      0.3876709043979645,
+      -1.3605577945709229,
+      0.003000000026077032,
+      1.21031653881073
+    ],
+    "burn": [
+      -2.0985729694366455,
+      0.003000000026077032,
+      -0.12152964621782303,
+      -2.905583620071411,
+      0.003000000026077032,
+      -0.41873979568481445,
+      -2.6083734035491943,
+      0.003000000026077032,
+      -1.22575044631958,
+      -1.8013628721237183,
+      0.003000000026077032,
+      -0.9285402297973633
+    ]
+  },
+  "restart": {
+    "impacts": 0,
+    "burns": 0,
+    "pieces": 24,
+    "turn": 1,
+    "markVertices": 96,
+    "marksEnabled": false,
+    "dust": 0,
+    "debris": 0,
+    "smoke": 0,
+    "fx": 8,
+    "meshCount": 91,
+    "materials": 23,
+    "first": null,
+    "burn": null
+  }
+}

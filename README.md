@@ -10,7 +10,7 @@ A two-player, pass-and-play 3D checkers game built with Babylon.js, TypeScript a
 
 [Watch the living warriors](evidence/idle/idle.mp4) · [Review idle behavior and measurements](docs/idle-review.md)
 
-![Hebrew game board with 24 warriors](evidence/idle/opening.png)
+![Hebrew game board with 24 warriors](evidence/combat-styles/fists.png)
 
 ## Run locally
 
@@ -34,15 +34,17 @@ Serve the contents of `dist/` at the root of an HTTP origin. The game uses ES mo
 
 ## Play
 
+**סגנון קרב** (Combat style) in Settings starts on **אגרופים** (Fists). Select **פטישים** (Hammers) to use the original hammer attacks. This choice applies to all warriors and queens and is saved in this browser when local storage is available. [Watch two punches with game sound](evidence/combat-styles/punch.mp4).
+
 Hebrew (he-IL) is the default. The gear button opens Settings. The first selector changes the language between Hebrew and English at any point between moves. The game remembers this preference in local browser storage when available. Changing the language preserves the board, move selection, camera and turn.
 
 Choose a warrior with rotating rings. A [bright outline](evidence/rings/detail.png) marks your selection while the two tracks keep rotating in opposite directions. All other eligible warriors still rotate until you move. During a [capture chain](evidence/rings/continuation.png), only the warrior that must continue rotates. Blocked and opposing bases stay dim and still. All rings pause during playback.
 
 Cyan advances toward rank 8. Amber advances toward rank 1. A regular warrior walks one diagonal step forward or jumps forward over an adjacent enemy. After that first capture it can also jump backward. Pick any legal path, even the shortest one. Once a jump is made, keep jumping with that warrior until it has no more captures.
 
-A regular warrior becomes a king only when it **ends its turn** on row 8 for Cyan or row 1 for Amber. Earlier visits have no effect. A warrior that passes through that row and finishes elsewhere stays regular. [Try D6 → F8 → H6](http://localhost:5173/?scenario=leave-row) to see the rule in action.
+A regular warrior becomes a queen only when it **ends its turn** on row 8 for Cyan or row 1 for Amber. Earlier visits have no effect. A warrior that passes through that row and finishes elsewhere stays regular. [Try D6 → F8 → H6](http://localhost:5173/?scenario=leave-row) to see the rule in action.
 
-Kings travel either way along any open diagonal. They can jump the first enemy from a distance and must land on the very next empty square directly behind it. A blocked landing prevents the jump. Win by removing all enemies or leaving them no legal moves.
+Queens travel either way along any open diagonal. They can jump the first enemy from a distance and must land on the very next empty square directly behind it. A blocked landing prevents the jump. Win by removing all enemies or leaving them no legal moves.
 
 **Burn the Coward.** If a jump is available at the start of your turn, a walk is still legal. The mover burns at its destination if it could have jumped. Otherwise the first capture-capable warrior burns, scanning from A8 to H8 and down through H1. Any legal first jump avoids the penalty. The opponent waits for the burn to finish.
 
@@ -58,11 +60,11 @@ Try **C3 → D4**, then **B6 → C5**. Cyan can now jump from D4 to B6. To see a
 | Escape | Clear a selection outside a forced chain, or close a dialog |
 | R or Reset view | After rotating, restore the original view and lock rotation again. Zoom alone leaves reset disabled. |
 
-**מצלמת קרב קולנועית** (Cinematic combat camera) is on by default. Turn it off in Settings to keep the strategic view during attacks. The browser remembers this choice. Reduced motion keeps the board view too. A normal capture takes 1.98 seconds. Chain captures use a shallower camera move and return to the board for each choice.
+**מצלמת קרב קולנועית** (Cinematic combat camera) is on by default. Turn it off in Settings to keep the strategic view during attacks. The browser remembers this choice. Reduced motion keeps the board view too. At normal speed, a punch sequence takes about 1.72 seconds and a hammer sequence takes 1.98 seconds. Chain captures use a shallower camera move and return to the board for each choice.
 
-Cyan and Amber share the same armored warrior. A ground strike leaves a chipped patch and a burn leaves soot. Intermediate jumps keep the hammer high. These marks persist until restart and never change the legal squares.
+Cyan and Amber share the same armored warrior. On the final jump, the falling defender or the hammer striking the ground leaves a chipped patch. A burn leaves soot. These marks persist until restart and never change the legal squares.
 
-Warriors breathe, shift their weight and occasionally look around, adjust their armor or check their hammers. Select a warrior anytime to interrupt a gesture. Reduced motion disables these movements.
+Warriors breathe, shift their weight and occasionally look around, adjust their armor or check their gloves or hammers. Select a warrior anytime to interrupt a gesture. Reduced motion disables these movements.
 
 Settings offer cinematic, fast and reduced motion plus three graphics presets. The system reduced-motion preference sets the initial speed. High uses a glow pass and 2048-pixel shadow map. Balanced uses 1024-pixel shadows without glow. Low disables shadows and reduces particle counts. The sound control mutes all effects.
 
@@ -81,6 +83,7 @@ node tests/rings.mjs --record
 node tests/cyan.mjs
 node tests/warrior-review.mjs
 node tests/combat.mjs --record
+node tests/combat-styles.mjs --record
 node tests/arena.mjs --record
 node tests/profile.mjs evidence/idle/profile.json
 ```
@@ -88,11 +91,11 @@ node tests/profile.mjs evidence/idle/profile.json
 - The first command runs deterministic rule and match tests directly in Node without a renderer.
 - The browser and profiling scripts use Playwright and installed Chrome. For a different installed Chromium channel set `BROWSER_CHANNEL`, for example `msedge`. Run these scripts sequentially. They share `.local/validation/` and write local evidence.
 - The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, checks ring motion directly in WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects, five captures from the same 24-piece position and the final six-piece position of a 46-action replay.
-- The idle checks sample regular and king poses, exercise interruptions and log three minutes of unattended play. The film script cues the eight gestures for close-ups and records real moves with the same rig. See the [idle review](docs/idle-review.md).
+- The idle checks sample regular and queen poses, exercise interruptions and log three minutes of unattended play. The film script cues the eight gestures for close-ups and records real moves with the same rig. See the [idle review](docs/idle-review.md).
 - `node tests/rings.mjs` checks directions, periods, selection, alignment and input locks. Run it again with `--record` to save a silent 1080p recording of the game canvas in `evidence/rings/`.
 - The rig and camera scripts check both armies and write real Babylon views to `evidence/arena/`. Omit `--record` to run without recording. The optional video exports need local FFmpeg and ffprobe. The arena tour additionally uses Playwright’s recording helper, available through `npx playwright install ffmpeg`.
 
-See the [current validation and performance report](docs/idle-review.md). Earlier results include the [ring review](docs/rings-review.md), the [arena review](docs/arena-review.md), the [gameplay report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
+See the [combat style checks and measurements](docs/combat-styles.md). Earlier results include the [idle review](docs/idle-review.md), the [ring review](docs/rings-review.md), the [arena review](docs/arena-review.md), the [gameplay report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
 
 ## Project map
 
@@ -115,7 +118,7 @@ For future models, `importModel(scene, urlOrFile)` in [src/view/import.ts](src/v
 ## Limits of this build
 
 - Local play only. There is no AI, online play or saved match after reloading the page.
-- The warriors use rigid armor plates. Both armies have an articulated two-handed grip. At low camera angles some figures can overlap visually. Reset view restores the elevated board.
+- The warriors use rigid armor plates. Both armies share the unarmed guard and the articulated two-handed hammer grip. At low camera angles some figures can overlap visually. Reset view restores the elevated board.
 - No automatic draw is enabled. For rule experiments, a positive `Match.drawLimit` counts consecutive turns without capture, burn or promotion. The default is zero. The help text describes the default game.
 - The build emits a Vite size warning for the main game and engine bundle. Initial loading also includes local surface maps and two WebP portraits.
 - Browser coverage is limited to the documented Chrome environment. Touch and phone dimensions were emulated on the desktop GPU.

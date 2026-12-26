@@ -136,8 +136,9 @@ export class HUD {
       `
       <label>${t.language}<select id="language">${options(t.languages)}</select></label>
       <label>${t.speed}<select id="speed">${options(t.speeds)}</select></label>
+      <label>${t.combatStyle}<select id="combatStyle">${options(t.styles)}</select></label>
       <label>${t.quality}<select id="quality">${options(t.qualities)}</select></label>
-        <label>${t.combatCamera}<input type="checkbox" id="combatCamera"></label>
+      <label>${t.combatCamera}<input type="checkbox" id="combatCamera"></label>
       <label>${t.sound}<input type="checkbox" id="effects"></label>
       <p>${t.settingsHint}</p>
       <div class="actions"><button id="done" class="primary">${t.done}</button></div>`,
@@ -155,6 +156,10 @@ export class HUD {
     speed.onchange = () => {
       this.game.speed = speed.value as Speed
     }
+    const style = element<HTMLSelectElement>('combatStyle')
+    style.value = this.view.director.combatStyle
+    style.onchange = () =>
+      this.view.director.setCombatStyle(style.value === 'hammers' ? 'hammers' : 'fists')
     const quality = element<HTMLSelectElement>('quality')
     quality.value = this.quality
     quality.onchange = () => {
@@ -225,7 +230,13 @@ export class HUD {
     } else if (game.action && game.action.burn !== null && game.phase !== 'MOVE_ANIMATION') {
       cue = 'flame'
       text = t.burning(squareName(game.action.burn))
-    } else if (game.action) text = game.action.victim === null ? t.advance : t.strike
+    } else if (game.action)
+      text =
+        game.action.victim === null
+          ? t.advance
+          : this.view.director.combatStyle === 'fists'
+            ? t.punch
+            : t.strike
     else if (p.chain !== null) text = t.continueJump(squareName(p.chain))
     else if (p.threats.length) {
       cue = 'flame'

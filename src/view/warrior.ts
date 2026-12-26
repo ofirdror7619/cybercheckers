@@ -46,6 +46,7 @@ export class Warrior {
   readonly body: Mesh
   readonly plinth: Mesh
   readonly crown: Mesh
+  unarmed = false
   readonly idle = new IdleMotion()
   private joints: WarriorPose
   private point = Vector3.Zero()
@@ -81,7 +82,8 @@ export class Warrior {
   scaleBody(width: number, height = width) {
     this.body.scaling.set(width, height * (this.crown.isEnabled() ? 1.15 : 1), width)
   }
-  pose(stride: number, attack = -1, ground = false, idle?: IdleMotion) {
+  pose(stride: number, attack = -1, ground = false, idle?: IdleMotion, targetScale = 1, defend = 0) {
+    if (this.unarmed) return this.joints.box(stride, attack, idle, targetScale, defend)
     this.joints.pose(stride, attack, ground, idle)
   }
 }

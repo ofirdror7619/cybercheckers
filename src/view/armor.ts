@@ -8,7 +8,13 @@ import { metal, texture } from './geometry.ts'
 // UV1 indexes small paint and LED palettes. UV2 follows the metal surface.
 export function forge(scene: Scene) {
   const model = new Mesh('guard', scene)
-  warriorGeometry().applyToMesh(model)
+  const data = warriorGeometry()
+  data.applyToMesh(model)
+  // Each triangle belongs to one rigid joint. All clones share this index
+  // buffer, so one swap also removes the weapon from shadows and picking.
+  const geometry = model.geometry!
+  const armed = data.indices! as Uint16Array
+  const unarmed = armed.filter((index) => data.matricesIndices![4 * index] !== 4)
   model.isPickable = false
   const surface = (name: string, linear = false) => {
     const map = new Texture('/cyan/' + name + '.png', scene)
@@ -50,6 +56,7 @@ export function forge(scene: Scene) {
   }
   return {
     model,
+    equip: (hammer: boolean) => geometry.setIndices(hammer ? armed : unarmed),
     Cyan: finish('Cyan', '3477da', '1cdfff', 'bcfcff'),
     Amber: finish('Amber', 'ff6d12', 'ff6106', 'ffcd67'),
   }

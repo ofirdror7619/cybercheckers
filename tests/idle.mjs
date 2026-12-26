@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
-import { launch, freeze, resume } from './harness.mjs'
+import { launch, freeze, resume, useHammers } from './harness.mjs'
 import { gestures } from '../src/view/idle.ts'
 import { scenarios } from './scenarios.ts'
 
@@ -15,6 +15,7 @@ const ready = async (phase = 'READY') =>
   )
 const click = async (i) => p.mouse.click(...(await p.evaluate((i) => arenaTest.view.project(i), i)))
 try {
+  await useHammers(p)
   // Sweep every clip, checking actual skinned vertices in weapon space
   // and in board space. Isolate this pass from the live match.
   const sweep = await p.evaluate(
