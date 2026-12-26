@@ -28,9 +28,9 @@ RTL changes text, buttons, popups and HUD reading order. The logo, faction posit
 
 The rules engine collects playable squares and capture-capable squares in one pass. On a chain the playable list contains only the jump landing, while the capture snapshot from the start of the turn stays intact. A result clears the playable list. Match input and the director both use `Match.canPlay`, including the input lock.
 
-Three shared PBR materials use the existing diode texture for both armies. The director assigns them on state changes. The existing frame clock drives a smooth cosine pulse once per second on the playable material. The selected material stays brighter, including during a forced continuation. Its metal surface also reflects more light so it remains distinguishable at peak brightness. Blocked and opposing pieces always keep a fixed material. Reduced motion retains this move cue while removing idle body motion. Restart is still a controlled interruption with confirmation. Pointer, keyboard, camera and other toolbar actions are blocked during playback.
+Three shared Babylon.js shader materials cover idle, playable and selected bases for both armies. Vertex colors carry the faction tint. The director assigns materials on match revisions. A single clock advances while input is available, wraps every 40 seconds and drives both active materials. The shader samples the outer and inner tracks in opposite directions with periods of five and eight seconds. Selection adds a stationary outline. The cue remains visible in reduced motion. The shader draws the glow directly on the pedestal so all graphics presets retain it. See the [rendering checks](rings-review.md).
 
-The existing king rig uses a vertical scale of 1.08 and a hammer bone scale of 1.16. The crown follows the body and the base is the same as a regular warrior’s. The former gold base marker has been removed. No other changes to the model or environment are part of this iteration.
+Kings use 1.15 body height and 1.25 hammer scale. The crown follows the helmet with the same team base as a regular warrior. The resting grip changes as the hammer grows so the striking head clears the crown. The [idle review](idle-review.md) covers pose measurements and interruptions.
 
 ## Review
 

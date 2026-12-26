@@ -83,6 +83,7 @@ export class HUD {
     element('toolbar').setAttribute('aria-label', t.controls)
     element('sr').textContent = ''
     element('local').textContent = t.local
+    element('credit').textContent = t.credit
     element('guideText').textContent = t.guide
     element('drag').textContent = t.drag
     element('scroll').textContent = t.scroll

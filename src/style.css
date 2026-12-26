@@ -1,4 +1,5 @@
 @import '@fontsource-variable/heebo/index.css';
+@import '@fontsource/gveret-levin/hebrew-400.css';
 @import '@fontsource/orbitron/latin-800.css';
 @import '@fontsource/orbitron/latin-900.css';
 @import '@fontsource/rajdhani/latin-600.css';
@@ -186,9 +187,25 @@ small {
   line-height: 1.1;
   color: #acbdcf;
 }
+.brand-details {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+  gap: 12px;
+  white-space: nowrap;
+}
+#credit {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #45eaff66;
+  color: #c4f7ff;
+  text-shadow: 0 0 10px #45eaff40;
+  font: 600 clamp(14px, 1vw, 18px) / 1.15 var(--label);
+}
+#credit:lang(he) {
+  font: 400 clamp(16px, 1.14vw, 21px) / 1.15 'Gveret Levin', var(--label);
+}
 .brand small {
   gap: 8px;
-  margin-top: 5px;
   font-size: clamp(11px, 0.91vw, 15px);
 }
 .brand i {
@@ -506,6 +523,15 @@ select {
   overflow: hidden;
 }
 @media (max-width: 1150px) {
+  .brand-details {
+    gap: 7px;
+  }
+  #credit {
+    padding-inline-start: 7px;
+  }
+  .brand small:lang(en) {
+    letter-spacing: 0.06em;
+  }
   #guide span,
   .hints > span + span {
     display: none;
@@ -516,13 +542,16 @@ select {
   }
 }
 @media (max-width: 919px), (max-aspect-ratio: 1.349/1) {
+  header {
+    top: 19px;
+  }
   .brand img {
     width: 34px;
   }
   .brand {
     gap: 8px;
   }
-  .brand small {
+  .brand-details {
     margin-top: 2px;
   }
   #guide {
@@ -607,12 +636,27 @@ select {
     justify-content: center;
   }
 }
+@media (max-width: 700px) and (orientation: portrait), (max-height: 650px) and (orientation: landscape) {
+  .brand-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  #credit {
+    padding-inline-start: 0;
+    border: 0;
+    font-size: 13px;
+  }
+  #credit:lang(he) {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+}
 @media (max-width: 700px) and (orientation: portrait) {
   :root {
     --gutter: 14px;
   }
   header {
-    top: 15px;
+    top: 7px;
   }
   .brand img {
     display: none;

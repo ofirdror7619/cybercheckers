@@ -6,7 +6,11 @@ A two-player, pass-and-play 3D checkers game built with Babylon.js, TypeScript a
 
 [Open the arena gallery](evidence/arena/index.html), [watch the board change during play](evidence/arena/arena.mp4) or [review the screenshots and measurements](docs/arena-review.md).
 
-![Hebrew game board with 24 warriors](evidence/arena/opening.png)
+[Watch the selection rings in play](evidence/rings/rings.mp4) · [View the browser checks and performance results](docs/rings-review.md)
+
+[Watch the living warriors](evidence/idle/idle.mp4) · [Review idle behavior and measurements](docs/idle-review.md)
+
+![Hebrew game board with 24 warriors](evidence/idle/opening.png)
 
 ## Run locally
 
@@ -32,7 +36,7 @@ Serve the contents of `dist/` at the root of an HTTP origin. The game uses ES mo
 
 Hebrew (he-IL) is the default. The gear button opens Settings. The first selector changes the language between Hebrew and English at any point between moves. The game remembers this preference in local browser storage when available. Changing the language preserves the board, move selection, camera and turn.
 
-The existing bases pulse together under warriors that can move. All other bases stay dim. The selected warrior stays bright, including the warrior that must continue a chain. The pulse pauses during animations. Compare [the bright phase](evidence/pulse-bright.png), [the dim phase](evidence/pulse-dim.png) and [a selected warrior](evidence/selected.png).
+Choose a warrior with rotating rings. A [bright outline](evidence/rings/detail.png) marks your selection while the two tracks keep rotating in opposite directions. All other eligible warriors still rotate until you move. During a [capture chain](evidence/rings/continuation.png), only the warrior that must continue rotates. Blocked and opposing bases stay dim and still. All rings pause during playback.
 
 Cyan advances toward rank 8. Amber advances toward rank 1. A regular warrior walks one diagonal step forward or jumps forward over an adjacent enemy. After that first capture it can also jump backward. Pick any legal path, even the shortest one. Once a jump is made, keep jumping with that warrior until it has no more captures.
 
@@ -58,6 +62,8 @@ Try **C3 → D4**, then **B6 → C5**. Cyan can now jump from D4 to B6. To see a
 
 Cyan and Amber share the same armored warrior. A ground strike leaves a chipped patch and a burn leaves soot. Intermediate jumps keep the hammer high. These marks persist until restart and never change the legal squares.
 
+Warriors breathe, shift their weight and occasionally look around, adjust their armor or check their hammers. Select a warrior anytime to interrupt a gesture. Reduced motion disables these movements.
+
 Settings offer cinematic, fast and reduced motion plus three graphics presets. The system reduced-motion preference sets the initial speed. High uses a glow pass and 2048-pixel shadow map. Balanced uses 1024-pixel shadows without glow. Low disables shadows and reduces particle counts. The sound control mutes all effects.
 
 ## Verify
@@ -67,19 +73,26 @@ Use the [local review positions](docs/scenarios.md) to replay the custom rules o
 ```sh
 npm test
 npm run test:browser
+node tests/idle.mjs
+node tests/idle-watch.mjs
+node tests/idle-film.mjs
+node tests/rings.mjs
+node tests/rings.mjs --record
 node tests/cyan.mjs
 node tests/warrior-review.mjs
 node tests/combat.mjs --record
 node tests/arena.mjs --record
-node tests/profile.mjs evidence/arena/after.json
+node tests/profile.mjs evidence/idle/profile.json
 ```
 
 - The first command runs deterministic rule and match tests directly in Node without a renderer.
 - The browser and profiling scripts use Playwright and installed Chrome. For a different installed Chromium channel set `BROWSER_CHANNEL`, for example `msedge`. Run these scripts sequentially. They share `.local/validation/` and write local evidence.
-- The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, reads brightness directly from WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects, five captures from the same 24-piece position and the final six-piece position of a 46-action replay.
+- The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, checks ring motion directly in WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects, five captures from the same 24-piece position and the final six-piece position of a 46-action replay.
+- The idle checks sample regular and king poses, exercise interruptions and log three minutes of unattended play. The film script cues the eight gestures for close-ups and records real moves with the same rig. See the [idle review](docs/idle-review.md).
+- `node tests/rings.mjs` checks directions, periods, selection, alignment and input locks. Run it again with `--record` to save a silent 1080p recording of the game canvas in `evidence/rings/`.
 - The rig and camera scripts check both armies and write real Babylon views to `evidence/arena/`. Omit `--record` to run without recording. The optional video exports need local FFmpeg and ffprobe. The arena tour additionally uses Playwright’s recording helper, available through `npx playwright install ffmpeg`.
 
-See the [current validation and performance report](docs/arena-review.md). Earlier results include the [gameplay report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
+See the [current validation and performance report](docs/idle-review.md). Earlier results include the [ring review](docs/rings-review.md), the [arena review](docs/arena-review.md), the [gameplay report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
 
 ## Project map
 

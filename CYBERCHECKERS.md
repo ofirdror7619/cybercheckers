@@ -13,6 +13,15 @@ Ofir verified the gameplay baseline at `5e94847`. Protect all rules below, board
 - Keep Cyan at the bottom and Amber at the top by default. Preserve the manual camera controls and the independent cinematic view. Never transform logical board coordinates to implement rotation.
 - Preserve arena architecture, square dimensions and interface. Industrial concrete uses varied fissures, chipped corners, shallow baked craters, dust, discoloration and soot. Worn steel rails, exposed ties, small stones and vents support the setting. Use controlled faction lighting, contact shadows and restrained perimeter haze. Keep some slabs relatively intact. Maintain clear contrast, markers and the uninterrupted picking plane.
 
+### Living warriors
+
+- At rest, use the existing 16-joint rig for slow breaths, small changes in chest volume, shoulder motion, shifting hips, knee flexion, glances and a two-handed hammer that follows the body. Plant both boots. Keep the resting warrior, hammer and crown inside the occupied tile, even when looking around. Leave the root, pedestal, picking geometry, collision boundaries and game state alone.
+- Both factions share eight short gestures. A warrior can scan left and right, scratch the side of the helmet, stretch the neck, shift the upper grip, inspect the hammer, shake out a hand, roll the shoulders or settle into a new stance. Use restrained motion consistent with heavy armor. The upper hand supports the hammer during either one-handed gesture. Return the free glove along a clear path to the shaft.
+- Randomize each warrior’s starting phase, breathing period (3.55–4.65 seconds), strength and gesture schedule. Stagger the first gestures. After a gesture wait 8–25 seconds before requesting another. A busy board can defer the start. Space starts by at least 0.4 seconds and allow at most three gestures at once. Avoid overlapping copies and consecutive repeats on the same warrior.
+- Use one render clock with independent actor state and shared procedural poses. Stagger resting skeleton updates at up to 60 Hz. Reuse pose buffers. No independent timers, extra meshes, particles or draw passes. Reduced motion disables the idle layer and preserves the playable rings.
+- Selection interrupts a gesture immediately and settles the warrior into guard. Never queue input behind an idle gesture. Walking, a hammer strike, a forced continuation, promotion, burning and defeat all have priority. Blend the resting grip through the existing approach and recovery. Keep hammer contact timing, king scale and crown placement. During promotion guide the growing hammer clear of the crown. Resume breathing after playback.
+- Check the full 24-warrior board unattended for at least three real minutes. Verify timing, pose variety, occupancy, hand contact, weapon clearance for regular warriors and kings, input interruption and frame cost. See the [gameplay recording](evidence/idle/idle.mp4) and [idle animation checks](docs/idle-review.md).
+
 ### Match damage
 
 - Separate permanent board wear from match damage. The renderer observes the existing match plan and animation clock. No cosmetic state enters the rules engine.
@@ -29,12 +38,14 @@ Ofir verified the gameplay baseline at `5e94847`. Protect all rules below, board
 - Keep every player-facing message in dedicated language resources, including loading and recovery, all dialogs, rules, HUD prompts, warnings, status, settings, keyboard announcements, tooltips and results. The CYBERCHECKERS name, logo and board coordinates stay in English. Source identifiers and developer documentation stay in English.
 - Apply RTL to the Hebrew interface and isolate embedded coordinate names. Keep the board, axes, camera and input coordinates unchanged. Changing languages must preserve the match.
 
-### Who can move
+### Who can move — animated selection rings
 
 - Use the same legal actions for input and for the illuminated bases. On every new position, determine all eligible warriors of the current side. A possible first jump leaves legal walks available under the burn rule. During a chain only its continuing warrior is eligible.
-- Pulse only the existing bases of unselected eligible warriors. Use a gentle, synchronized sinusoidal brightness change with one full cycle per second, retaining the faction color. A selected warrior, including an automatically selected continuing jumper, has a stronger steady light.
-- Blocked and opposing bases remain steady. Suspend pulsing while gameplay is locked, including moves, strikes, promotion, burns, resolution and game over. Refresh on selection, cancellation, continuation, turn change, recovery and restart.
-- Use the existing frame clock and shared materials. Add no rings, geometry, particles, draw passes, per-warrior timers or per-frame eligibility scans.
+- Draw two concentric segmented tracks on each Babylon.js pedestal. Use angular plates, keyed inner rails, fine ticks, clean gaps and a restrained glow in electric cyan or warm orange. Both factions share the same geometry, markings and timing. Keep the regular base when a warrior becomes a king.
+- Rotate the outer track clockwise once every 5 seconds and the inner track counterclockwise once every 8 seconds while `Match.canPlay(square)` is true. Keep the light steady. A selected warrior retains both rotations, gains brighter segments and has a stationary outline with four fixed pointers. During a capture chain only the continuing warrior has this indicator.
+- Keep blocked and opposing rings dim and still. Suspend the shared clock and show only dim stationary bases during movement, combat, burns, crowning, turn resolution and game over. Resume at the next input opportunity. Restart restores the opening eligibility and clock.
+- Use pedestal-local coordinates for stable placement during orbit, zoom, cinematic framing, walking and promotion. Share one render clock and three state materials across both armies. Update eligibility on match revisions. Keep rings in the existing base draw with no extra particles, per-warrior timers or per-frame allocations for the indicator.
+- Review the [in-game recording](evidence/rings/rings.mp4) and [browser checks and performance comparison](docs/rings-review.md).
 
 ## Mission
 Build a polished, playable, cinematic 3D browser checkers game using Babylon.js. Combine authentic board-game strategy with futuristic armored warriors carrying massive war hammers. Prioritize responsiveness, visual coherence and reliable rules over feature count. Integrate with CYBERSTUDIO conventions where applicable; inspect the existing repository before changing anything. Do not purchase assets, services or dependencies.
@@ -122,7 +133,7 @@ Target smooth 60 FPS at 1080p on RTX 4060 as a proposed benchmark, not a guarant
 - Test rules independently of WebGL, and run real browser end-to-end checks of the rendered board, hammer strikes, burn sequence and turn transitions. Capture screenshots or video evidence where possible. Tests must verify actual behavior, not merely component existence.
 
 - Verify Hebrew as the default across the entire player interface, RTL layout at desktop and phone sizes, accessible labels, and language switching without board changes.
-- Check the actual rendered bases for both armies, blocked and selected warriors, normal play, captures, chains, kings, promotion, burns, restart and locked phases. Capture browser screenshots at both ends of the light cycle.
+- Check the actual rendered bases for both armies, blocked and selected warriors, normal play, captures, chains, kings, promotion, burns, restart and locked phases. Measure the two rotations from rendered pixels, verify the fixed selection outline, and record both factions on the 24-warrior board.
 - Play complete browser matches from initial setup through results. Compare full-board performance with the previous build. Record the actual environment, results, remaining defects and limits.
 
 ## Delivery sequence

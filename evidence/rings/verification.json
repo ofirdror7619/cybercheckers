@@ -1,0 +1,101 @@
+{
+  "cyan": {
+    "normal": {
+      "outer": {
+        "degreesInHalfSecond": -36,
+        "brightness": 438,
+        "fixedError": 158,
+        "returnError": 0
+      },
+      "inner": {
+        "degreesInHalfSecond": 22.5,
+        "brightness": 455,
+        "fixedError": 122,
+        "returnError": 0
+      },
+      "sight": {
+        "degreesInHalfSecond": 0,
+        "brightness": 219,
+        "fixedError": 0,
+        "returnError": 0
+      }
+    },
+    "chosen": {
+      "outer": {
+        "degreesInHalfSecond": -36,
+        "brightness": 508,
+        "fixedError": 181,
+        "returnError": 0
+      },
+      "inner": {
+        "degreesInHalfSecond": 22.5,
+        "brightness": 518,
+        "fixedError": 139,
+        "returnError": 0
+      },
+      "sight": {
+        "degreesInHalfSecond": 0,
+        "brightness": 290,
+        "fixedError": 0,
+        "returnError": 0
+      }
+    }
+  },
+  "amber": {
+    "normal": {
+      "outer": {
+        "degreesInHalfSecond": -36,
+        "brightness": 387,
+        "fixedError": 147,
+        "returnError": 0
+      },
+      "inner": {
+        "degreesInHalfSecond": 22.5,
+        "brightness": 386,
+        "fixedError": 116,
+        "returnError": 0
+      },
+      "sight": {
+        "degreesInHalfSecond": 0,
+        "brightness": 225,
+        "fixedError": 0,
+        "returnError": 0
+      }
+    },
+    "chosen": {
+      "outer": {
+        "degreesInHalfSecond": -36,
+        "brightness": 525,
+        "fixedError": 208,
+        "returnError": 0
+      },
+      "inner": {
+        "degreesInHalfSecond": 22.5,
+        "brightness": 523,
+        "fixedError": 154,
+        "returnError": 0
+      },
+      "sight": {
+        "degreesInHalfSecond": 0,
+        "brightness": 286,
+        "fixedError": 0,
+        "returnError": 0
+      }
+    }
+  },
+  "checks": {
+    "phases": {
+      "READY": 12,
+      "SELECTED": 4,
+      "CAPTURE_ANIMATION": 1978,
+      "TURN_RESOLUTION": 6,
+      "CHAIN_CAPTURE": 228,
+      "PROMOTION_ANIMATION": 124,
+      "MOVE_ANIMATION": 132,
+      "BURN_ANIMATION": 326
+    },
+    "errors": [],
+    "combat": 1978,
+    "clockResumed": true
+  }
+}

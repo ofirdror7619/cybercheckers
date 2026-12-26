@@ -16,6 +16,7 @@
     "@babylonjs/loaders": "9.40.0",
     "@fontsource-variable/heebo": "6.0.0",
     "@fontsource/barlow": "6.0.0",
+    "@fontsource/gveret-levin": "6.0.0",
     "@fontsource/orbitron": "6.0.0",
     "@fontsource/rajdhani": "6.0.0"
   },

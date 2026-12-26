@@ -19,11 +19,12 @@ import { buildArena } from './arena.ts'
 import { Director } from './director.ts'
 import { CombatCamera } from './combat-camera.ts'
 import { marker, type Marker } from './effects.ts'
-import { rgb, X, Z } from './geometry.ts'
+import { rgb, TAU, X, Z } from './geometry.ts'
 
 export type Quality = 'high' | 'balanced' | 'low'
 const homeAlpha = -Math.PI / 2
 const homeBeta = 0.71
+const blinkPeriodMs = 900
 // Wheel and pinch scale the fitted field of view at a fixed camera radius.
 const closestZoom = 0.93
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
@@ -74,6 +75,7 @@ export class Renderer {
   private glow: GlowLayer
   private grid
   private markers = new Map<Marker, Mesh[]>()
+  private destinationMs = 0
   private zoom = closestZoom
   private canvas: HTMLCanvasElement
   private quality: Quality = 'high'
@@ -295,6 +297,20 @@ export class Renderer {
 
   paint(game: Match, ms: number) {
     if (this.active !== game.revision) this.mark(game)
+    if (game.locked || game.selected === null) {
+      this.destinationMs = 0
+    } else {
+      // Each pool shares one material. Keep every landing visible and clickable
+      // through the dim phase, including during a forced continuation.
+      const reduced = game.speed === 'reduced'
+      this.destinationMs = reduced ? 0 : (this.destinationMs + ms) % blinkPeriodMs
+      const wave = Math.cos((TAU * this.destinationMs) / blinkPeriodMs)
+      const alpha = reduced ? 1 : clamp(0.61 + 0.6 * wave, 0.23, 0.99)
+      const steps = this.markers.get('step')?.[0].material
+      const jumps = this.markers.get('jump')?.[0].material
+      if (steps) steps.alpha = alpha
+      if (jumps) jumps.alpha = alpha
+    }
     this.director.frame(game, ms)
     this.combat.update(game)
     this.scene.render()

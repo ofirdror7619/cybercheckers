@@ -1,0 +1,354 @@
+{
+  "checks": [
+    "Hebrew default, local font, unchanged coordinates, only playable rings rotate, including selection",
+    "Keyboard announcement, English switch and persistence, language changes preserve state and projection",
+    "HUD, help, settings, restart, labels and tooltips in Hebrew at ten viewport sizes",
+    "Locked pointer, wheel and keyboard, warning layout and ring reset after starting over",
+    "Hebrew draw result using a test-only one-turn draw limit",
+    "Localized no-script fallback and startup failure with WebGL unavailable"
+  ],
+  "viewportSizes": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "fonts": [
+    {
+      "familyName": "Heebo",
+      "postScriptName": "Heebo-Black",
+      "isCustomFont": true,
+      "glyphCount": 11
+    }
+  ],
+  "opening": [
+    {
+      "square": 1,
+      "change": 0
+    },
+    {
+      "square": 3,
+      "change": 0
+    },
+    {
+      "square": 5,
+      "change": 0
+    },
+    {
+      "square": 7,
+      "change": 0
+    },
+    {
+      "square": 8,
+      "change": 0
+    },
+    {
+      "square": 10,
+      "change": 0
+    },
+    {
+      "square": 12,
+      "change": 0
+    },
+    {
+      "square": 14,
+      "change": 0
+    },
+    {
+      "square": 17,
+      "change": 0
+    },
+    {
+      "square": 19,
+      "change": 0
+    },
+    {
+      "square": 21,
+      "change": 0
+    },
+    {
+      "square": 23,
+      "change": 0
+    },
+    {
+      "square": 40,
+      "change": 169
+    },
+    {
+      "square": 42,
+      "change": 170
+    },
+    {
+      "square": 44,
+      "change": 167
+    },
+    {
+      "square": 46,
+      "change": 175
+    },
+    {
+      "square": 49,
+      "change": 0
+    },
+    {
+      "square": 51,
+      "change": 0
+    },
+    {
+      "square": 53,
+      "change": 0
+    },
+    {
+      "square": 55,
+      "change": 0
+    },
+    {
+      "square": 56,
+      "change": 0
+    },
+    {
+      "square": 58,
+      "change": 0
+    },
+    {
+      "square": 60,
+      "change": 0
+    },
+    {
+      "square": 62,
+      "change": 0
+    }
+  ],
+  "selected": [
+    {
+      "square": 1,
+      "change": 0
+    },
+    {
+      "square": 3,
+      "change": 0
+    },
+    {
+      "square": 5,
+      "change": 0
+    },
+    {
+      "square": 7,
+      "change": 0
+    },
+    {
+      "square": 8,
+      "change": 0
+    },
+    {
+      "square": 10,
+      "change": 0
+    },
+    {
+      "square": 12,
+      "change": 0
+    },
+    {
+      "square": 14,
+      "change": 0
+    },
+    {
+      "square": 17,
+      "change": 0
+    },
+    {
+      "square": 19,
+      "change": 0
+    },
+    {
+      "square": 21,
+      "change": 0
+    },
+    {
+      "square": 23,
+      "change": 0
+    },
+    {
+      "square": 40,
+      "change": 178
+    },
+    {
+      "square": 42,
+      "change": 200
+    },
+    {
+      "square": 44,
+      "change": 175
+    },
+    {
+      "square": 46,
+      "change": 174
+    },
+    {
+      "square": 49,
+      "change": 0
+    },
+    {
+      "square": 51,
+      "change": 0
+    },
+    {
+      "square": 53,
+      "change": 0
+    },
+    {
+      "square": 55,
+      "change": 0
+    },
+    {
+      "square": 56,
+      "change": 0
+    },
+    {
+      "square": 58,
+      "change": 0
+    },
+    {
+      "square": 60,
+      "change": 0
+    },
+    {
+      "square": 62,
+      "change": 0
+    }
+  ],
+  "amber": [
+    {
+      "square": 1,
+      "change": 0
+    },
+    {
+      "square": 3,
+      "change": 0
+    },
+    {
+      "square": 5,
+      "change": 0
+    },
+    {
+      "square": 7,
+      "change": 0
+    },
+    {
+      "square": 8,
+      "change": 0
+    },
+    {
+      "square": 10,
+      "change": 0
+    },
+    {
+      "square": 12,
+      "change": 0
+    },
+    {
+      "square": 14,
+      "change": 0
+    },
+    {
+      "square": 17,
+      "change": 175
+    },
+    {
+      "square": 19,
+      "change": 168
+    },
+    {
+      "square": 21,
+      "change": 168
+    },
+    {
+      "square": 23,
+      "change": 167
+    },
+    {
+      "square": 35,
+      "change": 0
+    },
+    {
+      "square": 40,
+      "change": 0
+    },
+    {
+      "square": 44,
+      "change": 0
+    },
+    {
+      "square": 46,
+      "change": 0
+    },
+    {
+      "square": 49,
+      "change": 0
+    },
+    {
+      "square": 51,
+      "change": 0
+    },
+    {
+      "square": 53,
+      "change": 0
+    },
+    {
+      "square": 55,
+      "change": 0
+    },
+    {
+      "square": 56,
+      "change": 0
+    },
+    {
+      "square": 58,
+      "change": 0
+    },
+    {
+      "square": 60,
+      "change": 0
+    },
+    {
+      "square": 62,
+      "change": 0
+    }
+  ]
+}

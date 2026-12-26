@@ -13,7 +13,7 @@
 
 ## Redistributed software and fonts
 
-Babylon.js core and loaders 9.40.0 use the [Apache 2.0 license](../public/licenses/Babylon-Apache-2.0.md). See the [Babylon notices](../public/licenses/Babylon-NOTICE.md). The build uses Latin subsets of [Orbitron](../public/licenses/orbitron-OFL.txt), [Rajdhani](../public/licenses/rajdhani-OFL.txt) and [Barlow](../public/licenses/barlow-OFL.txt) from Fontsource. The Hebrew interface uses [Heebo Variable](../public/licenses/heebo-OFL.txt) from Fontsource. The font files are bundled locally. Their SIL Open Font Licenses ship in `public/licenses`. See the lockfile for exact package versions.
+Babylon.js core and loaders 9.40.0 use the [Apache 2.0 license](../public/licenses/Babylon-Apache-2.0.md). See the [Babylon notices](../public/licenses/Babylon-NOTICE.md). The build uses Latin subsets of [Orbitron](../public/licenses/orbitron-OFL.txt), [Rajdhani](../public/licenses/rajdhani-OFL.txt) and [Barlow](../public/licenses/barlow-OFL.txt) from Fontsource. The Hebrew interface uses [Heebo Variable](../public/licenses/heebo-OFL.txt) and the author credit uses [Gveret Levin](../public/licenses/gveret-levin-OFL.txt) from Fontsource. The font files are bundled locally. Their SIL Open Font Licenses ship in `public/licenses`. See the lockfile for exact package versions.
 
 ## Generation records
 

@@ -52,7 +52,9 @@ The browser checked the HUD, native labels and tooltips, [help](../evidence/he-g
 
 Tested sizes were 320 × 568, 360 × 640, 390 × 844, 768 × 1024, 844 × 390, 1024 × 768, 1280 × 720, 1366 × 768, 1440 × 900 and 1920 × 1080. No horizontal clipping or collisions were detected in these checks.
 
-## Base indicators
+## Earlier base indicators
+
+The current build uses [counter-rotating selection rings](rings-review.md). The measurements below describe the earlier pulsing bases.
 
 Compare the [bright phase](../evidence/pulse-bright.png), [dim phase](../evidence/pulse-dim.png) and [C3 selection](../evidence/selected.png). Chrome measured a 1,000 ms cycle after the pulse speed change. The browser read 10 × 16 pixel patches on the existing bases directly from the WebGL back buffer, with idle body motion disabled to keep foreground hammers still. The values below are mean sums of the three color channels, rounded to whole numbers. They measure screen brightness changes, independently of the material assignment checks.
 

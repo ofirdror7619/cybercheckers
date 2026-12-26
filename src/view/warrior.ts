@@ -4,6 +4,7 @@ import type { Scene } from '@babylonjs/core/scene'
 import type { Material } from '@babylonjs/core/Materials/material'
 import type { Mesh } from '@babylonjs/core/Meshes/mesh'
 import { Assembly, TAU } from './geometry.ts'
+import { IdleMotion } from './idle.ts'
 import { WarriorPose } from './warrior-pose.ts'
 import type { Side } from '../game/rules.ts'
 
@@ -45,6 +46,7 @@ export class Warrior {
   readonly body: Mesh
   readonly plinth: Mesh
   readonly crown: Mesh
+  readonly idle = new IdleMotion()
   private joints: WarriorPose
   private point = Vector3.Zero()
   constructor(
@@ -79,10 +81,7 @@ export class Warrior {
   scaleBody(width: number, height = width) {
     this.body.scaling.set(width, height * (this.crown.isEnabled() ? 1.15 : 1), width)
   }
-  breathe(shift: number) {
-    this.joints.breathe(shift)
-  }
-  pose(stride: number, attack = -1, ground = false) {
-    this.joints.pose(stride, attack, ground)
+  pose(stride: number, attack = -1, ground = false, idle?: IdleMotion) {
+    this.joints.pose(stride, attack, ground, idle)
   }
 }

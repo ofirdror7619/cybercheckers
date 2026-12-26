@@ -11,6 +11,7 @@ export const en = {
     'Checkers board. Use the arrow keys to move, Enter or Space to choose and Escape to deselect.',
   controls: 'Game controls',
   local: 'Local multiplayer',
+  credit: 'Written by Ofir Dror',
   guide: 'How to play',
   sound: 'Sound effects',
   mute: 'Mute sound',

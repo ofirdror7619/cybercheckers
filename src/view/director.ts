@@ -3,6 +3,7 @@ import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector'
 import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator'
 import type { Match } from '../game/match.ts'
 import type { Side } from '../game/rules.ts'
+import { IdleClock } from './idle.ts'
 import { ringMaterial } from './rings.ts'
 import { forge } from './armor.ts'
 import { floorTime } from './warrior-pose.ts'
@@ -24,6 +25,8 @@ export class Director {
   private idleBase
   private playableBase
   private selectedBase
+  private idleClock = new IdleClock()
+  private cast: Warrior[] = []
   private ringSeconds = 0
   private previousPosition?: Match['position']
   private revision = -1
@@ -54,6 +57,7 @@ export class Director {
         if (piece?.side === faction) {
           const w = new Warrior(scene, piece.id, armor.model, armor[faction], foot, crown, faction)
           this.actors.set(piece.id, w)
+          this.cast.push(w)
           shadows.addShadowCaster(w.body, false)
         }
       foot.dispose()
@@ -70,7 +74,11 @@ export class Director {
     this.revision = game.revision
     // The final frame still belongs to the same action. Keep its one-shot cues latched.
     if (game.phase === 'TURN_RESOLUTION') return
-    if (this.previousPosition !== game.position && !game.last) this.ringSeconds = 0
+    if (this.previousPosition !== game.position && !game.last) {
+      this.ringSeconds = 0
+      this.idleClock.reset()
+      for (const w of this.cast) w.idle.reset()
+    }
     this.previousPosition = game.position
     for (const w of this.actors.values()) {
       w.body.setEnabled(false)
@@ -93,7 +101,6 @@ export class Director {
       w.body.position.set(X(i), 0, Z(i))
       w.plinth.position.copyFrom(w.body.position)
       w.body.metadata.square = i
-      w.pose(0)
     })
     this.warning.setEnabled(false)
     this.effects.stop(!game.action)
@@ -105,6 +112,8 @@ export class Director {
   }
 
   frame(game: Match, ms: number) {
+    const changed =
+      game.revision !== this.revision || this.effects.reduced !== (game.speed === 'reduced')
     if (game.revision !== this.revision) this.align(game)
     const reduced = (this.effects.reduced = game.speed === 'reduced')
     // Both rotations wrap together at 40 seconds. Selection and chain input
@@ -116,17 +125,27 @@ export class Director {
     }
     this.time += ms * 0.002
     this.damage.sync(game, this.time, this.effects.low)
-    for (const [id, w] of this.actors)
-      if (w.body.isEnabled() && !reduced) {
-        const action = game.action
-        if (action && game.position.board[action.from]?.id === id) continue
-        w.breathe(Math.sin(this.time + id) * 0.009)
-      }
     const act = game.action
-    if (act && game.promoting) {
-      const promoted = this.actors.get(game.displayBoard[act.to]!.id)!
-      promoted.setKing(true, ease(game.progress))
-    } else if (act) {
+    const promoting = game.promoting
+    const clock = this.idleClock
+    clock.time += ms / 1000
+    for (let index = 0; index < this.cast.length; index++) {
+      const w = this.cast[index]
+      if (!w.body.isEnabled()) {
+        if (w.idle.action >= 0) w.idle.update(clock, false, true, false, true, true)
+        continue
+      }
+      const i = w.body.metadata.square
+      const mover = !!act && i === (promoting ? act.to : act.from)
+      const involved = mover || i === act?.victim || i === act?.burn
+      const sample = w.idle.update(clock, game.selected === i, involved, !game.locked, reduced, changed)
+      if (mover) {
+        if (!promoting) continue
+        w.setKing(true, ease(game.progress))
+      }
+      if (sample) w.pose(0, -1, false, w.idle)
+    }
+    if (act && !promoting) {
       const p = game.position
       const at = (i: number) => this.actors.get(p.board[i]!.id)!
       const { from, to, victim, burn } = act
@@ -163,7 +182,12 @@ export class Director {
       attacker.plinth.position.set(x, 0, z)
       attacker.body.rotation.y = turn + angle * face
       const hit = capture && t >= 0.6 && !this.impact
-      attacker.pose(reduced ? 0 : Math.sin(stride * TAU), capture ? (hit ? 0.6 : walk) : -1, ground)
+      attacker.pose(
+        reduced ? 0 : Math.sin(stride * TAU),
+        capture ? (hit ? 0.6 : walk) : -1,
+        ground,
+        attacker.idle,
+      )
       if (capture) {
         const victimBody = at(victim)
         this.effects.trail.update(attacker, t, !reduced)

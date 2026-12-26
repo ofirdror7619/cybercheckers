@@ -1,6 +1,7 @@
 import { Bone } from '@babylonjs/core/Bones/bone'
 import type { Skeleton } from '@babylonjs/core/Bones/skeleton'
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector'
+import type { IdleMotion } from './idle.ts'
 import { bind } from './warrior-skin.ts'
 
 // Time, grip XYZ (mm), shaft pitch/roll, die twist, hand separation,
@@ -74,6 +75,7 @@ export class WarriorPose {
   private x = Vector3.Zero()
   private y = Vector3.Zero()
   private z = Vector3.Zero()
+  private wrist = Quaternion.Identity()
   private q = Quaternion.Identity()
   private rotation = Quaternion.Identity()
   private grip = Array<number>(strike[0].length).fill(0)
@@ -98,10 +100,6 @@ export class WarriorPose {
     bones[11].setScale(this.axes.setAll(size))
   }
 
-  breathe(shift: number) {
-    this.bones[0].position = this.axes.set(0, height + shift, 0)
-  }
-
   // Orient the segment along local -Y, keeping its armored outside facing out.
   private segment(i: number, start: Vector3, end: Vector3, length: number) {
     const b = this.bones[i]
@@ -118,12 +116,11 @@ export class WarriorPose {
     b.setScale(this.axes.set(1, scale, 1))
   }
 
-  private arm(s: number, spacing: number) {
+  private arm(s: number, spacing: number, idle?: IdleMotion) {
     const i = s < 0 ? 2 : 3
     const palm = this.palm
     palm.set(0, spacing, 0).rotateByQuaternionToRef(this.rotation, palm).addInPlace(this.origin)
     const hand = this.bones[i + 7]
-    hand.position = palm
     // Orient each glove around the axis independently of the striking faces.
     this.y.set(0, 1, 0).rotateByQuaternionToRef(this.rotation, this.y)
     this.x.set(1, -0.18 * s, -0.98 * s)
@@ -131,18 +128,47 @@ export class WarriorPose {
     this.z.normalize()
     Vector3.CrossToRef(this.y, this.z, this.x)
     Quaternion.RotationQuaternionFromAxisToRef(this.x, this.y, this.z, this.q)
+    // The upper glove always carries the hammer. The lower glove clears
+    // the shaft along an outward arc before lifting to the temple.
+    const reach = s > 0 && idle ? idle.reach : 0
+    const release = s > 0 && idle ? idle.release : 0
+    if (idle && (reach || release)) {
+      const free = reach + release
+      const arc = 4 * free * (1 - free)
+      palm.x += (0.139 - palm.x) * reach + (0.236 - palm.x) * release + (reach ? 0.105 : 0.035) * arc
+      palm.y +=
+        (0.438 + 0.014 * idle.scratch - palm.y) * reach +
+        (-0.045 + 0.018 * idle.flick - palm.y) * release
+      palm.z +=
+        (0.039 + 0.012 * idle.scratch - palm.z) * reach +
+        (0.16 - palm.z) * release +
+        (reach ? 0.102 : 0.025) * arc
+      Quaternion.RotationYawPitchRollToRef(
+        -0.3,
+        0.12,
+        reach ? -0.86 + 0.12 * idle.scratch : 0.62 + 0.21 * idle.flick,
+        this.wrist,
+      )
+      Quaternion.SlerpToRef(this.q, this.wrist, free, this.q)
+      this.x.set(1, 0, 0).rotateByQuaternionToRef(this.q, this.x)
+    }
+    hand.position = palm
     hand.setRotationQuaternion(this.q)
     palm.addInPlace(this.x.scaleInPlace(s * 0.094))
-    const shoulder = this.shoulder.set(s * 0.175, 0.266, 0)
+    const shoulder = this.shoulder.set(
+      s * 0.175,
+      0.266 + (idle?.shoulder ?? 0) * 0.001,
+      (idle?.retract ?? 0) * 0.001,
+    )
     // Two-link solution. The elbow pole stays outside the breastplate.
     palm.subtractToRef(shoulder, this.y)
     const d = this.y.length()
     this.y.normalize()
     const along = (d * d + 0.186 ** 2 - 0.218 ** 2) / (2 * d)
     // Ease the last few degrees of extension instead of snapping to a straight elbow.
-    const reach = 0.186 ** 2 - along ** 2
-    const lift = Math.sqrt((reach + Math.hypot(reach, 0.002)) / 2)
-    this.bend.set(s * 0.92, -1, -0.18)
+    const slack = 0.186 ** 2 - along ** 2
+    const lift = Math.sqrt((slack + Math.hypot(slack, 0.002)) / 2)
+    this.bend.set(s * 0.92, -1, -0.18 + reach * 1.35)
     this.y.scaleToRef(Vector3.Dot(this.bend, this.y), this.x)
     this.bend.subtractInPlace(this.x).normalize().scaleInPlace(lift)
     this.y.scaleToRef(along, this.elbow)
@@ -151,7 +177,7 @@ export class WarriorPose {
     this.segment(i + 5, this.elbow, palm, 0.2)
   }
 
-  private leg(s: number, stride: number) {
+  private leg(s: number, stride: number, planted: boolean) {
     const g = this.grip
     const hip = this.waist.set(s * 0.086, 0, s * 0.036)
     Quaternion.RotationYawPitchRollToRef(g[8], 0, 0, this.q)
@@ -171,7 +197,7 @@ export class WarriorPose {
     this.link(5 + k, 12 + k, hip, knee)
     this.link(12 + k, 14 + k, knee, foot)
     this.bones[14 + k].position = foot
-    this.bones[14 + k].setRotation(this.axes.set(-stride * s * 0.17, g[8] * 0.11, 0))
+    this.bones[14 + k].setRotation(this.axes.set(-stride * s * 0.17, planted ? 0 : g[8] * 0.11, 0))
   }
 
   private link(i: number, j: number, start: Vector3, end: Vector3) {
@@ -187,7 +213,7 @@ export class WarriorPose {
     bone.setScale(this.axes.set(1, stretch, 1))
   }
 
-  pose(stride: number, t: number, ground: boolean) {
+  pose(stride: number, t: number, ground: boolean, idle?: IdleMotion) {
     let j = 1
     while (j < strike.length - 1 && t > strike[j][0]) j++
     const a = strike[j - 1],
@@ -208,6 +234,33 @@ export class WarriorPose {
         g[i] += (target - g[i]) * weight
       }
     }
+    // Keep the die above the shoulder within the tile. Use the existing
+    // approach and recovery to unfold into the unchanged combat stroke.
+    let headRoom = 0,
+      crownTilt = 0
+    if (idle) {
+      const u = t < 0.19 ? Math.min(1, 1 - t / 0.19) : Math.max(0, (t - 0.87) / 0.13)
+      const rest = u * u * (3 - 2 * u)
+      this.bones[4].getScaleToRef(this.axes)
+      const growth = (this.axes.x - 1) * 4
+      headRoom = rest * growth
+      // The full crown is already present as the hammer grows. Carry
+      // the die around it, then bring the haft back toward the center.
+      const arc = growth * (1 - growth)
+      crownTilt = -0.71 * arc
+      g[1] += rest * (88 - 51 * growth - 84 * arc - guard[0])
+      g[2] += rest * (552 + 26 * growth + 64 * arc - guard[1]) + idle.lift
+      g[3] += rest * (245 + 24 * growth - guard[2])
+      g[4] += rest * (-0.218 - 0.03 * growth - guard[3])
+      g[5] += rest * (0.697 - 0.29 * growth - guard[4])
+      g[6] += rest * (-0.42 - guard[5]) + idle.die
+      g[7] += idle.slide
+      g[8] += idle.hips
+      g[9] += idle.twist
+      g[10] -= 0.012 * idle.breath
+      g[11] += idle.lower
+      g[12] += idle.shift
+    }
     const step = Math.max(0, stride)
     this.origin.set(g[1] / 1000, (g[2] - hip) / 1000 + step * 0.052, g[3] / 1000 + step * 0.032)
     Quaternion.RotationAxisToRef(Vector3.RightReadOnly, g[4] + stride * 0.05, this.rotation)
@@ -219,14 +272,25 @@ export class WarriorPose {
     // the matrix here would decompose it every frame and drift from unit scale.
     this.bones[4].position = this.origin
     this.bones[4].setRotationQuaternion(this.rotation)
-    this.arm(-1, g[7] / 1000)
-    this.arm(1, 0)
+    this.arm(-1, g[7] / 1000, idle)
+    this.arm(1, 0, idle)
     this.bones[0].position = this.axes.set(g[12] * 0.001, height - g[11] * 0.001, g[13] * 0.001)
     this.bones[11].position = this.axes
     this.bones[11].setRotation(this.axes.set(0, g[8], 0))
-    this.bones[0].setRotation(this.axes.set(g[10], g[9] + stride * 0.1, 0))
-    this.bones[1].setRotation(this.axes.set(-0.7 * g[10], -0.68 * g[9], 0))
-    this.leg(-1, stride)
-    this.leg(1, stride)
+    const breath = idle?.breath ?? 0
+    this.bones[0].setScale(
+      this.axes.set(size + 0.007 * breath, size + 0.009 * breath, size + 0.013 * breath),
+    )
+    this.bones[0].setRotation(this.axes.set(g[10], g[9] + stride * 0.1, idle?.roll ?? 0))
+    this.bones[1].setRotation(
+      this.axes.set(
+        -0.7 * g[10] + (idle?.nod ?? 0) * (1 - 0.55 * headRoom) - 0.042 * headRoom,
+        -0.68 * g[9] + (idle?.yaw ?? 0),
+        (idle?.tilt ?? 0) + crownTilt,
+      ),
+    )
+    const planted = !!idle && t < 0 && stride === 0
+    this.leg(-1, stride, planted)
+    this.leg(1, stride, planted)
   }
 }

@@ -97,8 +97,8 @@ async function compareRings(selected = null) {
     const bytes = new Uint8Array(w * h * 4)
     const viewport = view.camera.viewport.toGlobal(w, h)
     const read = () =>
-      new Promise((resolve,reject) => {
-        const timeout = setTimeout(() => reject(Error("No ring samples")), 3000)
+      new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(Error('No ring samples')), 3000)
         view.scene.onAfterRenderObservable.addOnce(() => {
           gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, bytes)
           const matrix = view.scene.getTransformMatrix()
