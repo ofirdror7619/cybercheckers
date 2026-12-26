@@ -1,0 +1,31 @@
+# Asset provenance
+
+## Original work
+
+- The arena, machined metal tiles, armor, hammer, king upgrades, lighting map, particle sprites and animation tracks are built locally in `src/view`. The warriors are procedural first-pass models with seven rigid joints and independent Babylon skeletons. No marketplace models, proprietary game assets or external texture downloads are used.
+- The vector mark in `public/mark.svg` and the controls in `src/icons.ts` were drawn for this game.
+- The built-in ImageGen tool generated `public/factions.png` as a single original portrait sheet. The two halves are displayed through CSS. There is no image-generation dependency at runtime.
+- OpenAI Sound generated the original steel impact used in `public/impact.mp3`. Its first 21 ms were trimmed, then a 3 ms fade-in was applied and the result encoded using FFmpeg with libmp3lame quality 2. The 1.6 s source and the 1.579 s export were auditioned. Selection, footsteps, promotion and the burn use short synthesized Web Audio effects in `src/audio.ts`. No music or remotely hosted audio is needed.
+
+## Redistributed software and fonts
+
+Babylon.js core and loaders 9.40.0 use the [Apache 2.0 license](../public/licenses/Babylon-Apache-2.0.md). See the [Babylon notices](../public/licenses/Babylon-NOTICE.md). The build uses Latin subsets of [Orbitron](../public/licenses/orbitron-OFL.txt), [Rajdhani](../public/licenses/rajdhani-OFL.txt) and [Barlow](../public/licenses/barlow-OFL.txt) from Fontsource. The Hebrew interface uses [Heebo Variable](../public/licenses/heebo-OFL.txt) from Fontsource. The font files are bundled locally. Their SIL Open Font Licenses ship in `public/licenses`. See the lockfile for exact package versions.
+
+## Generation records
+
+### Built-in ImageGen prompt
+
+```text
+Use case: stylized-concept
+Asset type: ONE landscape 2:1 aspect ratio videogame character portrait texture atlas, exactly TWO equal SQUARE pictures touching edge-to-edge side by side. Every half has its own complete close up bust portrait. No text, lettering, borders, frames, divider or UI.
+For a high-end original sci-fi strategy videogame. Two rival, formidable futuristic armored hammer knights, only helmets, neck and tops of their massive shoulders. Captured in beautiful AAA game key art, very photorealistic sculpted hard-surface 3D materials with intricate machined details and little scratches. Make a simple bold silhouette readable at thumbnail size. Dark near-black navy atmosphere with vivid colored hazy backlight and a few flying sparks and particles. Helmet top visible with 10% headroom. Heroic, eye-level, fierce focus, centered in each square. Faces ENTIRELY enclosed. Strong directional silver rim highlights on edges, very deep shadows.
+LEFT HALF: hero looking toward the RIGHT in three-quarter view. Sleek cobalt gunmetal and titanium tactical paladin helmet with beveled swept back plates, cyan enameled temple inserts and electric bright cyan single thin shining slit V visor. Cool cyan backlight and blue sparks.
+RIGHT HALF: rival looking toward the LEFT in three-quarter view. Heavier angular obsidian gunmetal intimidating brutish helmet with bronze-orange armor on top, angular cheek guards, ember orange enamel, and a fierce molten amber narrow glowing eye slit in shadow under the heavy brow. Warm amber orange backlight and fiery sparks. 
+The two original helmet designs must be distinct. Absolutely no text or symbols or watermarks. No horns, no human skin, no weapons.
+```
+
+### Sound effect prompt
+
+```text
+A single game sound effect. A giant futuristic war hammer slams onto heavy steel armor at the very start, one incredibly powerful tight metallic crunchy impact with a massive low-end thump and a short bright metallic ringing tail decaying rapidly into silence. Close, crisp cinematic stereo Foley. No music or voices.
+```

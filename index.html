@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="he-IL" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>CYBERCHECKERS</title>
+    <meta name="theme-color" content="#050a11" />
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" href="/factions.png" as="image" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="arena" tabindex="0" aria-describedby="message"></canvas>
+    <div id="shade"></div>
+    <header>
+      <div class="brand">
+        <img src="/mark.svg" alt="" />
+        <div>
+          <h1 lang="en" dir="ltr">CYBER<span>CHECKERS</span></h1>
+          <small><i></i><span id="local"></span></small>
+        </div>
+      </div>
+      <nav id="toolbar">
+        <button id="guide" data-icon="book"><span id="guideText"></span></button>
+        <button id="sound" aria-pressed="true"></button>
+        <button id="settings" data-icon="settings"></button>
+        <button id="restart" data-icon="restart"></button>
+      </nav>
+    </header>
+    <section id="turn" aria-live="polite">
+      <small id="counter"></small>
+      <div class="turntitle">
+        <i></i>
+        <h2 id="who"></h2>
+        <i></i>
+      </div>
+    </section>
+    <aside id="Cyan" class="player active"></aside>
+    <aside id="Amber" class="player"></aside>
+    <footer>
+      <div class="hints">
+        <span data-icon="orbit"><span id="drag"></span></span>
+        <span data-icon="mouse"><span id="scroll"></span></span>
+      </div>
+      <div id="message" role="status"></div>
+      <button id="reset" data-icon="camera"><span id="resetText"></span></button>
+    </footer>
+    <span id="sr" class="sr" aria-live="polite"></span>
+    <dialog id="panel" aria-labelledby="title">
+      <form method="dialog"><button id="close" data-icon="close"></button></form>
+      <h2 id="title"></h2>
+      <div id="content"></div>
+    </dialog>
+    <section id="loading" role="status">
+      <img src="/mark.svg" alt="" />
+      <p id="loadText"><!--loading--></p>
+      <button id="retry" hidden></button>
+    </section>
+    <noscript><!--no-script--></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

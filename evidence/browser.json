@@ -1,0 +1,16 @@
+{
+  "chrome": "159.0.8154.113",
+  "checks": [
+    "24 visible warriors, rules and sound controls, real mouse moves, rapid clicks, legal highlights and physical hammer strike",
+    "A different walker burns only the lowest eligible index",
+    "Evasion burns the mover at destination with live flame, smoke and sparks before removal, locked until the next turn",
+    "Two forced jumps, two confirmed impacts, one turn",
+    "One synchronized sound trigger per strike and per burn",
+    "Promotion, visible crown, restart during fire, elimination and play again",
+    "Keyboard, touch in portrait and landscape, resize, reduced motion and quality switching",
+    "Orbit, zoom, reset, WebGL context loss mid-move, one commit, next move accepted",
+    "30 capture interruptions and resets with stable resource counts 150/24/24/18/36/3",
+    "Babylon glTF loader imports and disposes a three-vertex binary GLB",
+    "Production build accepts moves without test hooks"
+  ]
+}
