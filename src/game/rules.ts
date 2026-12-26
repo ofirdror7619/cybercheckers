@@ -11,6 +11,7 @@ export type Position = Readonly<{
   side: Side
   turn: number
   chain: number | null
+  promotionPending: boolean
   threats: readonly number[]
   playable: readonly number[]
   quietTurns: number
@@ -30,25 +31,33 @@ export const coordinate = (i: number) => 'ABCDEFGH'[col(i)] + (8 - row(i))
 export const opponent = (side: Side) => (side === 'Cyan' ? 'Amber' : 'Cyan')
 const inside = (v: number) => v >= 0 && v < 8
 
-function moves(board: Board, from: number, jumpsOnly: boolean): Move[] {
+type MovePhase = 'initial' | 'continuation'
+
+function moves(board: Board, from: number, phase: MovePhase): Move[] {
   const piece = board[from]
   const out: Move[] = []
-  if (!piece) return out
-  for (const dy of piece.king ? [-1, 1] : [piece.side === 'Cyan' ? -1 : 1]) {
+  if (!piece || !dark(from)) return out
+  const forward = piece.side === 'Cyan' ? -1 : 1
+  for (const dy of [-1, 1]) {
+    if (!piece.king && phase === 'initial' && dy !== forward) continue
     for (const dx of [-1, 1]) {
-      if (!inside(col(from) + dx) || !inside(row(from) + dy)) continue
       const step = dx + 8 * dy
-      const near = from + step
-      const far = near + step
-      if (!board[near]) {
-        if (!jumpsOnly) out.push({ from, to: near, victim: null })
-      } else if (
-        board[near].side !== piece.side &&
-        inside(col(from) + 2 * dx) &&
-        inside(row(from) + 2 * dy) &&
-        !board[far]
-      ) {
-        out.push({ from, to: far, victim: near })
+      let x = col(from) + dx
+      let y = row(from) + dy
+      while (inside(x) && inside(y)) {
+        const square = x + 8 * y
+        const blocker = board[square]
+        if (blocker) {
+          // The first occupied square ends the ray, even for a king.
+          const landing = square + step
+          if (blocker.side !== piece.side && inside(x + dx) && inside(y + dy) && !board[landing])
+            out.push({ from, to: landing, victim: square })
+          break
+        }
+        if (phase === 'initial') out.push({ from, to: square, victim: null })
+        if (!piece.king) break
+        x += dx
+        y += dy
       }
     }
   }
@@ -57,7 +66,7 @@ function moves(board: Board, from: number, jumpsOnly: boolean): Move[] {
 
 export function legal(p: Position, from: number): Move[] {
   if (p.result || p.board[from]?.side !== p.side || (p.chain !== null && p.chain !== from)) return []
-  return moves(p.board, from, p.chain !== null)
+  return moves(p.board, from, p.chain === null ? 'initial' : 'continuation')
 }
 
 export function turnStart(board: Board, side: Side, turn = 1, quietTurns = 0, drawLimit = 0): Position {
@@ -72,7 +81,7 @@ export function turnStart(board: Board, side: Side, turn = 1, quietTurns = 0, dr
       return
     }
     mine++
-    const options = moves(board, square, false)
+    const options = moves(board, square, 'initial')
     if (options.length) playable.push(square)
     if (options.some((m) => m.victim !== null)) threats.push(square)
   })
@@ -88,6 +97,7 @@ export function turnStart(board: Board, side: Side, turn = 1, quietTurns = 0, dr
     threats,
     playable: result ? [] : playable,
     chain: null,
+    promotionPending: false,
     result,
   }
 }
@@ -107,20 +117,23 @@ export function plan(p: Position, from: number, to: number, drawLimit = 0): Acti
   if (!move) return null
   const board = p.board.slice()
   const mover = board[from]!
-  const promote = !mover.king && row(to) === (p.side === 'Cyan' ? 0 : 7)
+  const earnedCrown = p.promotionPending || (!mover.king && row(to) === (p.side === 'Cyan' ? 0 : 7))
   board[from] = null
-  board[to] = promote ? { ...mover, king: true } : mover
+  board[to] = mover
   let burn: number | null = null
   if (move.victim !== null) {
     board[move.victim] = null
-    if (!promote && moves(board, to, true).length) {
-      const next = { ...p, board, chain: to, playable: [to], quietTurns: 0 }
-      return { ...move, burn, promote, next }
+    // A visit to the back rank earns the crown, but never extends this jump's range.
+    if (moves(board, to, 'continuation').length) {
+      const next = { ...p, board, chain: to, promotionPending: earnedCrown, playable: [to], quietTurns: 0 }
+      return { ...move, burn, promote: false, next }
     }
   } else if (p.threats.length) {
     burn = p.threats.includes(from) ? to : p.threats[0]
     board[burn] = null
   }
+  const promote = earnedCrown && burn !== to
+  if (promote) board[to] = { ...mover, king: true }
   const quiet = move.victim === null && burn === null && !promote ? p.quietTurns + 1 : 0
   const next = turnStart(board, opponent(p.side), p.turn + 1, quiet, drawLimit)
   return { ...move, promote, burn, next }

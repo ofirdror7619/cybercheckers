@@ -124,11 +124,13 @@ export class Director {
       const step = Math.floor(stride * 2.35)
       if (step > this.steps && !burning && !reduced) this.audio.cue('step')
       this.steps = step
-      const travel = capture
-        ? 0.14 * ease(span(walk, 0, 0.32)) + 0.86 * ease(span(walk, 0.69, 1))
-        : ease(walk)
       const dx = X(to) - X(from),
         dz = Z(to) - Z(from)
+      // Keep the original hammer reach regardless of the distance to the planned victim.
+      const approach = capture ? (Math.abs(X(victim) - X(from)) - 0.72) / Math.abs(dx) : 0
+      const travel = capture
+        ? approach * ease(span(walk, 0, 0.32)) + (1 - approach) * ease(span(walk, 0.69, 1))
+        : ease(walk)
       const x = X(from) + dx * travel,
         z = Z(from) + dz * travel
       const turn = heading(p.side)
