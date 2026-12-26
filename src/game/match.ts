@@ -7,11 +7,17 @@ export type Phase =
   | 'CAPTURE_ANIMATION'
   | 'CHAIN_CAPTURE'
   | 'BURN_ANIMATION'
+  | 'PROMOTION_ANIMATION'
   | 'TURN_RESOLUTION'
   | 'GAME_OVER'
 export type Speed = 'cinematic' | 'fast' | 'reduced'
 
-const durations = { MOVE_ANIMATION: 660, CAPTURE_ANIMATION: 1490, BURN_ANIMATION: 1630 }
+const durations = {
+  MOVE_ANIMATION: 660,
+  CAPTURE_ANIMATION: 1490,
+  BURN_ANIMATION: 1630,
+  PROMOTION_ANIMATION: 650,
+}
 
 export class Match {
   private state: Position = opening()
@@ -34,6 +40,16 @@ export class Match {
   get action() {
     return this.pending
   }
+  get promoting() {
+    return (
+      this.stage === 'PROMOTION_ANIMATION' ||
+      (this.stage === 'TURN_RESOLUTION' && !!this.pending?.promote)
+    )
+  }
+  get displayBoard() {
+    // At promotion the last walk, capture and any penalty have already played.
+    return this.promoting ? this.pending!.next.board : this.state.board
+  }
   get progress() {
     return Math.min(1, this.elapsed / this.duration)
   }
@@ -55,7 +71,11 @@ export class Match {
 
   private settle() {
     this.selected = this.state.chain
-    this.stage = this.state.result ? 'GAME_OVER' : this.selected !== null ? 'CHAIN_CAPTURE' : 'READY'
+    this.stage = this.state.result
+      ? 'GAME_OVER'
+      : this.selected !== null
+        ? 'CHAIN_CAPTURE'
+        : 'READY'
     this.elapsed = 0
     this.revision++
   }
@@ -104,6 +124,8 @@ export class Match {
     if (this.elapsed < this.duration) return
     if (this.stage === 'MOVE_ANIMATION' && this.pending.burn !== null) {
       this.animate('BURN_ANIMATION')
+    } else if (this.pending.promote && this.stage !== 'PROMOTION_ANIMATION') {
+      this.animate('PROMOTION_ANIMATION')
     } else {
       this.stage = 'TURN_RESOLUTION'
       this.revision++

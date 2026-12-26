@@ -4,6 +4,7 @@ import { Renderer } from './view/renderer.ts'
 import { Sound } from './audio.ts'
 import { controls } from './input.ts'
 import { element, HUD } from './ui.ts'
+import { scenario } from '../tests/scenarios.ts'
 
 initializeLanguage()
 element('loadText').textContent = t.loading
@@ -24,6 +25,10 @@ function start() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) game.speed = 'reduced'
   const audio = new Sound()
   const view = new Renderer(canvas, game, audio)
+  if (import.meta.env.DEV || import.meta.env.MODE === 'validation') {
+    const review = scenario(new URLSearchParams(location.search).get('scenario') ?? '')
+    if (review) game.reset(review)
+  }
   const ui = new HUD(game, view, audio)
   const events = new AbortController()
   const { signal } = events

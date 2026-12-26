@@ -1,7 +1,7 @@
 {
   "checks": [
     "Hebrew default, local font, unchanged coordinates, GPU brightness only changes on playable bases, selection brighter and steady",
-    "Measured a smooth shared cycle near 1.5 seconds",
+    "Measured a smooth shared cycle near one second",
     "Keyboard announcement, English switch and persistence, language changes preserve state and projection",
     "HUD, help, settings, restart, labels and tooltips in Hebrew at ten viewport sizes",
     "Locked pointer, wheel and keyboard, warning layout and pulse reset after starting over",
@@ -151,9 +151,9 @@
     },
     {
       "square": 46,
-      "bright": 297,
-      "dim": 240,
-      "delta": 57
+      "bright": 301,
+      "dim": 245,
+      "delta": 56
     },
     {
       "square": 49,
@@ -350,7 +350,7 @@
       "delta": 0
     }
   ],
-  "period": 1501.300000011921,
+  "period": 999.9000000357628,
   "amber": [
     {
       "square": 1,
@@ -403,8 +403,8 @@
     {
       "square": 17,
       "bright": 315,
-      "dim": 230,
-      "delta": 85
+      "dim": 229,
+      "delta": 86
     },
     {
       "square": 19,
@@ -415,8 +415,8 @@
     {
       "square": 21,
       "bright": 323,
-      "dim": 239,
-      "delta": 84
+      "dim": 238,
+      "delta": 85
     },
     {
       "square": 23,

@@ -24,6 +24,9 @@ export function controls(
     startX = 0,
     startY = 0
   let valid = false
+  // The board handles swipes and pinches via pointer events. Cancel the browser's
+  // fling gesture so a tap on a camera button immediately after a swipe still clicks.
+  canvas.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false, signal })
   canvas.addEventListener(
     'pointerdown',
     (e) => {
@@ -49,7 +52,7 @@ export function controls(
       if (!pos) {
         const i = view.pick(x, y, game)
         const allowed = game.choices.some((m) => m.to === i) || game.canPlay(i)
-        canvas.style.cursor = allowed ? 'pointer' : 'grab'
+        canvas.style.cursor = allowed ? 'pointer' : ''
         view.cursor(allowed ? i : -1)
         return
       }
@@ -102,7 +105,7 @@ export function controls(
       if (element<HTMLDialogElement>('panel').open || e.altKey || e.ctrlKey || e.metaKey) return
       if (game.action || !element('loading').hidden) return
       if (e.code === 'KeyR' || e.key.toLowerCase() === 'r') {
-        view.home()
+        if (view.rotated) view.home()
         return
       }
       if (e.key === 'Escape') {

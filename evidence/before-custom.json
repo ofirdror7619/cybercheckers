@@ -1,0 +1,70 @@
+{
+  "platform": "win32",
+  "os": "10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "ramGiB": 32,
+  "chrome": "159.0.8154.113",
+  "runs": [
+    {
+      "preset": "high",
+      "fire": false,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "heapStart": 44448273,
+      "heapEnd": 59521080,
+      "frames": 1599,
+      "frameMs": 5,
+      "p99Ms": 5.9,
+      "fps": 200,
+      "low1": 157.17,
+      "draws": 136,
+      "triangles": 410660,
+      "activeParticles": 0
+    },
+    {
+      "preset": "high",
+      "fire": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "heapStart": 58363772,
+      "heapEnd": 56544724,
+      "frames": 1599,
+      "frameMs": 5,
+      "p99Ms": 5.7,
+      "fps": 200.01,
+      "low1": 166.84,
+      "draws": 139,
+      "triangles": 410662,
+      "activeParticles": 108.45
+    },
+    {
+      "preset": "balanced",
+      "fire": true,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "warriors": 24,
+      "shadows": true,
+      "heapStart": 44003936,
+      "heapEnd": 44766724,
+      "frames": 1599,
+      "frameMs": 5,
+      "p99Ms": 5.7,
+      "fps": 200.02,
+      "low1": 168.07,
+      "draws": 82,
+      "triangles": 252394,
+      "activeParticles": 109.24
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

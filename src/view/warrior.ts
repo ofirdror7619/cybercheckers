@@ -217,10 +217,11 @@ export class Warrior {
     }
   }
 
-  setKing(king: boolean) {
+  setKing(king: boolean, progress = 1) {
+    const growth = king ? progress : 0
     this.crown.setEnabled(king)
-    this.scaleBody(1)
-    this.bones[4].setScale(this.point.setAll(king ? 1.16 : 1))
+    this.body.scaling.set(1, 1 + 0.08 * growth, 1)
+    this.bones[4].setScale(this.point.setAll(1 + 0.16 * growth))
   }
 
   scaleBody(width: number, height = width) {

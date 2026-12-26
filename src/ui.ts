@@ -19,12 +19,16 @@ function label(id: string, name: string, title = name) {
 
 function help() {
   const h = t.help
-  return `<p>${h.intro}</p>
-    <h3>${h.moveTitle}</h3><p>${h.move}</p>
+  return `<p>${h.intro} ${h.victory}</p>
+    <h3>${h.moveTitle}</h3><p>${h.select}</p><p>${h.move}</p>
     <h3>${h.jumpTitle}</h3><p>${h.jump}</p>
-    <h3 class="hot">${icon('flame')}${h.burnTitle}</h3><p>${h.burn}</p>
-    <h3>${h.victoryTitle}</h3><p>${h.victory}</p>
-    <h3>${h.controlsTitle}</h3><p>${h.controls}</p>`
+    <h3>${h.chainTitle}</h3><p>${h.chain}</p><p>${h.path}</p>
+    <h3 class="hot">${icon('flame')}${h.burnTitle}</h3><p>${h.burn}</p><p>${h.burnTarget}</p>
+    <h3 id="promotionTitle">${icon('crown')}${h.promotionTitle}</h3><p>${h.promotion}</p>
+    <ul>${h.promotionCases.map((example) => `<li><p>${example}</p></li>`).join('')}</ul>
+    <h3>${h.kingTitle}</h3><p>${h.king}</p><p>${h.kingJump}</p><p>${h.kingChain}</p>
+    <h3>${h.controlsTitle}</h3><p>${h.controls}</p><p>${h.keyboard}</p>
+    <div class="actions"><button id="done" class="primary">${t.done}</button></div>`
 }
 
 function options(labels: Record<string, string>) {
@@ -56,6 +60,11 @@ export class HUD {
       sound.set(!sound.enabled)
       this.syncAudio()
     }
+    view.onRotationChange = () => this.syncCamera()
+    element('rotate').onclick = () => {
+      view.rotationEnabled = !view.rotationEnabled
+      this.syncCamera()
+    }
     element('reset').onclick = () => view.home()
     element('restart').onclick = () =>
       this.open(
@@ -77,6 +86,7 @@ export class HUD {
     element('guideText').textContent = t.guide
     element('drag').textContent = t.drag
     element('scroll').textContent = t.scroll
+    element('rotateText').textContent = t.rotate
     element('resetText').textContent = t.reset
     element('loadText').textContent = t.loading
     element('retry').textContent = t.reload
@@ -84,6 +94,7 @@ export class HUD {
     label('settings', t.settings)
     label('restart', t.restart)
     label('close', t.close)
+    label('rotate', t.rotate)
     label('reset', t.reset, t.resetHint)
     this.syncAudio()
     for (const [i, side] of sides.entries()) {
@@ -97,6 +108,17 @@ export class HUD {
     }
     this.revision = -1
     this.update()
+  }
+
+  private syncCamera() {
+    const locked = !!this.game.action
+    const rotate = element<HTMLButtonElement>('rotate')
+    rotate.disabled = locked
+    rotate.setAttribute('aria-pressed', String(this.view.rotationEnabled))
+    element<HTMLButtonElement>('reset').disabled = locked || !this.view.rotated
+    const canDrag = this.view.rotationEnabled && !locked
+    element('dragHint').hidden = !canDrag
+    element('arena').classList.toggle('rotatable', canDrag)
   }
 
   private syncAudio() {
@@ -158,6 +180,7 @@ export class HUD {
     if (element('confirm'))
       element('confirm').onclick = () => {
         this.game.reset()
+        this.view.home()
         this.view.cursor()
         this.modal.close()
         this.update()
@@ -175,11 +198,12 @@ export class HUD {
     element('who').textContent = p.result ? t.winner[p.result.winner] : t.who[active]
     element('arena').setAttribute('aria-disabled', String(game.locked))
     // Restart remains an explicit, confirmed interrupt for a pending action.
-    for (const id of ['reset', 'settings', 'guide', 'sound'])
+    this.syncCamera()
+    for (const id of ['settings', 'guide', 'sound'])
       element<HTMLButtonElement>(id).disabled = !!game.action
     for (const s of sides) {
       const card = element(s)
-      const army = p.board.filter((piece) => piece?.side === s)
+      const army = game.displayBoard.filter((piece) => piece?.side === s)
       card.classList.toggle('active', active === s)
       const [warriors, kings] = card.querySelectorAll('strong')
       warriors.textContent = String(army.length)
@@ -190,7 +214,10 @@ export class HUD {
     let cue = 'cursor'
     let text = t.choose
     if (p.result) text = t.complete
-    else if (game.action && game.action.burn !== null && game.phase !== 'MOVE_ANIMATION') {
+    else if (game.promoting) {
+      cue = 'crown'
+      text = t.promoted(squareName(game.action!.to))
+    } else if (game.action && game.action.burn !== null && game.phase !== 'MOVE_ANIMATION') {
       cue = 'flame'
       text = t.burning(squareName(game.action.burn))
     } else if (game.action) text = game.action.victim === null ? t.advance : t.strike

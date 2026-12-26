@@ -13,7 +13,9 @@ const pass = (note) => {
 }
 const shot = (name) => p.screenshot({ path: 'evidence/' + name + '.png' })
 const frame = () =>
-  p.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  p.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  )
 const size = async (width, height) => {
   await p.setViewportSize({ width, height })
   await frame()
@@ -23,6 +25,12 @@ const click = async (index) =>
   p.mouse.click(...(await p.evaluate((i) => arenaTest.view.project(i), index)))
 const state = () => p.evaluate(() => [arenaTest.game.position, arenaTest.game.selected])
 const ready = () => p.waitForFunction(() => arenaTest.game.phase === 'READY')
+async function checkGuide(messages) {
+  assert.equal(await p.textContent('#title'), messages.guide)
+  const content = await p.textContent('#content')
+  for (const text of Object.values(messages.help).flat()) assert(content.includes(text), text)
+  assert.deepEqual(await p.locator('#content li').allTextContents(), messages.help.promotionCases)
+}
 const viewportSizes = [
   [320, 568],
   [360, 640],
@@ -63,7 +71,9 @@ async function layout() {
       const r = el.getBoundingClientRect()
       if (r.left < -1 || r.right > innerWidth + 1) errors.push('Clipped ' + (el.id || el.tagName))
     }
-    const boxes = nodes('.brand,nav,#turn,.player,.hints,#message,#reset').filter((el) => el.offsetWidth)
+    const boxes = nodes('.brand,nav,#turn,.player,.hints,#message,#rotate,#reset').filter(
+      (el) => el.offsetWidth,
+    )
     for (const [i, a] of boxes.entries()) {
       const x = a.getBoundingClientRect()
       for (const b of boxes.slice(i + 1)) {
@@ -106,7 +116,15 @@ async function sample(peak, name) {
               y + (ny - y) * (square === 55 ? 0.25 : 0.34) * Math.sign(j) - dx * 0.044,
             )
             const bytes = new Uint8Array(10 * 16 * 4)
-            gl.readPixels(px, gl.drawingBufferHeight - py - 8, 10, 16, gl.RGBA, gl.UNSIGNED_BYTE, bytes)
+            gl.readPixels(
+              px,
+              gl.drawingBufferHeight - py - 8,
+              10,
+              16,
+              gl.RGBA,
+              gl.UNSIGNED_BYTE,
+              bytes,
+            )
             let sum = 0
             for (let c = 0; c < bytes.length; c += 4) sum += bytes[c] + bytes[c + 1] + bytes[c + 2]
             samples.push({
@@ -130,7 +148,10 @@ async function sample(peak, name) {
 }
 async function comparePulse(selected = null, screenshots = true) {
   const [position] = await state()
-  const high = await sample(true, screenshots ? (selected === null ? 'pulse-bright' : 'selected') : null)
+  const high = await sample(
+    true,
+    screenshots ? (selected === null ? 'pulse-bright' : 'selected') : null,
+  )
   const low = await sample(false, screenshots && selected === null ? 'pulse-dim' : null)
   const legalSquares = position.board.flatMap((_, i) => (legal(position, i).length ? [i] : []))
   const pixels = []
@@ -203,13 +224,15 @@ try {
         })
       }),
   )
-  assert(Math.abs(report.period - 1500) < 80)
-  pass('Measured a smooth shared cycle near 1.5 seconds')
+  assert(Math.abs(report.period - 1000) < 80)
+  pass('Measured a smooth shared cycle near one second')
   await p.locator('canvas').focus()
   await press('Enter')
   const announcement = await p.textContent('#sr')
   assert(
-    announcement.includes(he.man.Cyan) && announcement.includes('C3') && announcement.includes('D4'),
+    announcement.includes(he.man.Cyan) &&
+      announcement.includes('C3') &&
+      announcement.includes('D4'),
   )
   const before = await state()
   await p.click('#settings')
@@ -218,6 +241,7 @@ try {
   assert.equal(await p.textContent('#title'), en.settings)
   assert.equal(await p.innerText('#message'), en.destination)
   assert.equal(await p.getAttribute('#guide', 'title'), en.guide)
+  assert.equal(await p.getAttribute('#rotate', 'aria-label'), en.rotate)
   assert.deepEqual(await state(), before)
   assert.deepEqual(
     await p.evaluate(() => [0, 7, 56, 63].map((i) => arenaTest.view.project(i))),
@@ -225,7 +249,9 @@ try {
   )
   await p.click('#done')
   await p.click('#guide')
-  assert((await p.innerText('#content')).includes(en.help.burnTitle))
+  await checkGuide(en)
+  await p.click('#done')
+  assert.deepEqual(await state(), before)
   await p.reload()
   await p.waitForFunction(() => window.arenaTest && document.querySelector('#loading').hidden)
   assert.equal(await p.getAttribute('html', 'lang'), 'en')
@@ -239,11 +265,41 @@ try {
 
   for (const [w, h] of viewportSizes) {
     await size(w, h)
+    assert(await p.isHidden('#drag'))
+    assert(await p.isDisabled('#reset'))
+    assert.equal(await p.innerText('#rotateText'), he.rotate)
+    await layout()
+    await p.click('#rotate')
+    assert(await p.isVisible('#drag'))
+    assert(await p.isDisabled('#reset'))
+    await layout()
+    if (w === 390) {
+      await p.locator('#rotate').evaluate((button) =>
+        Promise.all(button.getAnimations().map((animation) => animation.finished)),
+      )
+      await shot('mobile-rotate')
+    }
+    await p.click('#rotate')
     await layout()
     for (const id of ['guide', 'settings', 'restart']) {
       await p.click('#' + id)
       await layout()
       if (w === 1440) await shot('he-' + id)
+      if (id === 'guide') {
+        await checkGuide(he)
+        await p.locator('#promotionTitle').evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await layout()
+        if (w === 1440) await shot('he-kings')
+        if (w === 390) await shot('he-mobile-kings')
+        await p.evaluate(() => {
+          const panel = document.querySelector('#panel')
+          panel.scrollTop = panel.scrollHeight
+        })
+        await layout()
+        await p.click('#done')
+        assert(await p.isHidden('#panel'))
+        continue
+      }
       if (w === 390 && id === 'settings') await shot('he-mobile-settings')
       await p.keyboard.press('Escape')
     }
@@ -253,9 +309,12 @@ try {
   await p.click('#restart')
   await p.click('#confirm')
   await ready()
+  await p.click('#rotate')
   await click(42)
   await click(35)
   await p.waitForFunction(() => arenaTest.game.phase === 'MOVE_ANIMATION')
+  assert(await p.isDisabled('#rotate'))
+  assert(await p.isHidden('#drag'))
   const position = await state()
   const camera = await p.evaluate(() => arenaTest.view.project(0))
   await p.mouse.move(550, 420)
@@ -268,6 +327,7 @@ try {
   assert.deepEqual(await state(), position)
   assert.deepEqual(await p.evaluate(() => arenaTest.view.project(0)), camera)
   await ready()
+  assert(await p.isVisible('#drag'))
   await click(17)
   await click(26)
   await ready()
@@ -281,6 +341,9 @@ try {
   await ready()
   await frame()
   assert.deepEqual(await state(), [opening(), null])
+  assert.equal(await p.getAttribute('#rotate', 'aria-pressed'), 'false')
+  assert(await p.isHidden('#drag'))
+  assert(await p.isDisabled('#reset'))
   await p.click('#settings')
   await p.selectOption('#speed', 'reduced')
   await p.click('#done')

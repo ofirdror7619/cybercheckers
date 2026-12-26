@@ -6,7 +6,11 @@ import assert from 'node:assert/strict'
 export async function launch(production = false) {
   const outDir = production ? 'dist' : '.local/validation'
   await mkdir('evidence', { recursive: true })
-  await build({ mode: production ? 'production' : 'validation', logLevel: 'error', build: { outDir } })
+  await build({
+    mode: production ? 'production' : 'validation',
+    logLevel: 'error',
+    build: { outDir },
+  })
   const server = await preview({
     logLevel: 'error',
     build: { outDir },
@@ -56,3 +60,53 @@ export async function launch(production = false) {
     throw e
   }
 }
+
+export async function freeze(p, stage, t) {
+  // Inspect a real rendered frame before compositor screenshot overhead advances playback.
+  return p.evaluate(
+    ([stage, t]) =>
+      new Promise((resolve, reject) => {
+        const { game: g, view: v, ui } = arenaTest
+        const timeout = setTimeout(
+          () => reject(Error('Missed ' + stage + ' ' + t + ' in ' + g.phase)),
+          4200,
+        )
+        const hook = v.scene.onAfterRenderObservable.add(() => {
+          if (g.phase !== stage || g.progress < t) return
+          v.scene.onAfterRenderObservable.remove(hook)
+          clearTimeout(timeout)
+          Object.defineProperty(ui, 'paused', { configurable: true, value: true })
+          const action = g.action
+          const attacker = v.director.actors.get(g.position.board[action.from].id)
+          const rig = attacker.body.skeleton
+          const local = attacker.body.position.clone().set(0, 0.652, 0)
+          const head = rig.bones[4].getAbsolutePositionFromLocal(local, attacker.body)
+          const victim =
+            stage === 'CAPTURE_ANIMATION'
+              ? v.director.actors.get(g.position.board[action.victim].id)
+              : null
+          const effects = v.director.effects
+          resolve({
+            t: g.progress,
+            side: g.position.side,
+            locked: g.locked,
+            crown: attacker.crown.isEnabled(),
+            height: attacker.body.scaling.y,
+            hammer: rig.bones[4].getScale().x,
+            head: [head.x, head.y, head.z],
+            dist: victim
+              ? Math.hypot(head.x - victim.body.position.x, head.z - victim.body.position.z)
+              : null,
+            sparks: effects.sparks.getActiveCount(),
+            flame: effects.flame.getActiveCount(),
+            smoke: effects.smoke.getActiveCount(),
+          })
+        })
+      }),
+    [stage, t],
+  )
+}
+export const resume = (p) =>
+  p.evaluate(() => {
+    delete arenaTest.ui.paused
+  })

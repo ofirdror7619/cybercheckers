@@ -11,7 +11,6 @@ export type Position = Readonly<{
   side: Side
   turn: number
   chain: number | null
-  promotionPending: boolean
   threats: readonly number[]
   playable: readonly number[]
   quietTurns: number
@@ -19,6 +18,7 @@ export type Position = Readonly<{
 }>
 export type Action = Move &
   Readonly<{
+    // The completed turn produced a new king. Always false for a continuing jump.
     promote: boolean
     burn: number | null
     next: Position
@@ -65,11 +65,18 @@ function moves(board: Board, from: number, phase: MovePhase): Move[] {
 }
 
 export function legal(p: Position, from: number): Move[] {
-  if (p.result || p.board[from]?.side !== p.side || (p.chain !== null && p.chain !== from)) return []
+  if (p.result || p.board[from]?.side !== p.side || (p.chain !== null && p.chain !== from))
+    return []
   return moves(p.board, from, p.chain === null ? 'initial' : 'continuation')
 }
 
-export function turnStart(board: Board, side: Side, turn = 1, quietTurns = 0, drawLimit = 0): Position {
+export function turnStart(
+  board: Board,
+  side: Side,
+  turn = 1,
+  quietTurns = 0,
+  drawLimit = 0,
+): Position {
   const threats: number[] = []
   const playable: number[] = []
   let mine = 0,
@@ -88,7 +95,8 @@ export function turnStart(board: Board, side: Side, turn = 1, quietTurns = 0, dr
   let result: Result | null = null
   if (!theirs || !mine) result = { winner: theirs ? opponent(side) : side, reason: 'elimination' }
   else if (!playable.length) result = { winner: opponent(side), reason: 'blocked' }
-  else if (drawLimit > 0 && quietTurns >= drawLimit) result = { winner: 'Draw', reason: 'quiet limit' }
+  else if (drawLimit > 0 && quietTurns >= drawLimit)
+    result = { winner: 'Draw', reason: 'quiet limit' }
   return {
     board,
     side,
@@ -97,7 +105,6 @@ export function turnStart(board: Board, side: Side, turn = 1, quietTurns = 0, dr
     threats,
     playable: result ? [] : playable,
     chain: null,
-    promotionPending: false,
     result,
   }
 }
@@ -112,28 +119,45 @@ export function opening(): Position {
   )
 }
 
+// Called only after all required captures and any burn. No path history is needed.
+function promoteAtTurnEnd(board: (Piece | null)[], finalSquare: number): boolean {
+  const piece = board[finalSquare]
+  if (!piece || piece.king) return false
+  const promotionRow = piece.side === 'Cyan' ? 0 : 7
+  if (row(finalSquare) !== promotionRow) return false
+  board[finalSquare] = { ...piece, king: true }
+  return true
+}
+
 export function plan(p: Position, from: number, to: number, drawLimit = 0): Action | null {
   const move = legal(p, from).find((m) => m.to === to)
   if (!move) return null
   const board = p.board.slice()
   const mover = board[from]!
-  const earnedCrown = p.promotionPending || (!mover.king && row(to) === (p.side === 'Cyan' ? 0 : 7))
   board[from] = null
   board[to] = mover
   let burn: number | null = null
   if (move.victim !== null) {
     board[move.victim] = null
-    // A visit to the back rank earns the crown, but never extends this jump's range.
+    // The warrior keeps its original abilities throughout the chain.
     if (moves(board, to, 'continuation').length) {
-      const next = { ...p, board, chain: to, promotionPending: earnedCrown, playable: [to], quietTurns: 0 }
-      return { ...move, burn, promote: false, next }
+      const next: Position = {
+        board,
+        side: p.side,
+        turn: p.turn,
+        chain: to,
+        threats: p.threats,
+        playable: [to],
+        quietTurns: 0,
+        result: null,
+      }
+      return { ...move, burn: null, promote: false, next }
     }
   } else if (p.threats.length) {
     burn = p.threats.includes(from) ? to : p.threats[0]
     board[burn] = null
   }
-  const promote = earnedCrown && burn !== to
-  if (promote) board[to] = { ...mover, king: true }
+  const promote = promoteAtTurnEnd(board, to)
   const quiet = move.victim === null && burn === null && !promote ? p.quietTurns + 1 : 0
   const next = turnStart(board, opponent(p.side), p.turn + 1, quiet, drawLimit)
   return { ...move, promote, burn, next }

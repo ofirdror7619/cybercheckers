@@ -21,6 +21,8 @@ import { marker, type Marker } from './effects.ts'
 import { rgb, X, Z } from './geometry.ts'
 
 export type Quality = 'high' | 'balanced' | 'low'
+const homeAlpha = -Math.PI / 2
+const homeBeta = 0.71
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
 
 // Bright softboxes and a cool horizon reflected in the armor and beveled edges.
@@ -58,6 +60,8 @@ function lighting(scene: Scene) {
 }
 
 export class Renderer {
+  rotationEnabled = false
+  onRotationChange?: () => void
   readonly engine: Engine
   readonly scene: Scene
   readonly director: Director
@@ -92,8 +96,8 @@ export class Renderer {
     lighting(scene)
     const camera = (this.camera = new ArcRotateCamera(
       'table',
-      -Math.PI / 2,
-      0.71,
+      homeAlpha,
+      homeBeta,
       17,
       Vector3.Zero(),
       scene,
@@ -197,21 +201,31 @@ export class Renderer {
     cam.targetScreenOffset.y = r * ((near - far) * 0.46 + (bottom - top) * f * this.zoom)
   }
 
+  get rotated() {
+    const { alpha, beta } = this.camera
+    return Math.abs(alpha - homeAlpha) > 1e-6 || Math.abs(beta - homeBeta) > 1e-6
+  }
+
   orbit(dx: number, dy: number) {
+    if (!this.rotationEnabled) return
+    const wasRotated = this.rotated
     const cam = this.camera
     cam.alpha = clamp(cam.alpha - dx * 0.005, cam.lowerAlphaLimit!, cam.upperAlphaLimit!)
     cam.beta = clamp(cam.beta - dy * 0.004, cam.lowerBetaLimit!, cam.upperBetaLimit!)
     this.fit()
+    if (wasRotated !== this.rotated) this.onRotationChange?.()
   }
   scale(change: number) {
     this.zoom = clamp(this.zoom * change, 0.93, 1.48)
     this.fit()
   }
   home() {
-    this.camera.alpha = -Math.PI / 2
-    this.camera.beta = 0.71
+    this.rotationEnabled = false
+    this.camera.alpha = homeAlpha
+    this.camera.beta = homeBeta
     this.zoom = 1
     this.fit()
+    this.onRotationChange?.()
   }
 
   project(i: number) {

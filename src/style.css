@@ -48,9 +48,11 @@ body {
 #arena {
   outline: none;
   touch-action: none;
+}
+#arena.rotatable {
   cursor: grab;
 }
-#arena:active {
+#arena.rotatable:active {
   cursor: grabbing;
 }
 #shade {
@@ -93,6 +95,7 @@ select {
     background 0.2s;
 }
 button[hidden],
+#dragHint[hidden],
 #loading[hidden] {
   display: none;
 }
@@ -105,7 +108,7 @@ select:hover {
   color: var(--cyan);
   border-color: #69cdf896;
 }
-button:active {
+button:enabled:active {
   transform: translateY(1px);
 }
 button:focus-visible,
@@ -387,12 +390,19 @@ footer {
 .hot {
   color: #ffae51;
 }
-#reset {
+.camera-controls {
+  display: flex;
+  gap: 9px;
   margin-inline-start: auto;
   color: #cedbec;
 }
-#reset:hover {
+#rotate[aria-pressed='true'] {
   color: var(--cyan);
+  border-color: var(--cyan);
+  background: #103747;
+}
+.camera-controls button:disabled {
+  opacity: 0.45;
 }
 #loading {
   background: #060c14;
@@ -441,6 +451,18 @@ dialog p {
     500 16px/1.5 Barlow,
     sans-serif;
   color: #c2d1e2;
+}
+dialog p + p,
+dialog li + li {
+  margin-top: 6px;
+}
+dialog ul {
+  margin: 8px 0 0;
+  padding-inline-start: 1.25em;
+}
+dialog li::marker,
+#promotionTitle svg {
+  color: var(--amber);
 }
 dialog h3 {
   gap: 6px;
@@ -563,12 +585,26 @@ select {
   .player h2 {
     font-size: 16px;
   }
-  .hints {
-    display: none;
-  }
-  #reset {
+  .camera-controls button {
     font-size: 15px;
     padding: 0 10px;
+    gap: 6px;
+  }
+}
+@media (max-width: 919px) {
+  footer {
+    gap: 10px;
+  }
+  .hints {
+    font-size: 14px;
+  }
+  #message {
+    position: static;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+    flex: 1;
+    justify-content: center;
   }
 }
 @media (max-width: 700px) and (orientation: portrait) {
@@ -619,17 +655,19 @@ select {
   footer {
     bottom: 4vh;
     flex-direction: column-reverse;
-    gap: 22px;
+    gap: 28px;
   }
-  #reset {
+  .hints {
+    position: absolute;
+    top: 41px;
+  }
+  .camera-controls {
     margin: auto;
+  }
+  .camera-controls button {
     height: 38px;
   }
   #message {
-    position: static;
-    transform: none;
-    white-space: normal;
-    text-align: center;
     font-size: 16px;
     gap: 6px;
   }
@@ -646,7 +684,6 @@ select {
   }
   .brand img,
   .brand small,
-  .hints,
   .stats span,
   .meter,
   .player small {
@@ -717,7 +754,7 @@ select {
   #message {
     font-size: 15px;
   }
-  #reset {
+  .camera-controls button {
     height: 33px;
     font-size: 14px;
   }
@@ -737,12 +774,15 @@ select {
   #counter {
     justify-content: flex-start;
   }
-  #message {
-    left: auto;
-    inset-inline-start: 0;
-    transform: none;
-    white-space: normal;
-    max-width: calc(100% - 124px);
+  .camera-controls {
+    gap: 5px;
+  }
+  .camera-controls button {
+    padding: 0 8px;
+  }
+  #resetText,
+  #dragHint svg {
+    display: none;
   }
 }
 

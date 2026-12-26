@@ -77,14 +77,18 @@ try {
 
   // Only pointer clicks drive the two games. The Node rules module supplies reproducible moves
   // and an independent expected position. Never set a board or advance the browser's clock here.
-  for (const initialSeed of [4, 12]) {
+  for (const [initialSeed, winner, reason] of [
+    [18, 'Cyan', 'elimination'],
+    [13, 'Amber', 'blocked'],
+  ]) {
     let seed = initialSeed
     let position = opening()
     const moves = []
     const totals = { jumps: 0, chains: 0, promotions: 0, burns: 0, kingActions: 0 }
     await page.waitForFunction(
       () =>
-        arenaTest.game.phase === 'READY' && arenaTest.view.director.revision === arenaTest.game.revision,
+        arenaTest.game.phase === 'READY' &&
+        arenaTest.view.director.revision === arenaTest.game.revision,
     )
     await verify(position)
     while (!position.result) {
@@ -126,7 +130,7 @@ try {
       position = action.next
       await verify(position)
     }
-    assert.equal(position.result.winner, initialSeed === 4 ? 'Cyan' : 'Amber')
+    assert.deepEqual(position.result, { winner, reason })
     assert.equal(await page.innerText('#title'), he.winner[position.result.winner])
     assert((await page.innerText('#content')).includes(he.reason[position.result.reason]))
     assert(Object.values(totals).every((value) => value > 0))
@@ -145,6 +149,7 @@ try {
     'MOVE_ANIMATION',
     'CAPTURE_ANIMATION',
     'BURN_ANIMATION',
+    'PROMOTION_ANIMATION',
     'CHAIN_CAPTURE',
     'TURN_RESOLUTION',
     'GAME_OVER',

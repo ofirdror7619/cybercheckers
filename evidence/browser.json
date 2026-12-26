@@ -8,9 +8,10 @@
     "One synchronized sound trigger per strike and per burn",
     "Promotion, visible crown, restart during fire, elimination and play again",
     "Keyboard, touch in portrait and landscape, resize, reduced motion and quality switching",
+    "Rotation starts locked for mouse and touch, zoom alone leaves reset disabled, reset relocks the board",
     "Orbit, zoom, reset, WebGL context loss mid-move, one commit, next move accepted",
     "30 capture interruptions and resets with stable resource counts 150/24/24/18/36/3",
     "Babylon glTF loader imports and disposes a three-vertex binary GLB",
-    "Production build accepts moves without test hooks"
+    "Production ignores scenario URLs and accepts moves without test hooks"
   ]
 }

@@ -51,8 +51,8 @@ test('steps and captures backward as king, single capture eliminates last enemy'
   assert.equal(plan(action.next, 60, 51), null)
 })
 
-test('promotion ends chain even with a backward jump and works for both factions', () => {
-  const next = plan(position([17], [10, 12]), 17, 3)!.next
+test('promotion at the end of a single jump or walk works for both factions', () => {
+  const next = plan(position([17], [10, 14]), 17, 3)!.next
   assert(next.board[3]?.king)
   assert.equal(next.side, 'Amber')
   assert.equal(next.chain, null)
@@ -159,6 +159,11 @@ test('seeded games preserve IDs, material and chain ownership until a result', (
       const m = choices[seed % choices.length]
       const a = plan(p, m.from, m.to, 50)!
       const next = a.next
+      const mover = p.board[m.from]!
+      const onLastRow = mover.side === 'Cyan' ? m.to < 8 : m.to >= 56
+      const crowned = !mover.king && next.chain === null && onLastRow && a.burn !== m.to
+      assert.equal(a.promote, crowned)
+      if (a.burn !== m.to) assert.equal(next.board[m.to]?.king, mover.king || crowned)
       const ids = new Set<number>()
       next.board.forEach((piece, square) => {
         if (!piece) return
@@ -214,14 +219,14 @@ test('playability includes quiet movers even with captures and is suspended unde
 
 test('a promoted king can play backward and a terminal position has no indicators', () => {
   const game = new Match()
-  game.reset(position([17], [10, 12]))
+  game.reset(position([17], [10, 14]))
   game.choose(17)
   game.choose(3)
   game.finish()
   assert(game.position.board[3]?.king)
   assert(!game.canPlay(3))
-  game.choose(12)
-  game.choose(21)
+  game.choose(14)
+  game.choose(23)
   game.finish()
   assert(game.canPlay(3))
   assert(game.choose(3))

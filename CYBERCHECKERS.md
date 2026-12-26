@@ -2,7 +2,7 @@
 
 ## Current iteration — gameplay first
 
-This iteration covers localization, move clarity and engine correctness. Preserve the board, environment, models, effects and overall layout. Defer new factions, art assets, textures, cinematic changes and UI redesign to a separately approved phase.
+This iteration implements Ofir and Adam’s custom rules, including free path choice and end-of-turn promotion. Preserve Hebrew localization, the board, environment, models, effects and overall layout. Defer new factions, art assets, textures, cinematic changes and UI redesign to a separately approved phase.
 
 **Review gate.** Ofir must explicitly approve this game before anyone presents it to Adam. A passing test suite or a local build does not grant that approval.
 
@@ -15,7 +15,7 @@ This iteration covers localization, move clarity and engine correctness. Preserv
 ### Who can move
 
 - Use the same legal actions for input and for the illuminated bases. On every new position, determine all eligible warriors of the current side. A possible first jump leaves legal walks available under the burn rule. During a chain only its continuing warrior is eligible.
-- Pulse only the existing bases of unselected eligible warriors. Use a gentle, synchronized sinusoidal brightness change with a period near 1.5 seconds, retaining the faction color. A selected warrior, including an automatically selected continuing jumper, has a stronger steady light.
+- Pulse only the existing bases of unselected eligible warriors. Use a gentle, synchronized sinusoidal brightness change with one full cycle per second, retaining the faction color. A selected warrior, including an automatically selected continuing jumper, has a stronger steady light.
 - Blocked and opposing bases remain steady. Suspend pulsing while gameplay is locked, including moves, strikes, promotion, burns, resolution and game over. Refresh on selection, cancellation, continuation, turn change, recovery and restart.
 - Use the existing frame clock and shared materials. Add no rings, geometry, particles, draw passes, per-warrior timers or per-frame eligibility scans.
 
@@ -29,11 +29,48 @@ Build a polished, playable, cinematic 3D browser checkers game using Babylon.js.
 - Use original procedural or freely licensed assets with documented provenance. Support GLB/glTF import for later asset upgrades. No paid APIs.
 - Provide a working local build and production build. Do not replace a working implementation with a mockup.
 
-## Board and rules
-Proposed initial ruleset (subject to owner approval): 8×8 board, 12 warriors per side, alternating turns, dark playable squares, diagonal forward movement for ordinary pieces, adjacent diagonal jumps over enemies into vacant squares, promotion on the opposite back rank, kings move and capture diagonally in either direction one step/jump at a time. Ordinary pieces capture forward only. A promotion ends the current turn. Multiple jumps with the same piece must continue until exhausted unless promotion ends the turn. Win when the opponent has no pieces or legal moves. Keep draw rules configurable; do not invent an undisclosed competitive ruleset.
+## Authoritative custom rules
+
+These rules take precedence over other checkers variants. Play on the 32 dark squares of an 8×8 board with 12 warriors per side. Cyan starts on ranks 1–3 and moves toward rank 8. Amber starts on ranks 6–8 and moves toward rank 1. Cyan goes first. Square 0 is A8, square 63 is H1 and rows run from left to right.
+
+### Regular warriors
+
+- Walk exactly one square diagonally forward to an empty square.
+- Start a capture by jumping diagonally forward over one adjacent enemy. Land on the empty square immediately beyond it.
+- After that first jump, the same warrior can jump either forward or backward for the rest of the sequence. Each jump still requires an adjacent enemy and the immediately following empty square. The next turn starts with the forward-only restriction again.
+- For example, Amber jumps from C5 over D4 to E3, then backward over F4 to G5. Both jumps belong to one turn.
+
+### Kings
+
+- Walk forward or backward any distance along a diagonal of consecutive empty squares. Every empty square up to the first obstruction is a possible destination.
+- For any jump, including the first, travel along a clear diagonal in either direction. Only the first occupied square can be attacked. It must contain an enemy and the very next square must exist and be empty.
+- Land **immediately behind that enemy**. From A1 with an enemy on D4 and clear B2, C3 and E5, the only capture lands at E5. F6, G7 and H8 are illegal landings for this jump. A friend, two adjacent occupied squares or the edge can block the capture.
+- Apply the same range and landing rules after every jump. Never cross two warriors in one action.
+
+### Free choice and required continuation
+
+Offer every legal capture at the opening and at each branch. There is no maximum-capture rule, scoring preference or automatic path selection. A shorter legal choice carries no penalty. Remove each victim before looking for another jump. While a jump remains, keep the same warrior selected and the same player and turn number. Only its capture destinations are legal. Reject switching, walking, cancelling and ending the turn early.
+
+Use the same rules engine for move plans, selection, playable bases, destination markers, keyboard announcements, penalty eligibility and blocked-position detection. The renderer consumes the origin, victim and destination of each planned action.
+
+### Promotion depends exclusively on the final square
+
+Evaluate promotion **once, at the end of the turn**. Finish the walk or every required jump and resolve any burn first. Promote a surviving regular warrior if and only if it finishes on rank 8 for Cyan or rank 1 for Amber. A warrior that finishes anywhere else stays regular, regardless of every earlier landing.
+
+An intermediate visit to the promotion row earns nothing. Never record a visit, reserve a crown, carry promotion eligibility forward or grant temporary king abilities. Check continuations using the warrior’s original abilities. While a jump remains, keep that warrior selected and skip the promotion check entirely. Returning to the promotion row matters only if the turn ends there.
+
+| Cyan capture sequence | Outcome |
+| --- | --- |
+| D6 → F8 | The turn finishes on rank 8. Promote on F8. |
+| D6 → F8 → H6 | H6 is off the promotion row. The warrior stays regular, exactly as it would after F4 → H6. |
+| B6 → D8 → F6 → H8 | The warrior stays regular on D8 and F6. Promote only after the sequence ends on H8. |
+
+Play the promotion animation only for a newly crowned warrior on the final board. Keep input locked until the animation finishes, then hand control to the other player. Keep the existing body, larger hammer and crown.
+
+After a complete turn, win if the opponent has no warriors or legal moves. A player who burns their last warrior loses. Automatic draws remain disabled by default. The optional quiet-turn limit is available for tests.
 
 ### Signature rule: BURN THE COWARD
-Unlike mandatory-capture checkers, allow a non-capture move when a capture exists. Snapshot all capture-capable pieces at the beginning of the turn. If the player chooses a quiet move, penalize one offending piece before the opponent can act. Proposed deterministic policy: if the moved piece was capture-capable, burn that piece at its destination; otherwise burn the capture-capable piece with the lowest stable board index. This policy is provisional and must be clearly documented for owner approval. Never burn a piece merely because a different legal capture was chosen. Show a concise warning that a capture is available without blocking the quiet move. Resolve the burn, remove the penalized piece, update the board and check victory before enabling the opponent's turn. No arbitrary timer or AI discretion determines the penalty.
+At the start of a turn, record all warriors with a legal first capture. Exclude backward-only jumps by regular warriors. Include both directions and distant targets for kings. Show a warning and still allow a legal walk. A walk when the list is nonempty burns exactly one warrior. Keep the existing order for choosing a target. Burn the mover at its destination if it could have captured. Otherwise burn the first eligible warrior by ascending board index. Resolve the full penalty before opponent input. Any legal first capture avoids the burn, including a shorter path.
 
 ## Warriors and visual direction
 - Every piece is a recognizable humanoid warrior holding a visible war hammer, including idle, movement and king states.
@@ -45,10 +82,12 @@ Unlike mandatory-capture checkers, allow a non-capture move when a capture exist
 Quiet move: select, highlight legal destinations, walk to the destination, settle into idle. Capture: the attacker approaches the victim, raises the hammer, strikes with synchronized impact sound, sparks and brief optional camera shake; victim collapses or dissolves without gore; attacker reaches the legal landing square. Chain captures play sequentially, one strike per victim. No ranged attack or unexplained disappearance. Burn: isolate the offending warrior with a brief warning glow, engulf it in flames, transition to embers/ash and remove it. The entire sequence completes before opponent input is enabled. Use animation events or bounded timelines, not arbitrary sleeps as authoritative game logic. Offer reduced-motion/fast animation mode; identical final rules state in every mode.
 
 ## Camera, controls and UI
+Start every game with rotation locked. Place the **Rotate board** toggle beside **Reset view**. Show the drag hint only while rotation is enabled and available. Pressing the toggle again locks the current angle. Enable reset only when the board has actually rotated or tilted away from its starting angle. Zoom alone leaves reset disabled. Reset and its keyboard shortcut restore the original view and lock rotation again. Keep zoom, tap and click available with rotation locked.
+
 Default elevated three-quarter view showing the entire board. Optional bounded orbit/zoom and reset; never obscure legal squares. Mouse/touch select and move; highlight selected piece, valid moves and capture opportunities. Clear turn indicator, remaining pieces, king status, capture/penalty feedback, restart with confirmation, sound toggle, animation speed and quality settings. Responsive layout; no tiny unreadable labels or oversized HUD. Keyboard navigation and color-independent faction indicators. Start with local two-player hot-seat; AI and online multiplayer are later milestones, not required in the first build.
 
 ## State and reliability
-Explicit phases: READY, SELECTED, MOVE_ANIMATION, CAPTURE_ANIMATION, CHAIN_CAPTURE, BURN_ANIMATION, TURN_RESOLUTION, GAME_OVER. Reject input during locked phases. Use a deterministic action plan and one authoritative commit per action; visual playback must reconcile to the committed state. Handle interrupted animations, reset, resize and WebGL context loss without duplicated moves or permanent locks. Ensure restart cancels stale callbacks. Apply CYBERSTUDIO's NO DEAD-END STATES principle: bounded recovery, clear actionable errors, no infinite retries. Preserve validated work.
+Use explicit phases `READY`, `SELECTED`, `MOVE_ANIMATION`, `CAPTURE_ANIMATION`, `CHAIN_CAPTURE`, `BURN_ANIMATION`, `PROMOTION_ANIMATION`, `TURN_RESOLUTION` and `GAME_OVER`. Reject gameplay input during locked phases. Use a deterministic action plan and one authoritative commit per action. Visual playback must reconcile to the committed state. Handle interrupted animations, reset, resize and WebGL context loss without duplicated moves or permanent locks. Ensure restart cancels stale callbacks. Apply CYBERSTUDIO's NO DEAD-END STATES principle with bounded recovery, clear actionable errors and no infinite retries. Preserve validated work.
 
 ## Performance by design
 Target smooth 60 FPS at 1080p on RTX 4060 as a proposed benchmark, not a guaranteed result. Profile a full 24-warrior board with shadows and simultaneous effects. Reuse geometry/materials, share textures, pool particles, cap particle counts and pixel ratio, avoid per-frame allocations, dispose Babylon.js meshes, materials, textures, particle systems, animation groups, observers and scene/engine resources on teardown as appropriate. Use instancing where appropriate for static repeated geometry; do not compromise independent skeletal animation. Provide quality presets and reduced effects. Measure frame time, 1% lows, draw calls, triangles and memory where available; report actual environment and results. No fabricated measurements or reliance on empty scenes.
@@ -56,6 +95,8 @@ Target smooth 60 FPS at 1080p on RTX 4060 as a proposed benchmark, not a guarant
 ## Acceptance tests
 - Initial setup, legal and illegal moves, occupied squares, board edges, turn alternation.
 - Single capture, multi-jump, promotion, king movement, no-move and no-piece victory.
+- Cover forward-only starts, both directions in a chain, one-, two- and three-jump paths, distant king attacks, occupied and off-board landings, intervening friends, and no skipping a second victim.
+- Test both colors finishing on the promotion row, leaving it and finishing elsewhere, and leaving it then returning to finish there. Reject temporary king range throughout each chain. Verify promotion after walks, blocked input during crowning and correct removal after distant strikes. Use the [reproducible browser positions](docs/scenarios.md) and compare rendered actors with the expected board.
 - Quiet move with no available capture never burns anyone.
 - Quiet move with available capture burns exactly the designated piece, including when another piece was moved; opponent input stays locked until burn finishes.
 - Choosing a legal capture never triggers the burn penalty. Forced chain continuation works.

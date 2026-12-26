@@ -10,6 +10,7 @@ import type { Sound } from '../audio.ts'
 const span = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)))
 const ease = (t: number) => t * t * (3 - 2 * t)
 const heading = (side: Side) => (side === 'Cyan' ? 0.31 : Math.PI + 0.31)
+const pulsePeriodMs = 1000
 
 export class Director {
   readonly actors = new Map<number, Warrior>()
@@ -66,7 +67,7 @@ export class Director {
       w.crown.setEnabled(false)
       w.plinth.setEnabled(false)
     }
-    game.position.board.forEach((piece, i) => {
+    game.displayBoard.forEach((piece, i) => {
       if (!piece) return
       const w = this.actors.get(piece.id)!
       w.body.setEnabled(true)
@@ -86,8 +87,7 @@ export class Director {
     })
     this.warning.setEnabled(false)
     this.effects.stop(!game.action)
-    if (this.lastTurn !== game.position.turn && game.last?.promote && game.last.burn !== game.last.to)
-      this.audio.cue('crown')
+    if (game.phase === 'PROMOTION_ANIMATION') this.audio.cue('crown')
     this.lastTurn = game.position.turn
     this.impact = false
     this.fired = false
@@ -99,8 +99,8 @@ export class Director {
     const reduced = (this.effects.reduced = game.speed === 'reduced')
     // Update just one shared uniform on the existing frame clock.
     if (!game.locked && game.phase !== 'CHAIN_CAPTURE') {
-      this.pulseTime = (this.pulseTime + ms) % 1500
-      this.playableBase.emissiveIntensity = 1.17 + 0.7 * Math.cos((TAU * this.pulseTime) / 1500)
+      this.pulseTime = (this.pulseTime + ms) % pulsePeriodMs
+      this.playableBase.emissiveIntensity = 1.17 + 0.7 * Math.cos((TAU * this.pulseTime) / pulsePeriodMs)
     }
     this.time += ms * 0.002
     for (const [id, w] of this.actors)
@@ -110,7 +110,10 @@ export class Director {
         w.breathe(Math.sin(this.time + id) * 0.009)
       }
     const act = game.action
-    if (act) {
+    if (act && game.promoting) {
+      const promoted = this.actors.get(game.displayBoard[act.to]!.id)!
+      promoted.setKing(true, ease(game.progress))
+    } else if (act) {
       const p = game.position
       const at = (i: number) => this.actors.get(p.board[i]!.id)!
       const { from, to, victim, burn } = act

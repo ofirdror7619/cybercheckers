@@ -32,25 +32,31 @@ Hebrew (he-IL) is the default. The gear button opens Settings. The first selecto
 
 The existing bases pulse together under warriors that can move. All other bases stay dim. The selected warrior stays bright, including the warrior that must continue a chain. The pulse pauses during animations. Compare [the bright phase](evidence/pulse-bright.png), [the dim phase](evidence/pulse-dim.png) and [a selected warrior](evidence/selected.png).
 
-Cyan starts on ranks 1–3 and advances toward rank 8. Amber starts on ranks 6–8 and advances toward rank 1. Select a warrior and then a marked dark square. A walk is one diagonal step. A jump goes over an adjacent enemy into the vacant square beyond it. Continue a chain with that same warrior. Reaching the opposite back rank ends the turn. A king is slightly taller and carries a larger hammer and a crown. Kings can also move and jump backward. Win by removing all enemies or leaving them no legal moves.
+Cyan advances toward rank 8. Amber advances toward rank 1. A regular warrior walks one diagonal step forward or jumps forward over an adjacent enemy. After that first capture it can also jump backward. Pick any legal path, even the shortest one. Once a jump is made, keep jumping with that warrior until it has no more captures.
 
-**Burn the Coward is provisional for owner review.** If a jump is available at the start of your turn, a walk is still legal. The mover burns at its destination if it could have jumped. Otherwise the first capture-capable warrior burns, scanning from A8 to H8 and down through H1. Any legal first jump avoids the penalty. The opponent waits for the burn to finish.
+A regular warrior becomes a king only when it **ends its turn** on row 8 for Cyan or row 1 for Amber. Earlier visits have no effect. A warrior that passes through that row and finishes elsewhere stays regular. [Try D6 → F8 → H6](http://localhost:5173/?scenario=leave-row) to see the rule in action.
 
-Try **C3 → D4**, then **B6 → C5**. Cyan can now jump from D4 to B6. To see a burn instead, walk from D4 to E5. Restart from the top-right toolbar to try both outcomes.
+Kings travel either way along any open diagonal. They can jump the first enemy from a distance and must land on the very next empty square directly behind it. A blocked landing prevents the jump. Win by removing all enemies or leaving them no legal moves.
+
+**Burn the Coward.** If a jump is available at the start of your turn, a walk is still legal. The mover burns at its destination if it could have jumped. Otherwise the first capture-capable warrior burns, scanning from A8 to H8 and down through H1. Any legal first jump avoids the penalty. The opponent waits for the burn to finish.
+
+Try **C3 → D4**, then **B6 → C5**. Cyan can now jump from D4 to B6. To see a burn instead, walk from D4 to E5. Restart from the toolbar to try both outcomes.
 
 | Control | Action |
 | --- | --- |
 | Click or tap | Select a warrior, then a destination |
-| Drag the board | Orbit and tilt |
+| Rotate board | Unlock drag to orbit and tilt. Press again to lock the current angle. |
 | Scroll or pinch | Zoom |
 | Arrow keys | Move the keyboard cursor by square |
 | Enter or Space | Choose the focused square |
 | Escape | Clear a selection outside a forced chain, or close a dialog |
-| R or Reset view | Restore the default camera |
+| R or Reset view | After rotating, restore the original view and lock rotation again. Zoom alone leaves reset disabled. |
 
 Settings offer cinematic, fast and reduced motion plus three graphics presets. The system reduced-motion preference sets the initial speed. High uses a glow pass and 2048-pixel shadow map. Balanced uses 1024-pixel shadows without glow. Low disables shadows and reduces particle counts. The sound control mutes all effects.
 
 ## Verify
+
+Use the [local review positions](docs/scenarios.md) to replay the custom rules on the actual board. For example, open [Amber’s two jumps](http://localhost:5173/?scenario=amber-chain) and click C5, E3, then G5. Production builds ignore these links.
 
 ```sh
 npm test
@@ -60,7 +66,7 @@ npm run profile
 
 - The first command runs deterministic rule and match tests directly in Node without a renderer.
 - The browser and profiling scripts use Playwright and installed Chrome. For a different installed Chromium channel set `BROWSER_CHANNEL`, for example `msedge`. Run these scripts sequentially. They share `.local/validation/` and write local evidence.
-- The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It then checks localization, reads brightness directly from WebGL and plays two complete matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects.
+- The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, reads brightness directly from WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects.
 
 See the [validation and performance report](docs/validation.md), [browser results](evidence/browser.json) and [machine measurements](evidence/profile.json).
 
@@ -68,8 +74,8 @@ See the [validation and performance report](docs/validation.md), [browser result
 
 | File | Responsibility |
 | --- | --- |
-| [CYBERCHECKERS.md](CYBERCHECKERS.md) | Original game brief |
-| [docs/decisions.md](docs/decisions.md) | Scope, integration boundary, proposed rules |
+| [CYBERCHECKERS.md](CYBERCHECKERS.md) | Authoritative custom rules and game specification |
+| [docs/decisions.md](docs/decisions.md) | Scope, integration and engine decisions |
 | [src/game/rules.ts](src/game/rules.ts) | Pure legal moves, snapshots, penalties, promotion and results |
 | [src/game/match.ts](src/game/match.ts) | Phases, bounded progress, selection, cancellation and one authoritative commit |
 | [src/input.ts](src/input.ts), [src/ui.ts](src/ui.ts) | Controls, accessibility, HUD and dialogs |

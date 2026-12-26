@@ -1,5 +1,5 @@
 import { he } from '../src/i18n/he-IL.ts'
-import { launch } from './harness.mjs'
+import { freeze, launch, resume } from './harness.mjs'
 import { opening, turnStart } from '../src/game/rules.ts'
 import { writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
@@ -53,55 +53,13 @@ async function reset(cyan, amber) {
     () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
   )
 }
-async function freeze(stage, t) {
-  // Inspect a real rendered frame before compositor screenshot overhead advances playback.
-  return p.evaluate(
-    ([stage, t]) =>
-      new Promise((resolve, reject) => {
-        const { game: g, view: v, ui } = arenaTest
-        const timeout = setTimeout(
-          () => reject(Error('Missed ' + stage + ' ' + t + ' in ' + g.phase)),
-          4200,
-        )
-        const hook = v.scene.onAfterRenderObservable.add(() => {
-          if (g.phase !== stage || g.progress < t) return
-          v.scene.onAfterRenderObservable.remove(hook)
-          clearTimeout(timeout)
-          Object.defineProperty(ui, 'paused', { configurable: true, value: true })
-          const action = g.action
-          const attacker = v.director.actors.get(g.position.board[action.from].id)
-          const rig = attacker.body.skeleton
-          const local = attacker.body.position.clone().set(0, 0.652, 0)
-          const head = rig.bones[4].getAbsolutePositionFromLocal(local, attacker.body)
-          const victim =
-            action.victim === null ? null : v.director.actors.get(g.position.board[action.victim].id)
-          const effects = v.director.effects
-          resolve({
-            t: g.progress,
-            head: [head.x, head.y, head.z],
-            dist: victim
-              ? Math.hypot(head.x - victim.body.position.x, head.z - victim.body.position.z)
-              : null,
-            sparks: effects.sparks.getActiveCount(),
-            flame: effects.flame.getActiveCount(),
-            smoke: effects.smoke.getActiveCount(),
-          })
-        })
-      }),
-    [stage, t],
-  )
-}
-const resume = () =>
-  p.evaluate(() => {
-    delete arenaTest.ui.paused
-  })
 async function strike(name) {
-  const raise = await freeze('CAPTURE_ANIMATION', 0.46)
+  const raise = await freeze(p, 'CAPTURE_ANIMATION', 0.46)
   if (name) await shot(name + '-windup')
-  await resume()
-  const hit = await freeze('CAPTURE_ANIMATION', 0.647)
+  await resume(p)
+  const hit = await freeze(p, 'CAPTURE_ANIMATION', 0.647)
   if (name) await shot(name + '-impact')
-  await resume()
+  await resume(p)
   console.log('Hammer head', raise, hit)
   assert(raise.head[1] > 1.14 && hit.head[1] < 1.01 && raise.dist > 0.8 && hit.dist < 0.36)
   assert(hit.sparks > 0)
@@ -179,13 +137,13 @@ try {
   await restart()
   await warm()
   await play(35, 28)
-  const fire = await freeze('BURN_ANIMATION', 0.51)
+  const fire = await freeze(p, 'BURN_ANIMATION', 0.51)
   console.log('Burn frame', fire)
   assert(fire.flame > 0 && fire.smoke > 0 && fire.sparks > 0)
   assert.equal((await state()).visible, 24)
   assert.equal((await state()).side, 'Cyan')
   await shot('burn')
-  await resume()
+  await resume(p)
   await click(19)
   await phase('BURN_ANIMATION')
   await ready()
@@ -219,7 +177,7 @@ try {
     assert(cue.at >= target && cue.at < target + 0.06)
   }
   pass('One synchronized sound trigger per strike and per burn')
-  await reset([17], [10, 12])
+  await reset([17], [10, 14])
   await play(17, 3)
   await ready()
   assert.equal((await state()).king, 1)
@@ -227,7 +185,9 @@ try {
   assert(
     await p.evaluate(() => {
       const w = arenaTest.view.director.actors.get(40)
-      return w.crown.isEnabled() && w.body.scaling.y > 1 && w.body.skeleton.bones[4].getScale().x > 1
+      return (
+        w.crown.isEnabled() && w.body.scaling.y > 1 && w.body.skeleton.bones[4].getScale().x > 1
+      )
     }),
   )
   await shot('king')
@@ -246,7 +206,9 @@ try {
     await p.evaluate(() => {
       const w = arenaTest.view.director.actors.get(40)
       return (
-        !w.crown.isEnabled() && w.body.scaling.y === 1 && w.body.skeleton.bones[4].getScale().x === 1
+        !w.crown.isEnabled() &&
+        w.body.scaling.y === 1 &&
+        w.body.skeleton.bones[4].getScale().x === 1
       )
     }),
   )
@@ -277,6 +239,35 @@ try {
   await p.setViewportSize({ width: 390, height: 844 })
   await p.waitForTimeout(230)
   await shot('mobile')
+  const touch = await p.context().newCDPSession(p)
+  const rendered = () =>
+    p.evaluate(
+      () => new Promise((resolve) => arenaTest.view.scene.onAfterRenderObservable.addOnce(() => resolve())),
+    )
+  async function swipe() {
+    for (const [type, touchPoints] of [
+      ['touchStart', [{ x: 140, y: 440 }]],
+      ['touchMove', [{ x: 180, y: 460 }]],
+      ['touchMove', [{ x: 245, y: 480 }]],
+      ['touchEnd', []],
+    ]) {
+      await touch.send('Input.dispatchTouchEvent', { type, touchPoints })
+      await rendered()
+    }
+  }
+  const mobileStart = await point(42)
+  await swipe()
+  assert.deepEqual(await point(42), mobileStart)
+  assert(await p.isDisabled('#reset'))
+  await p.tap('#rotate')
+  assert.equal(await p.getAttribute('#rotate', 'aria-pressed'), 'true')
+  await swipe()
+  assert(await p.isEnabled('#reset'))
+  assert.notDeepEqual(await point(42), mobileStart)
+  await p.tap('#reset')
+  await rendered()
+  await touch.detach()
+  assert(await p.isHidden('#drag'))
   await tap(42)
   await tap(35)
   await ready()
@@ -296,17 +287,51 @@ try {
   await p.waitForTimeout(200)
   await restart()
   const original = await point(42)
-  await p.mouse.move(680, 440)
-  await p.mouse.down()
-  await p.mouse.move(877, 486, { steps: 8 })
-  await p.mouse.up()
+  async function dragBoard() {
+    await p.mouse.move(680, 440)
+    await p.mouse.down()
+    await p.mouse.move(877, 486, { steps: 8 })
+    await p.mouse.up()
+    await rendered()
+  }
+  assert.equal(await p.getAttribute('#rotate', 'aria-pressed'), 'false')
+  assert(await p.isHidden('#drag'))
+  assert(await p.isDisabled('#reset'))
+  await dragBoard()
+  assert.deepEqual(await point(42), original)
+  assert.equal((await state()).selected, null)
   await p.mouse.wheel(0, 250)
   await p.waitForTimeout(100)
-  assert.notDeepEqual(await point(42), original)
+  const zoomed = await point(42)
+  assert.notDeepEqual(zoomed, original)
+  assert(await p.isDisabled('#reset'))
+  await p.keyboard.press('r')
+  assert.deepEqual(await point(42), zoomed)
+  await p.click('#rotate')
+  assert.equal(await p.getAttribute('#rotate', 'aria-pressed'), 'true')
+  assert(await p.isVisible('#drag'))
+  assert(await p.isDisabled('#reset'))
+  await dragBoard()
+  const rotated = await point(42)
+  assert.notDeepEqual(rotated, zoomed)
+  assert(await p.isEnabled('#reset'))
   await shot('orbit')
+  await p.click('#rotate')
+  assert(await p.isHidden('#drag'))
+  await dragBoard()
+  assert.deepEqual(await point(42), rotated)
   await p.click('#reset')
   await p.waitForTimeout(100)
   assert.deepEqual(await point(42), original)
+  assert(await p.isDisabled('#reset'))
+  await p.click('#rotate')
+  await dragBoard()
+  await p.keyboard.press('r')
+  await rendered()
+  assert.deepEqual(await point(42), original)
+  assert(await p.isDisabled('#reset'))
+  assert(await p.isHidden('#drag'))
+  pass('Rotation starts locked for mouse and touch, zoom alone leaves reset disabled, reset relocks the board')
   await p.click('#settings')
   await p.selectOption('#quality', 'high')
   await p.selectOption('#speed', 'cinematic')
@@ -314,7 +339,10 @@ try {
   await play(42, 35)
   await phase('MOVE_ANIMATION')
   await p.evaluate(() => {
-    const ext = document.querySelector('canvas').getContext('webgl2').getExtension('WEBGL_lose_context')
+    const ext = document
+      .querySelector('canvas')
+      .getContext('webgl2')
+      .getExtension('WEBGL_lose_context')
     ext.loseContext()
     setTimeout(() => ext.restoreContext(), 350)
   })
@@ -366,7 +394,14 @@ try {
       nodes: [{ mesh: 0 }],
       meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
       accessors: [
-        { bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 0] },
+        {
+          bufferView: 0,
+          componentType: 5126,
+          count: 3,
+          type: 'VEC3',
+          min: [0, 0, 0],
+          max: [1, 1, 0],
+        },
       ],
       bufferViews: [{ buffer: 0, byteLength: geo.byteLength }],
       buffers: [{ byteLength: geo.byteLength }],
@@ -396,13 +431,17 @@ const prod = await launch(true)
 try {
   const page = prod.page
   assert.equal(await page.evaluate(() => !!window.arenaTest), false)
+  await page.goto(new URL('?scenario=amber-chain', page.url()).href)
+  await page.waitForFunction(() => document.querySelector('#loading').hidden)
+  assert.equal(await page.innerText('#who'), he.who.Cyan)
+  assert.equal(await page.locator('#Cyan strong').first().innerText(), '12')
   await page.mouse.click(...startPoint)
   await page.mouse.click(...endPoint)
   await page.waitForFunction(
     (expected) => document.querySelector('#who').textContent === expected,
     he.who.Amber,
   )
-  pass('Production build accepts moves without test hooks')
+  pass('Production ignores scenario URLs and accepts moves without test hooks')
 } finally {
   await prod.close()
 }

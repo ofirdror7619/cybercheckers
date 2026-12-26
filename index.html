@@ -39,11 +39,16 @@
     <aside id="Amber" class="player"></aside>
     <footer>
       <div class="hints">
-        <span data-icon="orbit"><span id="drag"></span></span>
+        <span id="dragHint" data-icon="orbit" hidden><span id="drag"></span></span>
         <span data-icon="mouse"><span id="scroll"></span></span>
       </div>
       <div id="message" role="status"></div>
-      <button id="reset" data-icon="camera"><span id="resetText"></span></button>
+      <div class="camera-controls">
+        <button id="rotate" data-icon="orbit" aria-pressed="false" aria-controls="arena">
+          <span id="rotateText"></span>
+        </button>
+        <button id="reset" data-icon="camera" disabled><span id="resetText"></span></button>
+      </div>
     </footer>
     <span id="sr" class="sr" aria-live="polite"></span>
     <dialog id="panel" aria-labelledby="title">
