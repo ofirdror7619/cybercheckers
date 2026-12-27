@@ -78,7 +78,9 @@ Cyan and Amber share the same armored warrior. On the final jump, the falling de
 
 Warriors breathe, shift their weight and occasionally look around, adjust their armor or check their gloves or hammers. Select a warrior anytime to interrupt a gesture. Reduced motion disables these movements.
 
-Settings offer cinematic, fast and reduced motion plus three graphics presets. The system reduced-motion preference sets the initial speed. High uses a glow pass and 2048-pixel shadow map. Balanced uses 1024-pixel shadows without glow. Low disables shadows and reduces particle counts. The sound control mutes all effects.
+Settings offer cinematic, fast and reduced motion plus three graphics presets. The system reduced-motion preference sets the initial speed. High uses a glow pass and 2048-pixel shadow map. Balanced uses 1024-pixel shadows without glow. Low disables shadows and reduces particle counts.
+
+Cyberspell’s *Downward Spiral To Hell v12* loops during play. Returning to the main menu or hiding the tab pauses the track. The speaker button mutes all audio. In Settings, set **עוצמת המוזיקה** (Music volume) to zero to keep just the effects.
 
 ## Verify
 
@@ -129,7 +131,7 @@ See the [combat style checks and measurements](docs/combat-styles.md). Earlier r
 | [src/input.ts](src/input.ts), [src/ui.ts](src/ui.ts) | Controls, accessibility, HUD and dialogs |
 | [src/i18n](src/i18n) | Typed English and Hebrew resources, language preference, direction and isolated board coordinates |
 | [src/view](src/view) | Shared warrior mesh loader and rig, procedural models, camera, picking, shadows, animation and particles |
-| [src/audio.ts](src/audio.ts) | Impact sample and synthesized sound effects |
+| [src/audio.ts](src/audio.ts) | Looping music, sound effects and volume controls |
 | [docs/assets.md](docs/assets.md) | Asset provenance, prompts and license references |
 
 The match holds one pending action during playback. Reset drops it. Hiding a tab or losing the graphics context during normal playback settles it once. A restored scene reconciles with the same position. If the browser cannot restore graphics, a reload control starts a fresh game. No timer picks a penalty or changes the winner.

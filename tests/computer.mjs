@@ -234,7 +234,7 @@ try {
         document.querySelector('#match').hidden &&
         !performance
           .getEntriesByType('resource')
-          .some((r) => /guard.bin|session-.*js|impact.mp3|arena\//.test(r.name)),
+          .some((r) => /guard.bin|session-.*js|\.mp3|arena\//.test(r.name)),
     ),
   )
   pass(

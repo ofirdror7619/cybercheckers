@@ -1,4 +1,5 @@
 import { icon } from './icons.ts'
+import cyberspellLogo from '../reference/Cyberspell Transparent Logo.png'
 import { language, setLanguage, squareName, t } from './i18n/index.ts'
 import type { Side } from './game/rules.ts'
 import type { Match, Speed } from './game/match.ts'
@@ -12,6 +13,13 @@ type Navigation = { config: ComputerConfig | null; restart: () => void; menu: ()
 
 export function element<T extends HTMLElement = HTMLElement>(id: string) {
   return document.getElementById(id) as T
+}
+
+export function credits() {
+  return `<span class="credits" dir="auto">
+    <span>${t.credit}</span>
+    <span class="music-credit">${t.musicCredit}<img src="${cyberspellLogo}" alt="Cyberspell" lang="en" width="2172" height="724"></span>
+  </span>`
 }
 
 const sides: Side[] = ['Cyan', 'Amber']
@@ -165,7 +173,7 @@ export class HUD {
     element('local').textContent = config ? t.versus + ' · ' + config.level : t.local
     element('homeText').textContent = t.menu
     element('thinkingText').textContent = t.thinking
-    element('credit').textContent = t.credit
+    element('credit').innerHTML = credits()
     element('guideText').textContent = t.guide
     element('drag').textContent = t.drag
     element('scroll').textContent = t.scroll
@@ -224,6 +232,7 @@ export class HUD {
       <label>${t.quality}<select id="quality">${options(t.qualities)}</select></label>
       <label>${t.combatCamera}<input type="checkbox" id="combatCamera"></label>
       <label>${t.sound}<input type="checkbox" id="effects"></label>
+      <label>${t.musicVolume}<input type="range" min="0" max="100" id="musicVolume"></label>
       <p>${t.settingsHint}</p>
       </div>${ruleControls()}</div>
       <div class="actions"><button id="done" class="primary">${t.done}</button></div>`,
@@ -257,8 +266,13 @@ export class HUD {
     camera.checked = this.view.combat.enabled
     camera.onchange = () => this.view.combat.setEnabled(camera.checked)
     effects.checked = this.sound.enabled
+    const music = element<HTMLInputElement>('musicVolume')
+    music.valueAsNumber = this.sound.musicVolume
+    music.disabled = !effects.checked
+    music.oninput = () => this.sound.setMusicVolume(music.valueAsNumber)
     effects.onchange = () => {
       this.sound.set(effects.checked)
+      music.disabled = !effects.checked
       this.syncAudio()
     }
   }

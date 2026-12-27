@@ -48,12 +48,13 @@
 }
 .lobby h1 {
   font-size: clamp(26px, min(6.1vw, 9vh), 108px);
-  line-height: 1;
-  text-shadow: 0 3px 0 #819daf, 0 6px 10px #0009;
+  width: min(62vw, 11.4em);
+  height: 1em;
+  gap: 2.3%;
+  filter: drop-shadow(0 0.06em 0.06em #0009);
 }
-.lobby h1 span {
-  text-shadow: 0 3px 0 #137693, 0 0 32px #20cdf942;
-}
+.lobby h1 img:first-child { width: 9.7% }
+.lobby .wordmark { width: 88% }
 .lobby h2 {
   display: flex;
   justify-content: center;
@@ -288,7 +289,16 @@
 
 @media (max-aspect-ratio: 4/5) {
   .lobby { padding: 3vh 0 }
-  .lobby h1 { font-size: 8.1vw }
+  .lobby h1 { position: relative; font-size: 8.1vw; width: 78vw }
+  /* Keep the bright panel ticks out of the open C and S on narrow screens. */
+  .lobby h1::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -.2em;
+    background: linear-gradient(90deg, #08111b 12%, transparent 24% 76%, #08111b 88%);
+    filter: blur(.14em);
+  }
   .lobby h2 { font-size: clamp(20px, 5.8vw, 36px); margin: 3vh 0 }
   .mode-cards { grid-template-columns: 1fr; width: min(87vw, 44vh); gap: 2.5vh }
   .lobby .mode-card, .lobby .mode-card:enabled:hover { aspect-ratio: 1.43; --cut: 20px }
@@ -300,10 +310,17 @@
   #levels button { font-size: clamp(12px, 3.4vw, 18px); height: clamp(85px, 13vh, 130px) }
   #colors button, #back { gap: 5px }
 }
+/* On tall phones the checker fits above the name in the existing top margin. */
+@media (max-aspect-ratio: 4/7) and (min-height: 560px) {
+  .lobby h1 { flex-direction: column; justify-content: flex-end; gap: 1.4vw }
+  .lobby h1 img { flex: none }
+  .lobby h1 img:first-child { width: clamp(5vh, 36vh - 60vw, 15vw) }
+  .lobby .wordmark { width: 100% }
+}
 @media (max-height: 590px) and (orientation: landscape) {
   .lobby { padding: 3vh 0 }
   .lobby h2 { margin: 2.8vh 0; font-size: 5.6vh }
-  .mode-cards { width: min(90vw, 128vh) }
+  .mode-cards { width: min(90vw, 116vh) }
   #signature { font-size: 4vh; margin-top: 3vh }
   .lobby:has(#setup:not([hidden])) h1 { display: none }
   #setup { width: min(88vw, 140vh) }

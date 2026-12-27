@@ -81,7 +81,10 @@ export async function start(
   document.addEventListener(
     'visibilitychange',
     () => {
-      if (document.hidden && !ui.paused) game.finish()
+      if (document.hidden) {
+        audio.pauseMusic()
+        if (!ui.paused) game.finish()
+      } else audio.unlock()
       last = performance.now()
     },
     { signal },
@@ -142,7 +145,6 @@ export async function start(
     resize.disconnect()
     view.engine.stopRenderLoop()
     ui.dispose()
-    audio.dispose()
     view.dispose()
     if (import.meta.env.MODE === 'validation') Reflect.deleteProperty(window, 'arenaTest')
   }

@@ -148,6 +148,9 @@ async function capture(style, side, queen, to, chain = false) {
   assert.equal(trace.impacts, chain ? 0 : 1)
   const hits = trace.cues.filter(([name]) => name === 'punch' || name === 'strike')
   assert.deepEqual(hits, [[fists ? 'punch' : 'strike', hit.t]])
+  const grunts = trace.cues.filter(([name]) => name === 'grunt')
+  assert.equal(grunts.length, fists ? 1 : 0)
+  if (fists) assert(grunts[0][1] < hit.t)
   assert(hit.t >= 0.6 && hit.t < 0.65)
   if (fists) {
     assert(trace.preTilt < 0.001 && hit.tilt > 0.01)

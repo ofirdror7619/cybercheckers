@@ -132,7 +132,9 @@ try {
     await reset(amber ? boardAt('Amber', ['D4', 'A1', 'G1'], ['C5', 'H8', 'A7']) : stage)
     await click(amber ? 'C5' : 'E3')
     await settled('SELECTED')
-    await p.waitForFunction(() => arenaTest.audio.impact && arenaTest.audio.ctx.state === 'running')
+    await p.waitForFunction(
+      () => arenaTest.audio.samples.strike.buffer && arenaTest.audio.ctx.state === 'running',
+    )
     await p.evaluate(() => {
       const { ctx, master } = arenaTest.audio
       const mix = ctx.createMediaStreamDestination()

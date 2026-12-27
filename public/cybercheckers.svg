@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -30 11400 800" role="img" aria-labelledby="title">
+  <title id="title">CYBERCHECKERS</title>
+  <defs>
+    <!-- Cyberspell Display Regular outlines in original font units, with CyberDream's 0.075em tracking. -->
+    <path id="C" d="M186 612Q177 612 170.5 605.5Q164 599 164 590V130Q164 121 170.5 114.5Q177 108 186 108H774V0H186Q159 0 135.5 10Q112 20 94 38Q76 56 66 79.5Q56 103 56 130V590Q56 617 66 640.5Q76 664 94 682Q112 700 135.5 710Q159 720 186 720H774V612Z"/>
+    <path id="Y" d="M789 720 457 270V0H349V270L17 720H144L403 392L661 720Z"/>
+    <path id="B" d="M736 387Q756 370 767.5 345Q779 320 779 291V130Q779 103 769 79.5Q759 56 741 38Q723 20 699.5 10Q676 0 649 0H59V720H619Q646 720 669.5 710Q693 700 711 682Q729 664 739 640.5Q749 617 749 590V565L653 529V493L749 529V443Q749 415 736 387ZM671 291Q671 300 664.5 306.5Q658 313 649 313H189Q180 313 173.5 306.5Q167 300 167 291V130Q167 121 173.5 114.5Q180 108 189 108H649Q658 108 664.5 114.5Q671 121 671 130ZM189 612Q180 612 173.5 605.5Q167 599 167 590V443Q167 434 173.5 427.5Q180 421 189 421H619Q628 421 634.5 427.5Q641 434 641 443V590Q641 599 634.5 605.5Q628 612 619 612Z"/>
+    <path id="E" d="M58 0V108H718V0ZM58 306V414H646V306ZM58 612V720H718V612Z"/>
+    <path id="R" d="M775 387Q775 360 765 336.5Q755 313 737 295.5Q719 278 695.5 267.5Q672 257 645 257H590L589 258H400L401 257H185Q179 257 173.5 257.5Q168 258 163 259V0H55V719H645Q672 719 695.5 708.5Q719 698 737 680.5Q755 663 765 639.5Q775 616 775 589ZM645 365Q654 365 660.5 371.5Q667 378 667 387V589Q667 598 660.5 604.5Q654 611 645 611H185Q176 611 169.5 604.5Q163 598 163 589V387Q163 378 169.5 371.5Q176 365 185 365ZM599 225 775 15V0H647L458 225Z"/>
+    <path id="H" d="M419 306H165V0H57V720H165V414H455ZM794 720V0H686V306H457L493 414H686V720Z"/>
+    <path id="K" d="M750 720V705L461 360L750 15V0H622L365 306H165V0H57V720H165V414H365L622 720Z"/>
+    <path id="S" d="M771 548H663V590Q663 599 656.5 605.5Q650 612 641 612H181Q172 612 165.5 605.5Q159 599 159 590V436Q159 427 165.5 420.5Q172 414 181 414H641Q668 414 691.5 404Q715 394 733 376Q751 358 761 334.5Q771 311 771 284V130Q771 103 761 79.5Q751 56 733 38Q715 20 691.5 10Q668 0 641 0H538L588 108H641Q650 108 656.5 114.5Q663 121 663 130V284Q663 293 656.5 299.5Q650 306 641 306H181Q154 306 130.5 316Q107 326 89 344Q71 362 61 385.5Q51 409 51 436V590Q51 617 61 640.5Q71 664 89 682Q107 700 130.5 710Q154 720 181 720H641Q668 720 691.5 710Q715 700 733 682Q751 664 761 640.5Q771 617 771 590ZM496 0H181Q154 0 130.5 10Q107 20 89 38Q71 56 61 79.5Q51 103 51 130V172H159V130Q159 121 165.5 114.5Q172 108 181 108H546Z"/>
+    <g id="steel">
+      <use href="#C" x="0"/>
+      <use href="#Y" x="901"/>
+      <use href="#B" x="1782"/>
+      <use href="#R" x="3530"/>
+      <use href="#C" x="4430"/>
+      <use href="#H" x="5327"/>
+      <use href="#C" x="7094"/>
+      <use href="#K" x="7991"/>
+      <use href="#R" x="9704"/>
+      <use href="#S" x="10604"/>
+    </g>
+    <g id="bars">
+      <use href="#E" x="2689"/>
+      <use href="#E" x="6253"/>
+      <use href="#E" x="8863"/>
+    </g>
+    <linearGradient id="titanium" x2="0" y1="1" y2="0">
+      <stop stop-color="#fff"/>
+      <stop offset=".17" stop-color="#e3f1ff"/>
+      <stop offset=".4" stop-color="#bccede"/>
+      <stop offset=".48" stop-color="#94aabf"/>
+      <stop offset=".53" stop-color="#d2e2f0"/>
+      <stop offset=".8" stop-color="#f8fcff"/>
+      <stop offset="1" stop-color="#b2cadf"/>
+    </linearGradient>
+    <linearGradient id="ice">
+      <stop stop-color="#18cbe9"/>
+      <stop offset=".52" stop-color="#91faff"/>
+      <stop offset="1" stop-color="#39e6ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0 720) scale(1 -1)" stroke-linejoin="round">
+    <g id="bevel" stroke-width="18">
+      <use href="#steel" y="-24" fill="#344b63" stroke="#344b63"/>
+      <use href="#bars" y="-24" fill="#08667d" stroke="#08667d"/>
+      <use href="#steel" y="6" fill="#fff" stroke="#f3faff"/>
+      <use href="#bars" y="6" fill="#adfcff" stroke="#adfcff"/>
+    </g>
+    <g id="face" stroke-width="14">
+      <use href="#steel" fill="url(#titanium)" stroke="url(#titanium)"/>
+      <use href="#bars" fill="url(#ice)" stroke="url(#ice)"/>
+    </g>
+  </g>
+  <style>
+    @media (max-width: 480px) {
+      #bevel { display: none }
+      #face { stroke-width: 24 }
+      #face use:first-child { fill: #ecf5ff; stroke: #ecf5ff }
+      #face use:last-child { fill: #58efff; stroke: #58efff }
+    }
+  </style>
+</svg>

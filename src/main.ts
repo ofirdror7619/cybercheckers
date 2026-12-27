@@ -3,7 +3,7 @@ import type { Level } from './ai/search.ts'
 import type { Side } from './game/rules.ts'
 import { Sound } from './audio.ts'
 import { initializeLanguage, t } from './i18n/index.ts'
-import { element } from './ui.ts'
+import { credits, element } from './ui.ts'
 import { icon } from './icons.ts'
 import './menu.css'
 
@@ -17,8 +17,10 @@ const modes = element('modes')
 const setup = element('setup')
 let level: Level = 1
 let side: Side = 'Amber'
+let sound: Sound | undefined
 
 function error(message: string, reason?: unknown) {
+  sound?.pauseMusic()
   if (reason) console.error(reason)
   element<HTMLDialogElement>('panel').close()
   match.inert = true
@@ -34,13 +36,13 @@ async function play(config: ComputerConfig | null) {
   match.hidden = false
   element('loadText').textContent = t.loading
   element('retry').textContent = t.reload
-  const audio = new Sound()
+  // Create audio on the first start gesture and keep the song's position across matches.
+  const audio = (sound ??= new Sound())
   try {
-    if (config) audio.unlock()
+    audio.unlock()
     const session = await import('./session.ts')
     await session.start(config, audio, showMenu, error)
   } catch (e) {
-    audio.dispose()
     error(t.failed, e)
   }
 }
@@ -75,13 +77,14 @@ function card(symbol: string, title: string) {
 }
 
 function showMenu() {
+  sound?.pauseMusic()
   const returning = menu.hidden
   match.hidden = true
   menu.hidden = false
   modes.hidden = false
   setup.hidden = true
   menu.scrollTop = 0
-  element('signature').textContent = t.credit
+  element('signature').innerHTML = credits()
   element('modeTitle').textContent = t.mode
   element('twoPlayers').innerHTML = card('users', t.local)
   element('vsComputer').innerHTML = card('cpu', t.versus)
@@ -123,6 +126,9 @@ element('vsComputer').onclick = configure
 element('play').onclick = () => play({ side, level })
 element('back').onclick = back
 element('retry').onclick = () => location.reload()
+window.addEventListener('pagehide', (event) => {
+  if (!event.persisted) sound?.dispose()
+})
 window.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !menu.hidden && !setup.hidden) back()
 })

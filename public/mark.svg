@@ -1,1 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 50" fill="#44edff"><path d="M3 10 13 0h27l9 10-8 8-6-6H17l-5 5zm0 6 10 9v5l13 8 13-8v-5l10-9v19L26 50 3 35z"/><path d="m17 19 9 6 9-6v9l-9 6-9-6z" fill="white"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144">
+  <title>CYBERCHECKERS</title>
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#48647c"/>
+      <stop offset=".12" stop-color="#edfbff"/>
+      <stop offset=".36" stop-color="#68849d"/>
+      <stop offset=".68" stop-color="#bcdaeb"/>
+      <stop offset=".92" stop-color="#fff"/>
+      <stop offset="1" stop-color="#59728b"/>
+    </linearGradient>
+    <linearGradient id="steel">
+      <stop stop-color="#131e33"/>
+      <stop offset=".06" stop-color="#94b9d0"/>
+      <stop offset=".2" stop-color="#334960"/>
+      <stop offset=".45" stop-color="#101929"/>
+      <stop offset=".66" stop-color="#293a51"/>
+      <stop offset=".88" stop-color="#708ca3"/>
+      <stop offset="1" stop-color="#101825"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop stop-color="#079bbc"/>
+      <stop offset=".23" stop-color="#abffff"/>
+      <stop offset=".6" stop-color="#23e8ff"/>
+      <stop offset=".86" stop-color="#a6fbff"/>
+      <stop offset="1" stop-color="#069ab2"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".26" y1="0" x2=".67" y2="1">
+      <stop stop-color="#fffbe6"/>
+      <stop offset=".28" stop-color="#ffc76d"/>
+      <stop offset=".53" stop-color="#fff5cd"/>
+      <stop offset=".57" stop-color="#ffd377"/>
+      <stop offset=".88" stop-color="#b35208"/>
+      <stop offset="1" stop-color="#ff9a36"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1=".25" y1="1" x2=".77" y2="0">
+      <stop stop-color="#f99a31"/>
+      <stop offset=".28" stop-color="#84421c"/>
+      <stop offset=".55" stop-color="#562600"/>
+      <stop offset=".64" stop-color="#b6641a"/>
+      <stop offset="1" stop-color="#ffcf6d"/>
+    </linearGradient>
+    <linearGradient id="band">
+      <stop stop-color="#b45811"/>
+      <stop offset=".25" stop-color="#ffbf4c"/>
+      <stop offset=".45" stop-color="#fff5c8"/>
+      <stop offset=".81" stop-color="#ffab30"/>
+      <stop offset="1" stop-color="#ae4613"/>
+    </linearGradient>
+
+    <!-- A king is made of two stacked discs. -->
+    <g id="disc">
+      <path d="M5 76v15a75 24 0 0 0 150 0V76a75 24 0 0 0-150 0" fill="url(#steel)" stroke="#020711" stroke-width="5"/>
+      <path d="M5 91a75 24 0 0 0 150 0" fill="none" stroke="url(#edge)" stroke-width="2"/>
+      <path d="M5 81a75 24 0 0 0 150 0v8a75 24 0 0 1-150 0Z" fill="#061727"/>
+      <path d="M5 83a75 24 0 0 0 150 0v4a75 24 0 0 1-150 0Z" fill="url(#light)"/>
+      <ellipse cx="80" cy="76" rx="75" ry="24" fill="url(#edge)"/>
+      <ellipse cx="80" cy="75" rx="68" ry="21" fill="#101c2b" stroke="#d5e7fa" stroke-width="1.5"/>
+      <ellipse cx="80" cy="75" rx="60" ry="18" fill="url(#steel)" stroke="#49617a" stroke-width="2"/>
+      <ellipse cx="80" cy="75" rx="52" ry="14" fill="#060d16"/>
+    </g>
+  </defs>
+  <g id="stack">
+    <use href="#disc" y="25"/>
+    <use href="#disc"/>
+  </g>
+  <g id="small-stack" fill="#101c2b" stroke-width="7">
+    <path d="M5 78v35a75 24 0 0 0 150 0V78" stroke="url(#edge)"/>
+    <path d="M5 96a75 24 0 0 0 150 0" stroke="#45eaff"/>
+    <ellipse cx="80" cy="78" rx="75" ry="24" stroke="url(#edge)"/>
+  </g>
+  <style>
+    #small-stack { display: none }
+    @media (max-width: 48px) {
+      #stack { display: none }
+      #small-stack { display: inline }
+    }
+  </style>
+
+  <!-- The crown seats inside the recessed top of the checker. -->
+  <path d="M36 76 21 20 55 40 80 3 105 40 139 20 124 76Q80 94 36 76Z"
+        fill="url(#gold)" stroke="#060d16" stroke-linejoin="round" stroke-width="5" paint-order="stroke"/>
+  <path d="M21 20 55 40 63 71Z" fill="url(#bronze)"/>
+  <path d="M21 20 35 67 63 71Z" fill="url(#gold)"/>
+  <path d="M139 20 105 40 97 71Z" fill="url(#gold)"/>
+  <path d="M139 20 125 67 97 71Z" fill="url(#bronze)"/>
+  <path d="M55 40 80 3V72L63 71Z" fill="url(#gold)"/>
+  <path d="M80 3 105 40 97 71 80 72Z" fill="url(#bronze)"/>
+  <path d="M80 3 55 40 21 20l34 25L80 12l25 33 34-25-34 20Z" fill="#fff3cc"/>
+  <path d="M21 20 38 66 33 63ZM139 20 127 64 122 66Z" fill="#ffc66a"/>
+  <path d="M36 76 33 64Q80 80 127 64L124 76Q80 94 36 76Z" fill="url(#band)"/>
+  <path d="M33 63Q80 79 127 63" stroke="#311708" stroke-width="3.5" fill="none"/>
+  <path d="M34 66Q80 82 126 66" stroke="#fff0ad" stroke-width="2" fill="none"/>
+  <path d="m80 28 12 18-12 18-12-18Z" fill="#101c2b" stroke="#ffdc7d" stroke-width="2"/>
+  <path d="m80 36 6 10-6 10-6-10Z" fill="url(#light)"/>
+</svg>

@@ -83,9 +83,9 @@ try {
     const { audio, game } = arenaTest
     const cue = audio.cue.bind(audio)
     arenaTest.cues = []
-    audio.cue = (type) => {
+    audio.cue = (type, speed) => {
       if (type === 'strike' || type === 'burn') arenaTest.cues.push({ type, at: game.progress })
-      cue(type)
+      cue(type, speed)
     }
   })
   startPoint = await point(42)
@@ -99,7 +99,18 @@ try {
   await p.keyboard.press('Escape')
   await p.click('#sound')
   assert.equal(await p.getAttribute('#sound', 'aria-pressed'), 'false')
+  assert(await p.evaluate(() => arenaTest.audio.music.paused))
   await p.click('#sound')
+  await p.waitForFunction(() => arenaTest.audio.music.currentTime > 0 && !arenaTest.audio.music.paused)
+  await p.evaluate(() => {
+    const { music } = arenaTest.audio
+    music.currentTime = music.duration - 0.5
+  })
+  await p.waitForFunction(() => {
+    const { music } = arenaTest.audio
+    return !music.paused && !music.seeking && music.currentTime > 0.05 && music.currentTime < 2
+  })
+  pass('Music pauses on mute and loops back to the start after the last half second')
   await play(42, 35)
   await phase('MOVE_ANIMATION')
   await click(17)

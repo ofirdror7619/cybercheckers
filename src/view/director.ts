@@ -19,6 +19,8 @@ const heading = (side: Side) => (side === 'Cyan' ? 0.31 : Math.PI + 0.31)
 
 type CombatStyle = 'fists' | 'hammers'
 const styleKey = 'cybercheckers.combatStyle'
+// Give the grunt about 200 ms to sound before the glove connects at 60%.
+const gruntTime = { cinematic: 0.47, fast: 0.34, reduced: 0.1 }
 
 export class Director {
   private style: CombatStyle = 'fists'
@@ -36,6 +38,7 @@ export class Director {
   private previousPosition?: Match['position']
   private revision = -1
   private impact = false
+  private grunted = false
   private swung = false
   private landed = false
   private contact = Vector3.Zero()
@@ -136,7 +139,7 @@ export class Director {
     this.effects.stop(!game.action)
     if (game.phase === 'PROMOTION_ANIMATION') this.audio.cue('crown')
     this.grounded = this.impact = false
-    this.swung = this.landed = false
+    this.grunted = this.swung = this.landed = false
     this.fired = false
     this.steps = 0
   }
@@ -226,6 +229,10 @@ export class Director {
       if (capture) {
         const victimBody = at(victim)
         if (!unarmed) this.effects.trail.update(attacker, t, !reduced)
+        if (unarmed && !this.grunted && t >= gruntTime[game.speed]) {
+          this.grunted = true
+          this.audio.cue('grunt')
+        }
         if (t >= 0.505 && !this.swung) {
           this.swung = true
           if (!reduced) this.audio.cue('swing')
@@ -299,7 +306,7 @@ export class Director {
         const fade = ease(span(t, 0.54, 0.83))
         const flare = span(t, 0, 0.21) * (1 - span(t, 0.66, 0.995))
         if (t >= 0.19 && !this.fired) {
-          this.audio.cue('burn')
+          this.audio.cue('burn', game.speed)
           this.fired = true
         }
         this.warning.position.set(X(burn), 0, Z(burn))
