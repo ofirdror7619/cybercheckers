@@ -6,7 +6,9 @@ The starting directory held CYBERCHECKERS.md alone. This is a standalone Vite ap
 
 Cyan plays first at the bottom. Index 0 is A8. Indices increase left to right then down through H1 at 63. An odd sum of zero-based column and row denotes a playable dark square. Cyan advances toward rank 8 and Amber toward rank 1.
 
-One move generator handles initial actions and continuations. In the initial phase a regular warrior can walk one square or jump an adjacent enemy, both forward. In a chain it can jump forward or backward. Queens scan each diagonal to its first obstruction in either phase. They may walk to any clear square only in the initial phase. Once a diagonal reaches an enemy, a jump lands exactly one square beyond it if that square exists and is empty. Each action removes one victim before the next decision. The engine offers all immediate legal choices without ranking paths by length.
+One move generator handles initial actions and continuations. In the initial phase a regular warrior can walk one square or jump an adjacent enemy, both forward. Backward jumps in a chain depend on the active rule. Queens always use both directions. Flying queens scan each diagonal to its first obstruction. Short-range queens inspect only the adjacent square. Every jump lands exactly one square beyond the enemy if that square exists and is empty. Each action removes one victim before the next decision. The engine offers all legal choices without ranking paths by length.
+
+The two preferences in `cybercheckers.rules` are read at game creation and confirmed restart. The match retains a frozen snapshot through all continuations, penalties and computer searches. The same snapshot drives the guide. [Configuration tests](rule-variants.md) cover all four combinations.
 
 Snapshot initial capture-capable squares in increasing index order when a turn starts. Any first capture avoids the penalty, even if another capture would lead to more jumps. A backward-only opportunity counts for a queen. A regular warrior needs a forward opportunity. On a missed capture, burn the mover at its destination if it could capture. Otherwise burn the first warrior on the snapshot. Resolve the loss before checking victory. An empty friendly army loses even if the opponent is blocked. During a chain the same piece must jump again. Automatic draws are disabled by default.
 
@@ -20,7 +22,7 @@ Legal actions and their resulting positions are pure data. A match owns turn sta
 
 ## Hebrew and English
 
-The default is Hebrew (he-IL) for new browsers, independent of the operating system locale. Settings can select English. Only the language is saved locally. Unavailable storage leaves the preference active for the current page. The Hebrew resources implement the same message shape as English. To add another language, implement the message type, add its display name to each language selector and register the resource and reading direction in `src/i18n/index.ts`. Vite inserts the initial Hebrew loading and no-script messages before the JavaScript entry runs.
+The default is Hebrew (he-IL) for new browsers, independent of the operating system locale. Settings can select English. Language is saved separately from rule preferences. Unavailable storage leaves the preference active for the current page. The Hebrew resources implement the same message shape as English. To add another language, implement the message type, add its display name to each language selector and register the resource and reading direction in `src/i18n/index.ts`. Vite inserts the initial Hebrew loading and no-script messages before the JavaScript entry runs.
 
 RTL changes text, buttons, popups and HUD reading order. The logo, faction positions and 3D board retain their orientation. The Hebrew names refer to the cyan and amber armies as blue and orange. Directional isolates protect square names in Hebrew sentences and accessibility announcements.
 

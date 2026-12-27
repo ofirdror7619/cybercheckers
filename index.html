@@ -10,56 +10,89 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <canvas id="arena" tabindex="0" aria-describedby="message"></canvas>
-    <div id="shade"></div>
-    <header>
-      <div class="brand">
-        <img src="/mark.svg" alt="" />
-        <div>
-          <h1 lang="en" dir="ltr">CYBER<span>CHECKERS</span></h1>
-          <div class="brand-details">
-            <small><i></i><span id="local"></span></small>
-            <span id="credit"></span>
+    <main id="menu">
+      <div class="lobby">
+        <h1 lang="en" dir="ltr">CYBER<span>CHECKERS</span></h1>
+        <section id="modes" aria-labelledby="modeTitle">
+          <h2 id="modeTitle"></h2>
+          <div class="mode-cards">
+            <button id="twoPlayers" class="mode-card"></button>
+            <button id="vsComputer" class="mode-card"></button>
+          </div>
+        </section>
+        <section id="setup" aria-labelledby="setupTitle" hidden>
+          <h2 id="setupTitle"></h2>
+          <div class="console">
+            <h3 id="difficulty"></h3>
+            <div id="levels" role="group" aria-labelledby="difficulty"></div>
+            <h3 id="faction"></h3>
+            <div id="colors" role="group" aria-labelledby="faction">
+              <button id="blue"></button><button id="orange"></button>
+            </div>
+            <p id="goesFirst"></p>
+            <div class="launch">
+              <button id="back"></button>
+              <button id="play"></button>
+            </div>
+          </div>
+        </section>
+        <p id="signature"></p>
+      </div>
+    </main>
+    <div id="match" hidden>
+      <canvas id="arena" tabindex="0" aria-describedby="message"></canvas>
+      <div id="shade"></div>
+      <header>
+        <div class="brand">
+          <img src="/mark.svg" alt="" />
+          <div>
+            <h1 lang="en" dir="ltr">CYBER<span>CHECKERS</span></h1>
+            <div class="brand-details">
+              <small><i></i><span id="local"></span></small>
+              <span id="credit"></span>
+            </div>
           </div>
         </div>
-      </div>
-      <nav id="toolbar">
-        <button id="guide" data-icon="book"><span id="guideText"></span></button>
-        <button id="sound" aria-pressed="true"></button>
-        <button id="settings" data-icon="settings"></button>
-        <button id="restart" data-icon="restart"></button>
-      </nav>
-    </header>
-    <section id="turn" aria-live="polite">
-      <small id="counter"></small>
-      <div class="turntitle">
-        <i></i>
-        <h2 id="who"></h2>
-        <i></i>
-      </div>
-    </section>
-    <aside id="Cyan" class="player active"></aside>
-    <aside id="Amber" class="player"></aside>
-    <footer>
-      <div class="hints">
-        <span id="dragHint" data-icon="orbit" hidden><span id="drag"></span></span>
-        <span data-icon="mouse"><span id="scroll"></span></span>
-      </div>
-      <div id="message" role="status"></div>
-      <div class="camera-controls">
-        <button id="rotate" data-icon="orbit" aria-pressed="false" aria-controls="arena">
-          <span id="rotateText"></span>
-        </button>
-        <button id="reset" data-icon="camera" disabled><span id="resetText"></span></button>
-      </div>
-    </footer>
-    <span id="sr" class="sr" aria-live="polite"></span>
-    <dialog id="panel" aria-labelledby="title">
-      <form method="dialog"><button id="close" data-icon="close"></button></form>
-      <h2 id="title"></h2>
-      <div id="content"></div>
-    </dialog>
-    <section id="loading" role="status">
+        <nav id="toolbar">
+          <button id="guide" data-icon="book"><span id="guideText"></span></button>
+          <button id="sound" aria-pressed="true"></button>
+          <button id="settings" data-icon="settings"></button>
+          <button id="restart" data-icon="restart"></button>
+          <button id="home" data-icon="home"><span id="homeText"></span></button>
+        </nav>
+      </header>
+      <section id="turn" aria-live="polite">
+        <small id="counter"></small>
+        <div class="turntitle">
+          <i></i>
+          <h2 id="who"></h2>
+          <div id="thinking" hidden><b aria-hidden="true"></b><span id="thinkingText"></span></div>
+          <i></i>
+        </div>
+      </section>
+      <aside id="Cyan" class="player active"></aside>
+      <aside id="Amber" class="player"></aside>
+      <footer>
+        <div class="hints">
+          <span id="dragHint" data-icon="orbit" hidden><span id="drag"></span></span>
+          <span data-icon="mouse"><span id="scroll"></span></span>
+        </div>
+        <div id="message" role="status"></div>
+        <div class="camera-controls">
+          <button id="rotate" data-icon="orbit" aria-pressed="false" aria-controls="arena">
+            <span id="rotateText"></span>
+          </button>
+          <button id="reset" data-icon="camera" disabled><span id="resetText"></span></button>
+        </div>
+      </footer>
+      <span id="sr" class="sr" aria-live="polite"></span>
+      <dialog id="panel" aria-labelledby="title">
+        <form method="dialog"><button id="close" data-icon="close"></button></form>
+        <h2 id="title"></h2>
+        <div id="content"></div>
+      </dialog>
+    </div>
+    <section id="loading" role="status" hidden>
       <img src="/mark.svg" alt="" />
       <p id="loadText"><!--loading--></p>
       <button id="retry" hidden></button>

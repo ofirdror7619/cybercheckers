@@ -1,3 +1,5 @@
+import { defaultRules, snapshotRules, type GameRules } from './config.ts'
+
 export type Side = 'Cyan' | 'Amber'
 export type Piece = Readonly<{ side: Side; id: number; king: boolean }>
 export type Board = readonly (Piece | null)[]
@@ -7,6 +9,7 @@ export type Result = Readonly<{
   reason: 'elimination' | 'blocked' | 'quiet limit'
 }>
 export type Position = Readonly<{
+  rules: GameRules
   board: Board
   side: Side
   turn: number
@@ -33,13 +36,16 @@ const inside = (v: number) => v >= 0 && v < 8
 
 type MovePhase = 'initial' | 'continuation'
 
-function moves(board: Board, from: number, phase: MovePhase): Move[] {
+function moves(board: Board, from: number, phase: MovePhase, rules: GameRules): Move[] {
   const piece = board[from]
   const out: Move[] = []
   if (!piece || !dark(from)) return out
   const forward = piece.side === 'Cyan' ? -1 : 1
+  const bothWays =
+    piece.king || (phase === 'continuation' && rules.allowBackwardContinuationCapture)
+  const flying = piece.king && rules.allowFlyingQueen
   for (const dy of [-1, 1]) {
-    if (!piece.king && phase === 'initial' && dy !== forward) continue
+    if (!bothWays && dy !== forward) continue
     for (const dx of [-1, 1]) {
       const step = dx + 8 * dy
       let x = col(from) + dx
@@ -55,7 +61,7 @@ function moves(board: Board, from: number, phase: MovePhase): Move[] {
           break
         }
         if (phase === 'initial') out.push({ from, to: square, victim: null })
-        if (!piece.king) break
+        if (!flying) break
         x += dx
         y += dy
       }
@@ -67,7 +73,7 @@ function moves(board: Board, from: number, phase: MovePhase): Move[] {
 export function legal(p: Position, from: number): Move[] {
   if (p.result || p.board[from]?.side !== p.side || (p.chain !== null && p.chain !== from))
     return []
-  return moves(p.board, from, p.chain === null ? 'initial' : 'continuation')
+  return moves(p.board, from, p.chain === null ? 'initial' : 'continuation', p.rules)
 }
 
 export function turnStart(
@@ -76,6 +82,7 @@ export function turnStart(
   turn = 1,
   quietTurns = 0,
   drawLimit = 0,
+  rules: GameRules = defaultRules,
 ): Position {
   const threats: number[] = []
   const playable: number[] = []
@@ -88,7 +95,7 @@ export function turnStart(
       return
     }
     mine++
-    const options = moves(board, square, 'initial')
+    const options = moves(board, square, 'initial', rules)
     if (options.length) playable.push(square)
     if (options.some((m) => m.victim !== null)) threats.push(square)
   })
@@ -98,6 +105,7 @@ export function turnStart(
   else if (drawLimit > 0 && quietTurns >= drawLimit)
     result = { winner: 'Draw', reason: 'quiet limit' }
   return {
+    rules: snapshotRules(rules),
     board,
     side,
     turn,
@@ -109,13 +117,17 @@ export function turnStart(
   }
 }
 
-export function opening(): Position {
+export function opening(rules: GameRules = defaultRules): Position {
   return turnStart(
     Array.from({ length: 64 }, (_, id) => {
       if (!dark(id) || (row(id) > 2 && row(id) < 5)) return null
       return { id, side: row(id) < 3 ? 'Amber' : 'Cyan', king: false }
     }),
     'Cyan',
+    1,
+    0,
+    0,
+    rules,
   )
 }
 
@@ -140,8 +152,9 @@ export function plan(p: Position, from: number, to: number, drawLimit = 0): Acti
   if (move.victim !== null) {
     board[move.victim] = null
     // The warrior keeps its original abilities throughout the chain.
-    if (moves(board, to, 'continuation').length) {
+    if (moves(board, to, 'continuation', p.rules).length) {
       const next: Position = {
+        rules: p.rules,
         board,
         side: p.side,
         turn: p.turn,
@@ -159,6 +172,6 @@ export function plan(p: Position, from: number, to: number, drawLimit = 0): Acti
   }
   const promote = promoteAtTurnEnd(board, to)
   const quiet = move.victim === null && burn === null && !promote ? p.quietTurns + 1 : 0
-  const next = turnStart(board, opponent(p.side), p.turn + 1, quiet, drawLimit)
+  const next = turnStart(board, opponent(p.side), p.turn + 1, quiet, drawLimit, p.rules)
   return { ...move, promote, burn, next }
 }

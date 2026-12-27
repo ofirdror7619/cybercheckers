@@ -1,0 +1,650 @@
+{
+  "chrome": "159.0.8154.113",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13500",
+  "checks": [
+    "RTL menu and setup at six sizes, back, five exclusive levels, default 1 and Orange, lazy game",
+    "Cyan Expert moves first, spinner is gone before playback",
+    "Baseline and worker samples include moving skeletons and ring clocks",
+    "Human pointer and keyboard blocked, rotation available, restart keeps side, level, speed, style and quality",
+    "Midgame F4 × D6 × F8, two cinematic punches, sparks, single final promotion",
+    "Decline and confirm abandonment, dispose during search, clean local opening without late moves",
+    "Amber indicator clears the Hebrew toolbar at 1280 × 720",
+    "Orange plays C5 × E3 × G5 with a backward second jump and one hammer impact mark",
+    "Amber level 1, 29 actions, Cyan elimination",
+    "Cyan level 3, 32 actions, Cyan blocked",
+    "Production worker opens as Cyan without validation hooks"
+  ],
+  "matches": [
+    {
+      "computer": "Amber",
+      "level": 1,
+      "turns": 27,
+      "result": {
+        "winner": "Cyan",
+        "reason": "elimination"
+      },
+      "transcript": [
+        [
+          "Cyan",
+          "A3",
+          "B4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "B6",
+          "C5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "B4",
+          "A5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "A7",
+          "B6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "C3",
+          "B4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "F6",
+          "G5",
+          null,
+          26,
+          false
+        ],
+        [
+          "Cyan",
+          "B4",
+          "C5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "D6",
+          "B4",
+          26,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "E3",
+          "D4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "E7",
+          "F6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "D4",
+          "C5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "B4",
+          "C3",
+          null,
+          17,
+          false
+        ],
+        [
+          "Cyan",
+          "B2",
+          "D4",
+          42,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "G5",
+          "F4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "G3",
+          "E5",
+          37,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "C7",
+          "D6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "C5",
+          "E7",
+          19,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "E7",
+          "G5",
+          21,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "D8",
+          "C7",
+          null,
+          23,
+          false
+        ],
+        [
+          "Cyan",
+          "A5",
+          "B6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "G7",
+          "H6",
+          null,
+          10,
+          false
+        ],
+        [
+          "Cyan",
+          "B6",
+          "A7",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "B8",
+          "C7",
+          null,
+          23,
+          false
+        ],
+        [
+          "Cyan",
+          "A7",
+          "B8",
+          null,
+          null,
+          true
+        ],
+        [
+          "Amber",
+          "H8",
+          "G7",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "B8",
+          "D6",
+          10,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "F8",
+          "E7",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "D6",
+          "F8",
+          12,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "F8",
+          "H6",
+          14,
+          null,
+          false
+        ]
+      ]
+    },
+    {
+      "computer": "Cyan",
+      "level": 3,
+      "turns": 31,
+      "result": {
+        "winner": "Cyan",
+        "reason": "blocked"
+      },
+      "transcript": [
+        [
+          "Cyan",
+          "G3",
+          "F4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "B6",
+          "A5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "H2",
+          "G3",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "F6",
+          "G5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "A3",
+          "B4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "G5",
+          "H4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "B2",
+          "A3",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "A7",
+          "B6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "E3",
+          "D4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "D6",
+          "C5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "D2",
+          "E3",
+          null,
+          33,
+          false
+        ],
+        [
+          "Amber",
+          "C7",
+          "D6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "A1",
+          "B2",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "E7",
+          "F6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "D4",
+          "E5",
+          null,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "F8",
+          "E7",
+          null,
+          21,
+          false
+        ],
+        [
+          "Cyan",
+          "E5",
+          "C7",
+          19,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "E7",
+          "F6",
+          null,
+          1,
+          false
+        ],
+        [
+          "Cyan",
+          "C7",
+          "B8",
+          null,
+          null,
+          true
+        ],
+        [
+          "Amber",
+          "A5",
+          "B4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "C3",
+          "A5",
+          33,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "A5",
+          "C7",
+          17,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "D8",
+          "E7",
+          null,
+          12,
+          false
+        ],
+        [
+          "Cyan",
+          "C7",
+          "D8",
+          null,
+          null,
+          true
+        ],
+        [
+          "Amber",
+          "C5",
+          "B4",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "D8",
+          "G5",
+          21,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "G7",
+          "F6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "G5",
+          "E7",
+          21,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "H8",
+          "G7",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "A3",
+          "C5",
+          33,
+          null,
+          false
+        ],
+        [
+          "Amber",
+          "G7",
+          "F6",
+          null,
+          null,
+          false
+        ],
+        [
+          "Cyan",
+          "E7",
+          "G5",
+          21,
+          null,
+          false
+        ]
+      ]
+    }
+  ],
+  "render": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "size": [
+      1920,
+      1080
+    ],
+    "quality": "high",
+    "samples": [
+      {
+        "busy": false,
+        "start": 8617.300000011921,
+        "end": 9171.300000011921,
+        "frames": 111,
+        "duration": 554,
+        "fps": 200.36101083032491,
+        "maxGap": 6.800000011920929,
+        "ringSeconds": 0.5543999999761553,
+        "hipRange": 0.0019799117928823717
+      },
+      {
+        "busy": true,
+        "start": 9177.300000011921,
+        "end": 9731,
+        "frames": 111,
+        "duration": 553.6999999880791,
+        "fps": 200.4695683626328,
+        "maxGap": 5.599999964237213,
+        "ringSeconds": 0.5550999999642343,
+        "hipRange": 0.001982863499072507
+      },
+      {
+        "busy": false,
+        "start": 10406.400000035763,
+        "end": 10961.300000011921,
+        "frames": 111,
+        "duration": 554.8999999761581,
+        "fps": 200.03604253878038,
+        "maxGap": 7.900000035762787,
+        "ringSeconds": 0.555299999952318,
+        "hipRange": 0.0019829728891388454
+      },
+      {
+        "busy": true,
+        "start": 10966.300000011921,
+        "end": 11516,
+        "frames": 110,
+        "duration": 549.6999999880791,
+        "fps": 200.10915045003728,
+        "maxGap": 5.600000023841858,
+        "ringSeconds": 0.5499999999999972,
+        "hipRange": 0.001983441236579231
+      },
+      {
+        "busy": false,
+        "start": 12196.400000035763,
+        "end": 12746.5,
+        "frames": 110,
+        "duration": 550.0999999642372,
+        "fps": 199.96364298700465,
+        "maxGap": 7.100000023841858,
+        "ringSeconds": 0.5501000000238392,
+        "hipRange": 0.0019828634991655436
+      },
+      {
+        "busy": true,
+        "start": 12751.700000047684,
+        "end": 13306,
+        "frames": 111,
+        "duration": 554.2999999523163,
+        "fps": 200.25257082725741,
+        "maxGap": 5.400000035762787,
+        "ringSeconds": 0.5549999999999997,
+        "hipRange": 0.0019828634991655436
+      },
+      {
+        "busy": false,
+        "start": 13981.600000023842,
+        "end": 14536.200000047684,
+        "frames": 111,
+        "duration": 554.6000000238419,
+        "fps": 200.14424809813954,
+        "maxGap": 6.600000023841858,
+        "ringSeconds": 0.5546999999880811,
+        "hipRange": 0.001981707871318905
+      },
+      {
+        "busy": true,
+        "start": 14542.100000023842,
+        "end": 15096,
+        "frames": 111,
+        "duration": 553.8999999761581,
+        "fps": 200.39718361577513,
+        "maxGap": 5.399999976158142,
+        "ringSeconds": 0.5549999999999997,
+        "hipRange": 0.0019827073835545495
+      },
+      {
+        "busy": false,
+        "start": 15771.300000011921,
+        "end": 16321.5,
+        "frames": 110,
+        "duration": 550.1999999880791,
+        "fps": 199.92729916827213,
+        "maxGap": 6.199999988079071,
+        "ringSeconds": 0.5501999999880809,
+        "hipRange": 0.0019831290568708138
+      },
+      {
+        "busy": true,
+        "start": 16329.700000047684,
+        "end": 16886.5,
+        "frames": 112,
+        "duration": 556.7999999523163,
+        "fps": 201.14942530458254,
+        "maxGap": 5.800000011920929,
+        "ringSeconds": 0.5601999999880789,
+        "hipRange": 0.0020103105551791955
+      }
+    ],
+    "longTasks": []
+  }
+}

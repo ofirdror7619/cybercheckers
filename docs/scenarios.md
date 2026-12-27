@@ -1,6 +1,8 @@
 # Custom rule positions for Ofir
 
-Open a link with the local Vite development server running. If Vite printed another address, keep the query string and use that address. Reload the page to repeat the position. The in-game restart button starts a normal 24-warrior game. Production ignores the scenario parameter.
+Open a link with the local Vite development server running. If Vite printed another address, keep the query string and use that address. Choose **שני שחקנים** to play both sides, or **נגד המחשב** and assign the side you want the computer to play. Reload and choose a mode to repeat the position. The in-game restart button starts a normal 24-warrior game. Production ignores the scenario parameter.
+
+The examples below assume both switches in **חוקי המשחק** are enabled. Use **שחזור ברירת המחדל** and reopen a scenario to restore those rules. For the alternative outcomes see [the four combinations](rule-variants.md).
 
 Choose the first square, then each destination in order. During a chain the moving warrior stays selected. The numbers on the board run from 8 at the top to 1 at the bottom. Cyan moves up and Amber moves down.
 

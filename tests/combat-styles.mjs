@@ -26,6 +26,7 @@ async function select(from) {
 }
 async function reload() {
   await page.reload()
+  await page.click('#twoPlayers')
   await page.waitForFunction(() => document.querySelector('#loading').hidden && window.arenaTest)
   await settled()
 }

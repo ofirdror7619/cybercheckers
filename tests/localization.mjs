@@ -203,6 +203,7 @@ try {
   await p.click('#done')
   assert.deepEqual(await state(), before)
   await p.reload()
+  await p.click('#twoPlayers')
   await p.waitForFunction(() => window.arenaTest && document.querySelector('#loading').hidden)
   assert.equal(await p.getAttribute('html', 'lang'), 'en')
   await p.click('#settings')
@@ -326,6 +327,7 @@ try {
     }
   })
   await failure.goto(p.url())
+  await failure.click('#twoPlayers')
   await failure.waitForSelector('#retry:visible')
   assert.equal(await failure.innerText('#loadText'), he.failed)
   assert.equal(await failure.innerText('#retry'), he.reload)

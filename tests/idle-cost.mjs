@@ -17,6 +17,7 @@ const report = []
 try {
   for (const build of ['before', 'after', 'after', 'before', 'before', 'after']) {
     await page.goto(urls[build])
+    if (build === 'after') await page.click('#twoPlayers')
     await page.waitForFunction(() => window.arenaTest && document.querySelector('#loading').hidden)
     await page.waitForTimeout(1200)
     const data = await page.evaluate(async () => {

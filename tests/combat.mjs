@@ -280,6 +280,7 @@ try {
   await p.uncheck('#combatCamera')
   await p.click('#done')
   await p.reload()
+  await p.click('#twoPlayers')
   await p.waitForFunction(() => window.arenaTest && document.querySelector('#loading').hidden)
   assert.equal(await p.evaluate(() => arenaTest.view.combat.enabled), false)
   await reset()

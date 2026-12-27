@@ -95,10 +95,8 @@ select {
     border-color 0.15s,
     background 0.2s;
 }
-button[hidden],
-#dragHint[hidden],
-#loading[hidden] {
-  display: none;
+[hidden] {
+  display: none !important;
 }
 button:disabled {
   cursor: default;
@@ -508,6 +506,7 @@ select {
   margin-top: 24px;
   justify-content: flex-end;
   gap: 12px;
+  flex-wrap: wrap;
 }
 .primary {
   background: var(--cyan);
@@ -943,4 +942,189 @@ noscript {
   .info {
     padding-inline: 4px;
   }
+}
+
+/* The search status replaces the turn name, keeping the board unobstructed. */
+#thinking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 clamp(18px, min(1.8vw, 3.3vh), 32px)/1.24 var(--label);
+  white-space: nowrap;
+  text-shadow: 0 0 20px color-mix(in srgb, currentColor 35%, transparent);
+}
+#thinking b {
+  width: 1.22em;
+  height: 1.22em;
+  position: relative;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+#thinking b::before, #thinking b::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(currentColor 0deg 48deg, transparent 49deg 64deg,
+    currentColor 65deg 78deg, transparent 79deg 90deg);
+  mask: radial-gradient(closest-side, transparent 72%, black 76%);
+  animation: think 1.7s linear infinite;
+}
+#thinking b::after {
+  inset: 22%;
+  animation-duration: 1.2s;
+  animation-direction: reverse;
+  mask: radial-gradient(closest-side, transparent 53%, black 60%);
+}
+@keyframes think { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) {
+  #thinking b::before, #thinking b::after { animation: none }
+}
+@media (min-width: 1250px) and (min-height: 651px) {
+  nav #home:not(:first-child) { width: auto; padding: 0 14px }
+}
+@media (min-width: 1250px) and (max-width: 1359px) {
+  #guide { padding: 0; width: 44px }
+  #guide span { display: none }
+}
+@media (max-width: 1249px), (max-height: 650px) {
+  #homeText { display: none }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  nav { gap: 2px }
+  nav button:not(:first-child), #guide { width: clamp(30px, 8.3vw, 36px) }
+  .brand h1 { font-size: clamp(11px, 3.45vw, 18px) }
+  :lang(he) .brand small { font-size: 12px }
+}
+@media (max-height: 650px) and (orientation: landscape) {
+  #thinking { font-size: 16px }
+}
+
+/* Match rules share the settings dialog. Only the next match uses edits. */
+#panel:has(#gameRules) {
+  width: min(886px, 94vw);
+  scrollbar-color: #41617c #09121e;
+}
+.preferences {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+}
+#gameRules {
+  border-inline-start: 1px solid #7eaccc36;
+  padding-inline-start: 30px;
+}
+#rulesTitle {
+  margin: 0 0 16px;
+  gap: 10px;
+  color: var(--cyan);
+  font-size: 22px;
+}
+#rulesTitle::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #45eaff44;
+}
+#gameRules .rule-switch {
+  --light: var(--amber);
+  display: grid;
+  width: 100%;
+  height: auto;
+  grid-template-columns: 1fr auto;
+  gap: 7px 10px;
+  padding: 16px;
+  margin: 0 0 12px;
+  text-align: start;
+  background: linear-gradient(110deg, #192433, #0d1724);
+  color: white;
+  border-color: #516479;
+  border-inline-start: 3px solid var(--light);
+  transition: border-color .22s ease, box-shadow .22s ease;
+}
+#gameRules .rule-switch[aria-checked=true] {
+  --light: var(--cyan);
+  border-color: #337189;
+  border-inline-start-color: var(--light);
+  background: linear-gradient(110deg, #103045, #102030);
+}
+#gameRules .rule-switch:is(:hover, :focus-visible) {
+  border-color: var(--light);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--light) 9%, transparent);
+}
+.rule-switch strong {
+  font: 700 18px/1.25 var(--label);
+}
+.rule-info {
+  grid-column: 1 / -1;
+  color: #c4d4e5;
+  font: 500 16px/1.4 var(--label);
+}
+.rule-state {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--light);
+  transition: color .22s ease;
+}
+.rule-state i {
+  display: flex;
+  width: 52px;
+  height: 26px;
+  border-radius: 16px;
+  padding: 4px;
+  border: 1px solid currentColor;
+  box-shadow: inset 0 1px 5px #0009;
+  background: #081321;
+}
+.rule-state i::before {
+  content: '';
+  width: 16px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor, inset 0 2px 3px #ffffffa8;
+  transition: transform .23s ease;
+}
+.rule-switch[aria-checked=true] .rule-state i {
+  background: #105066;
+}
+.rule-switch[aria-checked=true] .rule-state i::before {
+  transform: translateX(26px);
+}
+.rule-switch:dir(rtl)[aria-checked=true] .rule-state i::before {
+  transform: translateX(-26px);
+}
+#restoreRules {
+  color: #bceafa;
+  width: 100%;
+  margin-top: 2px;
+}
+#ruleMessage {
+  color: #ffc180;
+  font: 600 16px/1.4 var(--label);
+  margin-top: 14px;
+  scroll-margin-block: 14px;
+}
+@media (max-width: 850px) {
+  #panel:has(#gameRules) {
+    width: min(490px, 94vw);
+  }
+  .preferences {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  #gameRules {
+    border: 0;
+    padding: 0;
+  }
+  .system-settings label {
+    min-height: 56px;
+  }
+}
+@media (max-width: 420px) {
+  #gameRules .rule-switch { padding: 13px 11px }
+  .rule-switch strong { font-size: 16px }
+  .rule-info, #ruleMessage { font-size: 15px }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gameRules .rule-switch, .rule-state, .rule-state i::before { transition: none }
 }

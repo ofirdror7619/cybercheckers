@@ -1,4 +1,10 @@
 const paths = {
+  home: 'M2 11 12 2l10 9 M5 9v12h5v-7h4v7h5V9',
+  users: 'M2 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2z M8.5 3a3.5 3.5 0 1 0 .01 0 M16 4a3.5 3.5 0 0 1 0 7 M18 14a5 5 0 0 1 4 5v1h-3',
+  cpu: 'M5 5h14v14H5z M9 9h6v6H9z M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3',
+  arrow: 'M20 12H4m7-7-7 7 7 7',
+  chevrons: 'M12 5l-7 7 7 7m7-14-7 7 7 7',
+  check: 'M4 12l5 5L20 6',
   volume: 'M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
   mute: 'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',
   book: 'M12 6C9 4 6 4 2 4.6v14C6 18 9 18 12 20c3-2 6-2 10-1.4v-14C18 4 15 4 12 6v14',

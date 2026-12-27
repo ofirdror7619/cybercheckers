@@ -91,6 +91,7 @@ async function load(name) {
   current = { name, start: side, frames: [], animation: [] }
   log.push(current)
   await page.goto(new URL('?scenario=' + name, page.url()).href)
+  await page.click('#twoPlayers')
   await page.waitForFunction(() => window.arenaTest && document.querySelector('#loading').hidden)
   await settled('READY')
   // Catch transient crowns or promotion animations that disappear before the board settles.

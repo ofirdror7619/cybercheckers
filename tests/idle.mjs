@@ -155,6 +155,7 @@ try {
   }
 
   await p.reload()
+  await p.click('#twoPlayers')
   await p.waitForFunction(() => window.arenaTest && document.querySelector('#loading').hidden)
   await ready()
   // Interrupt a glove at the temple with real input, then capture during

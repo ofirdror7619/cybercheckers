@@ -1,5 +1,32 @@
 # CYBERCHECKERS — Game Specification
 
+## Configurable game rules
+
+In **הגדרות → חוקי המשחק**, show [two animated switches](evidence/rules/defaults.png). Each displays **כן** or **לא** and explains its saved setting. Both start at **כן**, preserving the original CYBERCHECKERS game.
+
+| Setting | Identifier | כן | לא |
+| --- | --- | --- | --- |
+| תנועה חופשית של מלכה | `allowFlyingQueen` | A queen can travel along a clear diagonal and capture from a distance. | A queen walks one diagonal square and can jump only an adjacent enemy. |
+| אכילה לאחור ברצף אכילות | `allowBackwardContinuationCapture` | A regular warrior can jump backward after its first capture in that turn. | Every regular warrior jump must be forward. |
+
+Both queen types can walk and capture in either direction, including backward on their first jump. Neither setting changes the model, crown, scale, capture landing, promotion test, combat style or animation.
+
+Save only the two flags under `cybercheckers.rules` in local storage. **שחזור ברירת המחדל** restores both to **כן** and leaves all other preferences intact. After an edit show **שינויים בחוקי המשחק ייכנסו לתוקף במשחק חדש.** A confirmed restart, play again or a new local or computer match takes the saved values. With storage unavailable, keep changes for the current page.
+
+Freeze one [typed snapshot](src/game/config.ts) for the match. Carry it on every position, including intermediate jumps and worker requests. Movement, captures, indicators, burns, promotion, victory, search and evaluation use the same move generator. The worker restores the freeze after cloning. Each search owns its transposition table. **איך משחקים?** describes the active match in either language even when [different preferences are pending](evidence/rules/short-forward.png).
+
+## Phase 3 — Game modes and the computer opponent
+
+The previous gameplay engine was approved by Ofir. Phase 3 is pending Ofir’s manual approval. [Review the measurements and browser checks](docs/computer-review.md) or [watch the gameplay recording](evidence/phase3/gameplay.mp4).
+
+- Start on the [game mode screen](evidence/phase3/modes.png). **שני שחקנים** opens the existing board preparation screen and local game. **נגד המחשב** opens [computer setup](evidence/phase3/setup.png). Defer the 3D engine, arena, models, audio and match until local play or **התחל משחק** is selected.
+- Offer five levels from **קל מאוד** to **מומחה**. Start at level 1 with **כתום** selected under **המחשב ישחק בצבע**. The human gets the other army. **חזרה** returns to mode selection. Cyan always starts, including an automatic opening after the arena is ready when the computer plays **כחול**.
+- A dedicated browser worker searches locally. No external inference, account, network service, database, payment or online multiplayer is involved. Use the same `legal` and `plan` functions for both players. A search edge ends only when the engine finishes the entire turn. Include short capture branches, all continuations, walks with penalties and final-square promotion. Honor terminal results and the optional quiet-turn limit.
+- Level 1 samples legal paths with a modest capture preference. Level 2 looks one turn ahead at material with occasional random choices. Levels 3 and 4 add positional evaluation and deeper alpha-beta search. Level 4 orders tactical moves. Level 5 uses iterative deepening, ordered negamax, a per-search transposition table and a 550 ms target. Keep the last completed iteration and a legal fallback for unusually slow devices. These settings remain provisional.
+- During search, keep the render loop, idle animations, ring clock and camera controls active. Show **המחשב חושב...** with an animated faction-colored indicator in the turn area. Clear it when the worker replies or is cancelled. Short searches need no extra display time.
+- Refuse human selections on the computer’s turn. Validate the complete reply against the original position. Feed each step to `Match.choose` after the previous animation resolves. Preserve the existing camera, damage, sound, combat style, burn and promotion sequence.
+- **תפריט ראשי** requires confirmation during play. Restart preserves mode, computer side, level and settings. Cancel pending work and queued steps on restart, session disposal and return to the menu. A terminated worker cannot affect a later match. The menu permits a fresh configuration.
+
 ## Adam’s combat settings and promotion names
 
 - In **הגדרות → סגנון קרב** (Settings → Combat style), offer **אגרופים** (Fists, default) and **פטישים** (Hammers). Remember the choice locally as `cybercheckers.combatStyle`. When storage is unavailable, keep the current choice until reload. Switching styles between actions must preserve selection, chain ownership, legal destinations, damage, camera and turn.
@@ -73,14 +100,14 @@ These rules take precedence over other checkers variants. Play on the 32 dark sq
 
 - Walk exactly one square diagonally forward to an empty square.
 - Start a capture by jumping diagonally forward over one adjacent enemy. Land on the empty square immediately beyond it.
-- After that first jump, the same warrior can jump either forward or backward for the rest of the sequence. Each jump still requires an adjacent enemy and the immediately following empty square. The next turn starts with the forward-only restriction again.
-- For example, Amber jumps from C5 over D4 to E3, then backward over F4 to G5. Both jumps belong to one turn.
+- After that first jump, the same warrior can jump forward. It can also jump backward when `allowBackwardContinuationCapture` is enabled. Each jump requires an adjacent enemy and the immediately following empty square. The next turn always starts forward only.
+- For example, Amber jumps from C5 over D4 to E3. With backward continuation enabled it must also jump over F4 to G5 if that is the only continuation. With the setting disabled and no forward jump available, the turn ends on E3.
 
 ### Queens
 
-- Walk forward or backward any distance along a diagonal of consecutive empty squares. Every empty square up to the first obstruction is a possible destination.
-- For any jump, including the first, travel along a clear diagonal in either direction. Only the first occupied square can be attacked. It must contain an enemy and the very next square must exist and be empty.
-- Land **immediately behind that enemy**. From A1 with an enemy on D4 and clear B2, C3 and E5, the only capture lands at E5. F6, G7 and H8 are illegal landings for this jump. A friend, two adjacent occupied squares or the edge can block the capture.
+- With `allowFlyingQueen` enabled, walk forward or backward any distance along a clear diagonal. For a jump, the first occupied square in either direction must contain an enemy.
+- With it disabled, walk one square on a clear diagonal in either direction. A jump requires an adjacent enemy. Both kinds of queen can jump backward at any point in a turn.
+- Land **immediately behind that enemy** on an empty square. From A1 with an enemy on D4 and clear B2, C3 and E5, a flying queen can capture only onto E5. F6, G7 and H8 are illegal landings. A short-range queen can walk to B2 and cannot attack D4 from A1.
 - Apply the same range and landing rules after every jump. Never cross two warriors in one action.
 
 ### Free choice and required continuation
@@ -95,6 +122,8 @@ Evaluate promotion **once, at the end of the turn**. Finish the walk or every re
 
 An intermediate visit to the promotion row earns nothing. Never record a visit, reserve a crown, carry promotion eligibility forward or grant temporary queen abilities. Check continuations using the warrior’s original abilities. While a jump remains, keep that warrior selected and skip the promotion check entirely. Returning to the promotion row matters only if the turn ends there.
 
+When backward continuation is disabled, a regular warrior reaching its promotion row has no further forward jumps. The turn ends there. With backward continuation enabled the following examples apply.
+
 | Cyan capture sequence | Outcome |
 | --- | --- |
 | D6 → F8 | The turn finishes on rank 8. Promote on F8. |
@@ -106,7 +135,7 @@ Play the promotion animation only for a newly crowned warrior on the final board
 After a complete turn, win if the opponent has no warriors or legal moves. A player who burns their last warrior loses. Automatic draws remain disabled by default. The optional quiet-turn limit is available for tests.
 
 ### Signature rule: BURN THE COWARD
-At the start of a turn, record all warriors with a legal first capture. Exclude backward-only jumps by regular warriors. Include both directions and distant targets for queens. Show a warning and still allow a legal walk. A walk when the list is nonempty burns exactly one warrior. Keep the existing order for choosing a target. Burn the mover at its destination if it could have captured. Otherwise burn the first eligible warrior by ascending board index. Resolve the full penalty before opponent input. Any legal first capture avoids the burn, including a shorter path.
+At the start of a turn, record all warriors with a legal first capture. Exclude backward-only jumps by regular warriors. Include both directions for queens and distant targets only for flying queens. Show a warning and still allow a legal walk. A walk when the list is nonempty burns exactly one warrior. Keep the existing order for choosing a target. Burn the mover at its destination if it could have captured. Otherwise burn the first eligible warrior by ascending board index. Resolve the full penalty before opponent input. Any legal first capture avoids the burn, including a shorter path.
 
 ## Warriors and visual direction
 - Every piece is a recognizable armored warrior. Apply the chosen guard and weapon visibility during idle, movement, combat and promotion.
@@ -120,7 +149,7 @@ Quiet move: select, highlight legal destinations, walk to the destination, settl
 ## Camera, controls and UI
 Start every game with rotation locked. Place the **Rotate board** toggle beside **Reset view**. Show the drag hint only while rotation is enabled and available. Pressing the toggle again locks the current angle. Enable reset only when the board has actually rotated or tilted away from its starting angle. Zoom alone leaves reset disabled. Reset and its keyboard shortcut restore the original view and lock rotation again. Keep zoom, tap and click available with rotation locked.
 
-Default elevated three-quarter view showing the entire board. Optional bounded orbit/zoom and reset; never obscure legal squares. Mouse/touch select and move; highlight selected piece, valid moves and capture opportunities. Clear turn indicator, remaining pieces, queen status, capture/penalty feedback, restart with confirmation, sound toggle, animation speed and quality settings. Responsive layout; no tiny unreadable labels or oversized HUD. Keyboard navigation and color-independent faction indicators. Start with local two-player hot-seat; AI and online multiplayer are later milestones, not required in the first build.
+Default to an elevated three-quarter view showing the entire board. Provide bounded orbit, zoom and reset. Highlight the selected piece, valid moves and capture opportunities. Show the turn, remaining pieces, queen status, capture and penalty feedback. Keep restart confirmation, sound, animation speed and graphics settings available in both modes. Support keyboard, mouse and touch with readable labels and color-independent faction indicators.
 
 ## State and reliability
 Use explicit phases `READY`, `SELECTED`, `MOVE_ANIMATION`, `CAPTURE_ANIMATION`, `CHAIN_CAPTURE`, `BURN_ANIMATION`, `PROMOTION_ANIMATION`, `TURN_RESOLUTION` and `GAME_OVER`. Reject gameplay input during locked phases. Use a deterministic action plan and one authoritative commit per action. Visual playback must reconcile to the committed state. Handle interrupted animations, reset, resize and WebGL context loss without duplicated moves or permanent locks. Ensure restart cancels stale callbacks. Apply CYBERSTUDIO's NO DEAD-END STATES principle with bounded recovery, clear actionable errors and no infinite retries. Preserve validated work.
@@ -129,6 +158,7 @@ Use explicit phases `READY`, `SELECTED`, `MOVE_ANIMATION`, `CAPTURE_ANIMATION`, 
 Target smooth 60 FPS at 1080p on RTX 4060 as a proposed benchmark, not a guaranteed result. Profile a full 24-warrior board with shadows and simultaneous effects. Reuse geometry/materials, share textures, pool particles, cap particle counts and pixel ratio, avoid per-frame allocations, dispose Babylon.js meshes, materials, textures, particle systems, animation groups, observers and scene/engine resources on teardown as appropriate. Use instancing where appropriate for static repeated geometry; do not compromise independent skeletal animation. Provide quality presets and reduced effects. Measure frame time, 1% lows, draw calls, triangles and memory where available; report actual environment and results. No fabricated measurements or reliance on empty scenes.
 
 ## Acceptance tests
+- Run `npm test` and `npm run test:rules` for all four switch combinations. Verify frozen snapshots, pending settings, both guides, restart, replay, persistence across browser launches, restoration, rendered indicators, burning, chains, promotion, victory and actual worker paths. See the [configuration checks](docs/rule-variants.md).
 - Initial setup, legal and illegal moves, occupied squares, board edges, turn alternation.
 - Single capture, multi-jump, promotion, queen movement, no-move and no-piece victory.
 - Cover forward-only starts, both directions in a chain, one-, two- and three-jump paths, distant queen attacks, occupied and off-board landings, intervening friends, and no skipping a second victim.

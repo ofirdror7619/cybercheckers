@@ -448,6 +448,7 @@ try {
   const page = prod.page
   assert.equal(await page.evaluate(() => !!window.arenaTest), false)
   await page.goto(new URL('?scenario=amber-chain', page.url()).href)
+  await page.click('#twoPlayers')
   await page.waitForFunction(() => document.querySelector('#loading').hidden)
   assert.equal(await page.innerText('#who'), he.who.Cyan)
   assert.equal(await page.locator('#Cyan strong').first().innerText(), '12')

@@ -1,8 +1,12 @@
 # CyberCheckers
 
-A two-player, pass-and-play 3D checkers game built with Babylon.js, TypeScript and Vite. Use a desktop or touch browser with WebGL 2 and hardware acceleration.
+Play 3D checkers with a second player on the same device or against a local computer opponent. Built with Babylon.js, TypeScript and Vite. Use a desktop or touch browser with WebGL 2 and hardware acceleration.
 
 **Review status** — The build is for Ofir’s review. Obtain Ofir’s explicit approval before showing it to Adam.
+
+[Watch Phase 3](evidence/phase3/gameplay.mp4) · [Review the computer tests and measurements](docs/computer-review.md)
+
+![Choose a game mode](evidence/phase3/modes.png)
 
 [Open the arena gallery](evidence/arena/index.html), [watch the board change during play](evidence/arena/arena.mp4) or [review the screenshots and measurements](docs/arena-review.md).
 
@@ -34,17 +38,25 @@ Serve the contents of `dist/` at the root of an HTTP origin. The game uses ES mo
 
 ## Play
 
+Choose **שני שחקנים** for pass-and-play or **נגד המחשב** for [computer setup](evidence/phase3/setup.png). Choose a difficulty from 1 to 5 and the computer’s color, then press **התחל משחק**. By default the computer plays Orange at level 1. If you choose Blue for the computer, it opens the game. The rotating indicator beside **המחשב חושב...** appears only during a search. You can still adjust the camera while waiting.
+
+Restart keeps your mode, difficulty, computer color and current settings. Use **תפריט ראשי** to change opponents. Leaving an active match requires confirmation.
+
+Open **הגדרות → חוקי המשחק** to adjust [the two rules](evidence/rules/defaults.png). **תנועה חופשית של מלכה** lets queens move and capture from a distance. Turn it off for one-square moves and adjacent captures. **אכילה לאחור ברצף אכילות** lets regular warriors jump backward after their first capture. Turn it off for forward-only chains. Queens can always capture backward. Both switches default to **כן**.
+
+Changes apply on the next new game, including a confirmed restart or Play again. The guide keeps explaining the game in progress. **שחזור ברירת המחדל** restores the two original rules. [See all four combinations and the verification results](docs/rule-variants.md).
+
 **סגנון קרב** (Combat style) in Settings starts on **אגרופים** (Fists). Select **פטישים** (Hammers) to use the original hammer attacks. This choice applies to all warriors and queens and is saved in this browser when local storage is available. [Watch two punches with game sound](evidence/combat-styles/punch.mp4).
 
 Hebrew (he-IL) is the default. The gear button opens Settings. The first selector changes the language between Hebrew and English at any point between moves. The game remembers this preference in local browser storage when available. Changing the language preserves the board, move selection, camera and turn.
 
 Choose a warrior with rotating rings. A [bright outline](evidence/rings/detail.png) marks your selection while the two tracks keep rotating in opposite directions. All other eligible warriors still rotate until you move. During a [capture chain](evidence/rings/continuation.png), only the warrior that must continue rotates. Blocked and opposing bases stay dim and still. All rings pause during playback.
 
-Cyan advances toward rank 8. Amber advances toward rank 1. A regular warrior walks one diagonal step forward or jumps forward over an adjacent enemy. After that first capture it can also jump backward. Pick any legal path, even the shortest one. Once a jump is made, keep jumping with that warrior until it has no more captures.
+Cyan advances toward rank 8. Amber advances toward rank 1. A regular warrior walks one diagonal step forward or jumps forward over an adjacent enemy. Under the default rules it can also jump backward after that first capture. Pick any legal path, even the shortest one. Once a jump is made, keep jumping with that warrior until it has no more captures.
 
 A regular warrior becomes a queen only when it **ends its turn** on row 8 for Cyan or row 1 for Amber. Earlier visits have no effect. A warrior that passes through that row and finishes elsewhere stays regular. [Try D6 → F8 → H6](http://localhost:5173/?scenario=leave-row) to see the rule in action.
 
-Queens travel either way along any open diagonal. They can jump the first enemy from a distance and must land on the very next empty square directly behind it. A blocked landing prevents the jump. Win by removing all enemies or leaving them no legal moves.
+Flying queens travel either way along any open diagonal. They can jump the first enemy from a distance. All queens must land on the very next empty square directly behind the enemy. A blocked landing prevents the jump. Win by removing all enemies or leaving them no legal moves.
 
 **Burn the Coward.** If a jump is available at the start of your turn, a walk is still legal. The mover burns at its destination if it could have jumped. Otherwise the first capture-capable warrior burns, scanning from A8 to H8 and down through H1. Any legal first jump avoids the penalty. The opponent waits for the burn to finish.
 
@@ -75,6 +87,11 @@ Use the [local review positions](docs/scenarios.md) to replay the custom rules o
 ```sh
 npm test
 npm run test:browser
+npm run test:computer
+npm run test:rules
+npm run test:tournament
+node tests/tournament.mjs --tune
+node tests/computer-film.mjs
 node tests/idle.mjs
 node tests/idle-watch.mjs
 node tests/idle-film.mjs
@@ -89,6 +106,7 @@ node tests/profile.mjs evidence/idle/profile.json
 ```
 
 - The first command runs deterministic rule and match tests directly in Node without a renderer.
+- The computer browser checks exercise both factions, worker rendering, cancellation and two complete pointer-driven games. The tournament plays 320 seeded pairings. The optional tuning run compares three evaluation configurations. See [Phase 3 results](docs/computer-review.md) for timing and reproducibility limits.
 - The browser and profiling scripts use Playwright and installed Chrome. For a different installed Chromium channel set `BROWSER_CHANNEL`, for example `msedge`. Run these scripts sequentially. They share `.local/validation/` and write local evidence.
 - The browser suite exercises the rendered board, UI, graphics recovery and a production smoke test. It checks localization, checks ring motion directly in WebGL, plays each review position and completes two matches from the opening through victory. The profile command measures a full board with idle animation and under continuous effects, five captures from the same 24-piece position and the final six-piece position of a 46-action replay.
 - The idle checks sample regular and queen poses, exercise interruptions and log three minutes of unattended play. The film script cues the eight gestures for close-ups and records real moves with the same rig. See the [idle review](docs/idle-review.md).
@@ -104,7 +122,10 @@ See the [combat style checks and measurements](docs/combat-styles.md). Earlier r
 | [CYBERCHECKERS.md](CYBERCHECKERS.md) | Authoritative custom rules and game specification |
 | [docs/decisions.md](docs/decisions.md) | Scope, integration and engine decisions |
 | [src/game/rules.ts](src/game/rules.ts) | Pure legal moves, snapshots, penalties, promotion and results |
+| [src/game/config.ts](src/game/config.ts), [src/rule-preferences.ts](src/rule-preferences.ts) | Frozen match rules and next-game browser preferences |
 | [src/game/match.ts](src/game/match.ts) | Phases, bounded progress, selection, cancellation and one authoritative commit |
+| [src/main.ts](src/main.ts), [src/session.ts](src/session.ts) | Mode selection, lazy board startup, render loop and teardown |
+| [src/game/turns.ts](src/game/turns.ts), [src/ai](src/ai) | Whole turns, local worker, position evaluation, search and animated playback |
 | [src/input.ts](src/input.ts), [src/ui.ts](src/ui.ts) | Controls, accessibility, HUD and dialogs |
 | [src/i18n](src/i18n) | Typed English and Hebrew resources, language preference, direction and isolated board coordinates |
 | [src/view](src/view) | Shared warrior mesh loader and rig, procedural models, camera, picking, shadows, animation and particles |
@@ -117,8 +138,9 @@ For future models, `importModel(scene, urlOrFile)` in [src/view/import.ts](src/v
 
 ## Limits of this build
 
-- Local play only. There is no AI, online play or saved match after reloading the page.
+- Both modes run locally. Reloading returns to the menu. There is no online multiplayer or saved match.
+- Difficulty tuning is provisional. A child’s experience at level 1 still needs supervised review following Ofir’s approval.
 - The warriors use rigid armor plates. Both armies share the unarmed guard and the articulated two-handed hammer grip. At low camera angles some figures can overlap visually. Reset view restores the elevated board.
 - No automatic draw is enabled. For rule experiments, a positive `Match.drawLimit` counts consecutive turns without capture, burn or promotion. The default is zero. The help text describes the default game.
-- The build emits a Vite size warning for the main game and engine bundle. Initial loading also includes local surface maps and two WebP portraits.
+- The build emits a Vite size warning for the lazily loaded 3D session bundle. The menu uses a local portrait sheet. Board textures and the two WebP portraits load after game selection.
 - Browser coverage is limited to the documented Chrome environment. Touch and phone dimensions were emulated on the desktop GPU.

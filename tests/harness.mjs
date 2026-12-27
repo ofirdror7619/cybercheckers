@@ -3,7 +3,7 @@ import { build, preview } from 'vite'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 
-export async function launch(production = false, record = false) {
+export async function launch(production = false, record = false, menu = false) {
   const outDir = production ? 'dist' : record ? '.local/validation-record' : '.local/validation'
   await mkdir('evidence', { recursive: true })
   await build({
@@ -41,10 +41,14 @@ export async function launch(production = false, record = false) {
       }
     })
     await page.goto(server.resolvedUrls.local[0])
-    await page.waitForFunction(
-      (prod) => document.querySelector('#loading').hidden && (prod || window.arenaTest),
-      production,
-    )
+    await page.waitForSelector('#twoPlayers:visible')
+    if (!menu) {
+      await page.click('#twoPlayers')
+      await page.waitForFunction(
+        (prod) => document.querySelector('#loading').hidden && (prod || window.arenaTest),
+        production,
+      )
+    }
     await page.evaluate(() => document.fonts.ready)
     return {
       page,

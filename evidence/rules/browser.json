@@ -1,0 +1,810 @@
+{
+  "chrome": "159.0.8154.113",
+  "combinations": [
+    {
+      "rules": {
+        "allowFlyingQueen": false,
+        "allowBackwardContinuationCapture": false
+      },
+      "frames": {
+        "regular": {
+          "steps": [
+            33,
+            35
+          ],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "42": "selected base",
+            "51": "idle base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.045699999988079075
+        },
+        "unselected": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "21": "playable base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.08920000004768372
+        },
+        "queen": {
+          "steps": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "21": "selected base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.11400000005960464
+        },
+        "penalty": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "21": "idle base",
+            "33": "idle base",
+            "42": "playable base",
+            "55": "playable base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": null,
+          "clock": 0.6274000000953673
+        },
+        "follow": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "8": "idle base",
+            "37": "playable base",
+            "44": "idle base",
+            "55": "playable base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Cyan",
+          "burned": null,
+          "result": null,
+          "clock": 0.015100000023841858
+        },
+        "crown": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "5": "idle base",
+            "14": "playable base",
+            "26": "playable base"
+          },
+          "crowns": [
+            5
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": null,
+          "clock": 0.014900000035762785
+        },
+        "end": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "46": "idle base"
+          },
+          "crowns": [
+            46
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": {
+            "winner": "Cyan",
+            "reason": "elimination"
+          },
+          "clock": 0.030000000000000002
+        }
+      },
+      "queen": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": false,
+              "allowBackwardContinuationCapture": false
+            },
+            "level": 3,
+            "path": [
+              56,
+              49
+            ]
+          }
+        ],
+        "landing": 49,
+        "side": "Amber"
+      },
+      "chain": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": false,
+              "allowBackwardContinuationCapture": false
+            },
+            "level": 3,
+            "path": [
+              26,
+              44
+            ]
+          }
+        ],
+        "landing": 44,
+        "side": "Cyan"
+      },
+      "restart": [
+        {
+          "rules": {
+            "allowFlyingQueen": false,
+            "allowBackwardContinuationCapture": false
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        },
+        {
+          "rules": {
+            "allowFlyingQueen": true,
+            "allowBackwardContinuationCapture": true
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "rules": {
+        "allowFlyingQueen": false,
+        "allowBackwardContinuationCapture": true
+      },
+      "frames": {
+        "regular": {
+          "steps": [
+            33,
+            35
+          ],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "42": "selected base",
+            "51": "idle base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.015
+        },
+        "unselected": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "21": "playable base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.05510000002384186
+        },
+        "queen": {
+          "steps": [
+            12,
+            14,
+            28,
+            30
+          ],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "21": "selected base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.0654000000357628
+        },
+        "penalty": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "21": "idle base",
+            "33": "idle base",
+            "42": "playable base",
+            "55": "playable base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": null,
+          "clock": 0.5902000000476839
+        },
+        "follow": {
+          "steps": [],
+          "jumps": [
+            30
+          ],
+          "warnings": [],
+          "bases": {
+            "8": "idle base",
+            "37": "idle base",
+            "44": "selected base",
+            "55": "idle base"
+          },
+          "crowns": [],
+          "chain": 44,
+          "side": "Amber",
+          "burned": null,
+          "result": null,
+          "clock": 0.024599999964237215
+        },
+        "crown": {
+          "steps": [],
+          "jumps": [
+            23
+          ],
+          "warnings": [],
+          "bases": {
+            "5": "selected base",
+            "14": "idle base",
+            "26": "idle base"
+          },
+          "crowns": [],
+          "chain": 5,
+          "side": "Cyan",
+          "burned": null,
+          "result": null,
+          "clock": 0.020700000047683714
+        },
+        "end": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "46": "idle base"
+          },
+          "crowns": [
+            46
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": {
+            "winner": "Cyan",
+            "reason": "elimination"
+          },
+          "clock": 0.05419999998807907
+        }
+      },
+      "queen": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": false,
+              "allowBackwardContinuationCapture": true
+            },
+            "level": 3,
+            "path": [
+              56,
+              49
+            ]
+          }
+        ],
+        "landing": 49,
+        "side": "Amber"
+      },
+      "chain": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": false,
+              "allowBackwardContinuationCapture": true
+            },
+            "level": 3,
+            "path": [
+              26,
+              44,
+              30
+            ]
+          }
+        ],
+        "landing": 30,
+        "side": "Cyan"
+      },
+      "restart": [
+        {
+          "rules": {
+            "allowFlyingQueen": false,
+            "allowBackwardContinuationCapture": true
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        },
+        {
+          "rules": {
+            "allowFlyingQueen": true,
+            "allowBackwardContinuationCapture": false
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "rules": {
+        "allowFlyingQueen": true,
+        "allowBackwardContinuationCapture": false
+      },
+      "frames": {
+        "regular": {
+          "steps": [
+            33,
+            35
+          ],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "42": "selected base",
+            "51": "idle base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.014899999976158141
+        },
+        "unselected": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [
+            21
+          ],
+          "bases": {
+            "21": "playable base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.04689999997615814
+        },
+        "queen": {
+          "steps": [
+            12,
+            3,
+            14,
+            7,
+            28,
+            35,
+            30,
+            39
+          ],
+          "jumps": [
+            49
+          ],
+          "warnings": [],
+          "bases": {
+            "21": "selected base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.065
+        },
+        "penalty": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "33": "idle base",
+            "42": "playable base",
+            "55": "playable base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Amber",
+          "burned": 21,
+          "result": null,
+          "clock": 0.42600000000000027
+        },
+        "follow": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "8": "idle base",
+            "37": "playable base",
+            "44": "idle base",
+            "55": "playable base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Cyan",
+          "burned": null,
+          "result": null,
+          "clock": 0.029099999964237212
+        },
+        "crown": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "5": "idle base",
+            "14": "playable base",
+            "26": "playable base"
+          },
+          "crowns": [
+            5
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": null,
+          "clock": 0.02419999998807907
+        },
+        "end": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "46": "idle base"
+          },
+          "crowns": [
+            46
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": {
+            "winner": "Cyan",
+            "reason": "elimination"
+          },
+          "clock": 0.06419999998807908
+        }
+      },
+      "queen": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": true,
+              "allowBackwardContinuationCapture": false
+            },
+            "level": 3,
+            "path": [
+              56,
+              28
+            ]
+          }
+        ],
+        "landing": 28,
+        "side": "Amber"
+      },
+      "chain": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": true,
+              "allowBackwardContinuationCapture": false
+            },
+            "level": 3,
+            "path": [
+              26,
+              44
+            ]
+          }
+        ],
+        "landing": 44,
+        "side": "Cyan"
+      },
+      "restart": [
+        {
+          "rules": {
+            "allowFlyingQueen": true,
+            "allowBackwardContinuationCapture": false
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        },
+        {
+          "rules": {
+            "allowFlyingQueen": false,
+            "allowBackwardContinuationCapture": true
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "rules": {
+        "allowFlyingQueen": true,
+        "allowBackwardContinuationCapture": true
+      },
+      "frames": {
+        "regular": {
+          "steps": [
+            33,
+            35
+          ],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "42": "selected base",
+            "51": "idle base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.015100000023841858
+        },
+        "unselected": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [
+            21
+          ],
+          "bases": {
+            "21": "playable base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.055199999988079076
+        },
+        "queen": {
+          "steps": [
+            12,
+            3,
+            14,
+            7,
+            28,
+            35,
+            30,
+            39
+          ],
+          "jumps": [
+            49
+          ],
+          "warnings": [],
+          "bases": {
+            "21": "selected base",
+            "40": "playable base",
+            "42": "idle base",
+            "55": "idle base"
+          },
+          "crowns": [
+            21
+          ],
+          "chain": null,
+          "side": "Cyan",
+          "result": null,
+          "clock": 0.07030000001192094
+        },
+        "penalty": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "33": "idle base",
+            "42": "playable base",
+            "55": "playable base"
+          },
+          "crowns": [],
+          "chain": null,
+          "side": "Amber",
+          "burned": 21,
+          "result": null,
+          "clock": 0.5651999999880795
+        },
+        "follow": {
+          "steps": [],
+          "jumps": [
+            30
+          ],
+          "warnings": [],
+          "bases": {
+            "8": "idle base",
+            "37": "idle base",
+            "44": "selected base",
+            "55": "idle base"
+          },
+          "crowns": [],
+          "chain": 44,
+          "side": "Amber",
+          "burned": null,
+          "result": null,
+          "clock": 0.024099999964237215
+        },
+        "crown": {
+          "steps": [],
+          "jumps": [
+            23
+          ],
+          "warnings": [],
+          "bases": {
+            "5": "selected base",
+            "14": "idle base",
+            "26": "idle base"
+          },
+          "crowns": [],
+          "chain": 5,
+          "side": "Cyan",
+          "burned": null,
+          "result": null,
+          "clock": 0.020499999999999997
+        },
+        "end": {
+          "steps": [],
+          "jumps": [],
+          "warnings": [],
+          "bases": {
+            "46": "idle base"
+          },
+          "crowns": [
+            46
+          ],
+          "chain": null,
+          "side": "Amber",
+          "burned": null,
+          "result": {
+            "winner": "Cyan",
+            "reason": "elimination"
+          },
+          "clock": 0.06810000002384187
+        }
+      },
+      "queen": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": true,
+              "allowBackwardContinuationCapture": true
+            },
+            "level": 3,
+            "path": [
+              56,
+              28
+            ]
+          }
+        ],
+        "landing": 28,
+        "side": "Amber"
+      },
+      "chain": {
+        "searches": [
+          {
+            "rules": {
+              "allowFlyingQueen": true,
+              "allowBackwardContinuationCapture": true
+            },
+            "level": 3,
+            "path": [
+              26,
+              44,
+              30
+            ]
+          }
+        ],
+        "landing": 30,
+        "side": "Cyan"
+      },
+      "restart": [
+        {
+          "rules": {
+            "allowFlyingQueen": true,
+            "allowBackwardContinuationCapture": true
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        },
+        {
+          "rules": {
+            "allowFlyingQueen": false,
+            "allowBackwardContinuationCapture": false
+          },
+          "level": 3,
+          "path": [
+            17,
+            26
+          ]
+        }
+      ]
+    }
+  ],
+  "persistedBetweenProcesses": true
+}

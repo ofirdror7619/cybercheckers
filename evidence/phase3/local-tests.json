@@ -1,0 +1,4338 @@
+{
+  "browser": {
+    "chrome": "159.0.8154.113",
+    "checks": [
+      "24 visible warriors, rules and sound controls, real mouse moves, rapid clicks, legal highlights and physical hammer strike",
+      "A different walker burns only the lowest eligible index",
+      "Evasion burns the mover at destination with live flame, smoke and sparks before removal, locked until the next turn",
+      "Two forced jumps, two confirmed impacts, one turn",
+      "One synchronized sound trigger per strike and per burn",
+      "Promotion, visible crown, restart during fire, elimination and play again",
+      "Keyboard, touch in portrait and landscape, resize, reduced motion and quality switching",
+      "Opening and new games use the closest wheel zoom and a round trip restores the same view",
+      "Rotation starts locked for mouse and touch, zoom alone leaves reset disabled, reset relocks the board",
+      "Orbit, zoom, reset, WebGL context loss mid-move, one commit, next move accepted",
+      "30 capture interruptions and resets with stable resource counts 93/24/0/25/25/8",
+      "Babylon glTF loader imports and disposes a three-vertex binary GLB",
+      "Production ignores scenario URLs and accepts moves without test hooks"
+    ]
+  },
+  "localization": {
+    "checks": [
+      "Hebrew default, local font, unchanged coordinates, only playable rings rotate, including selection",
+      "Keyboard announcement, English switch and persistence, language changes preserve state and projection",
+      "HUD, help, settings, restart, labels and tooltips in Hebrew at ten viewport sizes",
+      "Locked pointer, wheel and keyboard, warning layout and ring reset after starting over",
+      "Hebrew draw result using a test-only one-turn draw limit",
+      "Localized no-script fallback and startup failure with WebGL unavailable"
+    ],
+    "viewportSizes": [
+      [
+        320,
+        568
+      ],
+      [
+        360,
+        640
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        844,
+        390
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "fonts": [
+      {
+        "familyName": "Heebo",
+        "postScriptName": "Heebo-Black",
+        "isCustomFont": true,
+        "glyphCount": 11
+      }
+    ],
+    "opening": [
+      {
+        "square": 1,
+        "change": 0
+      },
+      {
+        "square": 3,
+        "change": 0
+      },
+      {
+        "square": 5,
+        "change": 0
+      },
+      {
+        "square": 7,
+        "change": 0
+      },
+      {
+        "square": 8,
+        "change": 0
+      },
+      {
+        "square": 10,
+        "change": 0
+      },
+      {
+        "square": 12,
+        "change": 0
+      },
+      {
+        "square": 14,
+        "change": 0
+      },
+      {
+        "square": 17,
+        "change": 0
+      },
+      {
+        "square": 19,
+        "change": 0
+      },
+      {
+        "square": 21,
+        "change": 0
+      },
+      {
+        "square": 23,
+        "change": 0
+      },
+      {
+        "square": 40,
+        "change": 160
+      },
+      {
+        "square": 42,
+        "change": 161
+      },
+      {
+        "square": 44,
+        "change": 161
+      },
+      {
+        "square": 46,
+        "change": 159
+      },
+      {
+        "square": 49,
+        "change": 0
+      },
+      {
+        "square": 51,
+        "change": 0
+      },
+      {
+        "square": 53,
+        "change": 0
+      },
+      {
+        "square": 55,
+        "change": 0
+      },
+      {
+        "square": 56,
+        "change": 0
+      },
+      {
+        "square": 58,
+        "change": 0
+      },
+      {
+        "square": 60,
+        "change": 0
+      },
+      {
+        "square": 62,
+        "change": 0
+      }
+    ],
+    "selected": [
+      {
+        "square": 1,
+        "change": 0
+      },
+      {
+        "square": 3,
+        "change": 0
+      },
+      {
+        "square": 5,
+        "change": 0
+      },
+      {
+        "square": 7,
+        "change": 0
+      },
+      {
+        "square": 8,
+        "change": 0
+      },
+      {
+        "square": 10,
+        "change": 0
+      },
+      {
+        "square": 12,
+        "change": 0
+      },
+      {
+        "square": 14,
+        "change": 0
+      },
+      {
+        "square": 17,
+        "change": 0
+      },
+      {
+        "square": 19,
+        "change": 0
+      },
+      {
+        "square": 21,
+        "change": 0
+      },
+      {
+        "square": 23,
+        "change": 0
+      },
+      {
+        "square": 40,
+        "change": 164
+      },
+      {
+        "square": 42,
+        "change": 185
+      },
+      {
+        "square": 44,
+        "change": 164
+      },
+      {
+        "square": 46,
+        "change": 169
+      },
+      {
+        "square": 49,
+        "change": 0
+      },
+      {
+        "square": 51,
+        "change": 0
+      },
+      {
+        "square": 53,
+        "change": 0
+      },
+      {
+        "square": 55,
+        "change": 0
+      },
+      {
+        "square": 56,
+        "change": 0
+      },
+      {
+        "square": 58,
+        "change": 0
+      },
+      {
+        "square": 60,
+        "change": 0
+      },
+      {
+        "square": 62,
+        "change": 0
+      }
+    ],
+    "amber": [
+      {
+        "square": 1,
+        "change": 0
+      },
+      {
+        "square": 3,
+        "change": 0
+      },
+      {
+        "square": 5,
+        "change": 0
+      },
+      {
+        "square": 7,
+        "change": 0
+      },
+      {
+        "square": 8,
+        "change": 0
+      },
+      {
+        "square": 10,
+        "change": 0
+      },
+      {
+        "square": 12,
+        "change": 0
+      },
+      {
+        "square": 14,
+        "change": 0
+      },
+      {
+        "square": 17,
+        "change": 164
+      },
+      {
+        "square": 19,
+        "change": 159
+      },
+      {
+        "square": 21,
+        "change": 159
+      },
+      {
+        "square": 23,
+        "change": 155
+      },
+      {
+        "square": 35,
+        "change": 0
+      },
+      {
+        "square": 40,
+        "change": 0
+      },
+      {
+        "square": 44,
+        "change": 0
+      },
+      {
+        "square": 46,
+        "change": 0
+      },
+      {
+        "square": 49,
+        "change": 0
+      },
+      {
+        "square": 51,
+        "change": 0
+      },
+      {
+        "square": 53,
+        "change": 0
+      },
+      {
+        "square": 55,
+        "change": 0
+      },
+      {
+        "square": 56,
+        "change": 0
+      },
+      {
+        "square": 58,
+        "change": 0
+      },
+      {
+        "square": 60,
+        "change": 0
+      },
+      {
+        "square": 62,
+        "change": 0
+      }
+    ]
+  },
+  "custom": {
+    "chrome": "159.0.8154.113",
+    "log": [
+      {
+        "name": "amber-chain",
+        "start": "Amber",
+        "frames": [
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Amber C5",
+              "Cyan D4",
+              "Cyan F4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "C5",
+            "jumps": [
+              "E3"
+            ],
+            "steps": [
+              "B4"
+            ],
+            "pieces": [
+              "Amber A7",
+              "Amber C5",
+              "Cyan D4",
+              "Cyan F4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "E3",
+            "jumps": [
+              "G5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Cyan F4",
+              "Amber E3",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "E3",
+            "jumps": [
+              "G5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Cyan F4",
+              "Amber E3",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Amber G5",
+              "Cyan H2"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "C5",
+            "to": "E3",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "E3",
+            "to": "G5",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "forward-chain",
+        "start": "Amber",
+        "frames": [
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Cyan B6",
+              "Cyan D4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "A7",
+            "jumps": [
+              "C5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Cyan B6",
+              "Cyan D4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "C5",
+            "jumps": [
+              "E3"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber C5",
+              "Cyan D4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber E3",
+              "Cyan H2"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "A7",
+            "to": "C5",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "C5",
+            "to": "E3",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "triple-chain",
+        "start": "Amber",
+        "frames": [
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A5",
+              "Cyan B4",
+              "Cyan D4",
+              "Cyan F4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "A5",
+            "jumps": [
+              "C3"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber A5",
+              "Cyan B4",
+              "Cyan D4",
+              "Cyan F4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "C3",
+            "jumps": [
+              "E5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Cyan D4",
+              "Cyan F4",
+              "Amber C3",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": "E5",
+            "jumps": [
+              "G3"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber E5",
+              "Cyan F4",
+              "Cyan H2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber G3",
+              "Cyan H2"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "A5",
+            "to": "C3",
+            "frames": 344,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "C3",
+            "to": "E5",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "E5",
+            "to": "G3",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "free-path",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Amber D4",
+              "Amber F4",
+              "Cyan C3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "C3",
+            "jumps": [
+              "A5",
+              "E5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Amber D4",
+              "Amber F4",
+              "Cyan C3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Cyan A5",
+              "Amber D4",
+              "Amber F4",
+              "Amber F2"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "C3",
+            "to": "A5",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "free-path",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Amber D4",
+              "Amber F4",
+              "Cyan C3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "C3",
+            "jumps": [
+              "A5",
+              "E5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Amber D4",
+              "Amber F4",
+              "Cyan C3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "E5",
+            "jumps": [
+              "G3",
+              "G7"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Cyan E5",
+              "Amber B4",
+              "Amber F4",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan G7",
+              "Amber B4",
+              "Amber F4",
+              "Amber F2"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "C3",
+            "to": "E5",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "E5",
+            "to": "G7",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "free-path",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Amber D4",
+              "Amber F4",
+              "Cyan C3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "C3",
+            "jumps": [
+              "A5",
+              "E5"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Amber D4",
+              "Amber F4",
+              "Cyan C3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "E5",
+            "jumps": [
+              "G3",
+              "G7"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Cyan E5",
+              "Amber B4",
+              "Amber F4",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "G3",
+            "jumps": [
+              "E1"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Cyan G3",
+              "Amber F2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber F6",
+              "Amber B4",
+              "Cyan E1"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "C3",
+            "to": "E5",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "E5",
+            "to": "G3",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "G3",
+            "to": "E1",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "backward-only",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan C3",
+              "Amber D2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "C3",
+            "jumps": [],
+            "steps": [
+              "B4",
+              "D4"
+            ],
+            "pieces": [
+              "Cyan C3",
+              "Amber D2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "C3",
+            "jumps": [],
+            "steps": [
+              "B4",
+              "D4"
+            ],
+            "pieces": [
+              "Cyan C3",
+              "Amber D2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan B4",
+              "Amber D2"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "C3",
+            "to": "B4",
+            "frames": 133,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "king-travel",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan D4 king",
+              "Amber A3"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D4",
+            "jumps": [],
+            "steps": [
+              "A1",
+              "A7",
+              "B2",
+              "B6",
+              "C3",
+              "C5",
+              "E3",
+              "E5",
+              "F2",
+              "F6",
+              "G1",
+              "G7",
+              "H8"
+            ],
+            "pieces": [
+              "Cyan D4 king",
+              "Amber A3"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan H8 king",
+              "Amber A3"
+            ]
+          }
+        ],
+        "animation": []
+      },
+      {
+        "name": "king-travel",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan D4 king",
+              "Amber A3"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D4",
+            "jumps": [],
+            "steps": [
+              "A1",
+              "A7",
+              "B2",
+              "B6",
+              "C3",
+              "C5",
+              "E3",
+              "E5",
+              "F2",
+              "F6",
+              "G1",
+              "G7",
+              "H8"
+            ],
+            "pieces": [
+              "Cyan D4 king",
+              "Amber A3"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A3",
+              "Cyan A1 king"
+            ]
+          }
+        ],
+        "animation": []
+      },
+      {
+        "name": "king-blocked",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Amber G7",
+              "Amber B6",
+              "Cyan F6",
+              "Cyan D4 king",
+              "Amber F2",
+              "Amber G1 king"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D4",
+            "jumps": [],
+            "steps": [
+              "A1",
+              "B2",
+              "C3",
+              "C5",
+              "E3",
+              "E5"
+            ],
+            "pieces": [
+              "Amber A7",
+              "Amber G7",
+              "Amber B6",
+              "Cyan F6",
+              "Cyan D4 king",
+              "Amber F2",
+              "Amber G1 king"
+            ]
+          }
+        ],
+        "animation": []
+      },
+      {
+        "name": "king-capture",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber D4",
+              "Amber H2",
+              "Cyan A1 king"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "A1",
+            "jumps": [
+              "E5"
+            ],
+            "steps": [
+              "B2",
+              "C3"
+            ],
+            "pieces": [
+              "Amber D4",
+              "Amber H2",
+              "Cyan A1 king"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "A1",
+            "jumps": [
+              "E5"
+            ],
+            "steps": [
+              "B2",
+              "C3"
+            ],
+            "pieces": [
+              "Amber D4",
+              "Amber H2",
+              "Cyan A1 king"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan E5 king",
+              "Amber H2"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "CAPTURE_ANIMATION",
+            "t": 0.6272727272727273,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.15,
+            "hammer": 1.25,
+            "head": [
+              -0.6071783804893494,
+              0.8046549329161644,
+              -0.5502122050523758
+            ],
+            "dist": 0.14963308535016306,
+            "sparks": 24,
+            "flame": 0,
+            "smoke": 0
+          }
+        ]
+      },
+      {
+        "name": "king-chain",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber B8",
+              "Amber D4",
+              "Cyan A3",
+              "Amber G3",
+              "Cyan A1 king"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "A1",
+            "jumps": [
+              "E5"
+            ],
+            "steps": [
+              "B2",
+              "C3"
+            ],
+            "pieces": [
+              "Amber B8",
+              "Amber D4",
+              "Cyan A3",
+              "Amber G3",
+              "Cyan A1 king"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "E5",
+            "jumps": [
+              "H2"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber B8",
+              "Cyan E5 king",
+              "Cyan A3",
+              "Amber G3"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber B8",
+              "Cyan A3",
+              "Cyan H2 king"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "CAPTURE_ANIMATION",
+            "t": 0.6272727272727273,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.15,
+            "hammer": 1.25,
+            "head": [
+              2.4497877949476243,
+              0.8046549329161644,
+              -1.3928216195106506
+            ],
+            "dist": 0.14963308535016312,
+            "sparks": 24,
+            "flame": 0,
+            "smoke": 0
+          }
+        ]
+      },
+      {
+        "name": "king-burn",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan F6 king",
+              "Cyan A3",
+              "Amber C3",
+              "Amber H2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "F6",
+            "jumps": [
+              "B2"
+            ],
+            "steps": [
+              "E7",
+              "D8",
+              "G7",
+              "H8",
+              "E5",
+              "D4",
+              "G5",
+              "H4"
+            ],
+            "pieces": [
+              "Cyan F6 king",
+              "Cyan A3",
+              "Amber C3",
+              "Amber H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan A3",
+              "Cyan B2 king",
+              "Amber H2"
+            ]
+          }
+        ],
+        "animation": []
+      },
+      {
+        "name": "king-burn",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan F6 king",
+              "Cyan A3",
+              "Amber C3",
+              "Amber H2"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "F6",
+            "jumps": [
+              "B2"
+            ],
+            "steps": [
+              "E7",
+              "D8",
+              "G7",
+              "H8",
+              "E5",
+              "D4",
+              "G5",
+              "H4"
+            ],
+            "pieces": [
+              "Cyan F6 king",
+              "Cyan A3",
+              "Amber C3",
+              "Amber H2"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan A3",
+              "Amber C3",
+              "Amber H2"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "BURN_ANIMATION",
+            "t": 0.5030674846625767,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.15,
+            "hammer": 1.25,
+            "head": [
+              3.7799633510410784,
+              0.9287464731931686,
+              3.730178064107895
+            ],
+            "dist": null,
+            "sparks": 46,
+            "flame": 82,
+            "smoke": 18
+          }
+        ]
+      },
+      {
+        "name": "leave-row",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber E7",
+              "Amber G7",
+              "Cyan D6",
+              "Amber C5"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D6",
+            "jumps": [
+              "F8"
+            ],
+            "steps": [
+              "C7"
+            ],
+            "pieces": [
+              "Amber E7",
+              "Amber G7",
+              "Cyan D6",
+              "Amber C5"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "F8",
+            "jumps": [
+              "H6"
+            ],
+            "steps": [],
+            "pieces": [
+              "Cyan F8",
+              "Amber G7",
+              "Amber C5"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "F8",
+            "jumps": [
+              "H6"
+            ],
+            "steps": [],
+            "pieces": [
+              "Cyan F8",
+              "Amber G7",
+              "Amber C5"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan H6",
+              "Amber C5"
+            ]
+          }
+        ],
+        "animation": [],
+        "crowns": [
+          {
+            "from": "D6",
+            "to": "F8",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "F8",
+            "to": "H6",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          }
+        ]
+      },
+      {
+        "name": "return-row",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber C7",
+              "Amber E7",
+              "Amber G7",
+              "Cyan B6",
+              "Amber D4"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "B6",
+            "jumps": [
+              "D8"
+            ],
+            "steps": [
+              "A7"
+            ],
+            "pieces": [
+              "Amber C7",
+              "Amber E7",
+              "Amber G7",
+              "Cyan B6",
+              "Amber D4"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D8",
+            "jumps": [
+              "F6"
+            ],
+            "steps": [],
+            "pieces": [
+              "Cyan D8",
+              "Amber E7",
+              "Amber G7",
+              "Amber D4"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "F6",
+            "jumps": [
+              "H8"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber G7",
+              "Cyan F6",
+              "Amber D4"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "F6",
+            "jumps": [
+              "H8"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber G7",
+              "Cyan F6",
+              "Amber D4"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan H8 king",
+              "Amber D4"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "PROMOTION_ANIMATION",
+            "t": 0.5,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.075,
+            "hammer": 1.125,
+            "head": [
+              3.7799633510410784,
+              0.8681760972738266,
+              3.730178064107895
+            ],
+            "dist": null,
+            "sparks": 0,
+            "flame": 0,
+            "smoke": 0
+          }
+        ],
+        "crowns": [
+          {
+            "from": "B6",
+            "to": "D8",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "D8",
+            "to": "F6",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "F6",
+            "to": "H8",
+            "frames": 473,
+            "visible": 129,
+            "animation": 129
+          }
+        ]
+      },
+      {
+        "name": "walk-crown",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan C7",
+              "Amber H6"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "C7",
+            "jumps": [],
+            "steps": [
+              "B8",
+              "D8"
+            ],
+            "pieces": [
+              "Cyan C7",
+              "Amber H6"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan B8 king",
+              "Amber H6"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "PROMOTION_ANIMATION",
+            "t": 0.5073846154029553,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.0766614176551041,
+            "hammer": 1.1277690294251737,
+            "head": [
+              -2.2200366489589216,
+              0.8695178973674774,
+              3.730178064107895
+            ],
+            "dist": null,
+            "sparks": 0,
+            "flame": 0,
+            "smoke": 0
+          }
+        ],
+        "crowns": [
+          {
+            "from": "C7",
+            "to": "B8",
+            "frames": 261,
+            "visible": 129,
+            "animation": 129
+          }
+        ]
+      },
+      {
+        "name": "jump-crown",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber E7",
+              "Cyan D6",
+              "Amber C5"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D6",
+            "jumps": [
+              "F8"
+            ],
+            "steps": [
+              "C7"
+            ],
+            "pieces": [
+              "Amber E7",
+              "Cyan D6",
+              "Amber C5"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan F8 king",
+              "Amber C5"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "PROMOTION_ANIMATION",
+            "t": 0.5,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.075,
+            "hammer": 1.125,
+            "head": [
+              1.7799634702503682,
+              0.8681760972738266,
+              3.730178064107895
+            ],
+            "dist": null,
+            "sparks": 0,
+            "flame": 0,
+            "smoke": 0
+          }
+        ],
+        "crowns": [
+          {
+            "from": "D6",
+            "to": "F8",
+            "frames": 473,
+            "visible": 129,
+            "animation": 129
+          }
+        ]
+      },
+      {
+        "name": "chain-crown",
+        "start": "Cyan",
+        "frames": [
+          {
+            "side": "Cyan",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Amber E7",
+              "Amber C5",
+              "Cyan B4"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "B4",
+            "jumps": [
+              "D6"
+            ],
+            "steps": [
+              "A5"
+            ],
+            "pieces": [
+              "Amber A7",
+              "Amber E7",
+              "Amber C5",
+              "Cyan B4"
+            ]
+          },
+          {
+            "side": "Cyan",
+            "selected": "D6",
+            "jumps": [
+              "F8"
+            ],
+            "steps": [],
+            "pieces": [
+              "Amber A7",
+              "Amber E7",
+              "Cyan D6"
+            ]
+          },
+          {
+            "side": "Amber",
+            "selected": null,
+            "jumps": [],
+            "steps": [],
+            "pieces": [
+              "Cyan F8 king",
+              "Amber A7"
+            ]
+          }
+        ],
+        "animation": [
+          {
+            "phase": "PROMOTION_ANIMATION",
+            "t": 0.5001538461905259,
+            "side": "Cyan",
+            "locked": true,
+            "crown": true,
+            "height": 1.075034615391776,
+            "hammer": 1.1250576923196265,
+            "head": [
+              1.7799634702503682,
+              0.8682040354609489,
+              3.730178064107895
+            ],
+            "dist": null,
+            "sparks": 0,
+            "flame": 0,
+            "smoke": 0
+          }
+        ],
+        "crowns": [
+          {
+            "from": "B4",
+            "to": "D6",
+            "frames": 345,
+            "visible": 0,
+            "animation": 0
+          },
+          {
+            "from": "D6",
+            "to": "F8",
+            "frames": 472,
+            "visible": 128,
+            "animation": 128
+          }
+        ]
+      }
+    ]
+  },
+  "matches": {
+    "games": [
+      {
+        "seed": 18,
+        "result": {
+          "winner": "Cyan",
+          "reason": "elimination"
+        },
+        "actions": 42,
+        "totals": {
+          "jumps": 12,
+          "chains": 3,
+          "promotions": 3,
+          "burns": 3,
+          "kingActions": 7
+        },
+        "moves": [
+          "E3-F4",
+          "B6-A5",
+          "C3-B4",
+          "H6-G5",
+          "F4xH6",
+          "F6-E5",
+          "F2-E3",
+          "A7-B6",
+          "D2-C3",
+          "B6-C5",
+          "E1-D2",
+          "B8-A7",
+          "G3-H4",
+          "E5-D4",
+          "C3xE5",
+          "E7-F6",
+          "B4xD6",
+          "D6xB8",
+          "F6xD4",
+          "D4xF2",
+          "B8-D6",
+          "D8-C7",
+          "D6xB8",
+          "F8-E7",
+          "H6xF8",
+          "F8xD6",
+          "F2-G1",
+          "A3-B4",
+          "G1-F2",
+          "D6-C7",
+          "F2-G1",
+          "C7-D8",
+          "G1-B6",
+          "D8xA5",
+          "A7-B6",
+          "A5xC7",
+          "H8-G7",
+          "B4-A5",
+          "G7-H6",
+          "B2-C3",
+          "H6-G5",
+          "H4xF6"
+        ]
+      },
+      {
+        "seed": 13,
+        "result": {
+          "winner": "Amber",
+          "reason": "blocked"
+        },
+        "actions": 48,
+        "totals": {
+          "jumps": 18,
+          "chains": 4,
+          "promotions": 2,
+          "burns": 2,
+          "kingActions": 6
+        },
+        "moves": [
+          "C3-B4",
+          "B6-A5",
+          "B4-C5",
+          "D6xB4",
+          "A3xC5",
+          "E7-D6",
+          "C5xE7",
+          "E7xG5",
+          "H6xF4",
+          "E3-D4",
+          "C7-B6",
+          "G3xE5",
+          "G7-F6",
+          "E5xG7",
+          "B6-C5",
+          "F2-E3",
+          "H8xF6",
+          "G1-F2",
+          "D8-E7",
+          "H2-G3",
+          "F6-G5",
+          "E3-D4",
+          "C5xE3",
+          "E3xG1",
+          "B2-A3",
+          "G5-H4",
+          "D2-E3",
+          "G1xD4",
+          "E1-F2",
+          "D4xG1",
+          "A3-B4",
+          "H4xF2",
+          "B4-C5",
+          "A5-B4",
+          "C1-B2",
+          "A7-B6",
+          "C5xA7",
+          "E7-D6",
+          "B2-A3",
+          "G1-H2",
+          "A3xC5",
+          "C5xE7",
+          "F2-E1",
+          "A1-B2",
+          "H2-F4",
+          "B2-C3",
+          "E1xB4",
+          "B4xF8"
+        ]
+      }
+    ],
+    "check": {
+      "lockedFrames": 4484,
+      "errors": [],
+      "phases": {
+        "READY": 89,
+        "SELECTED": 93,
+        "MOVE_ANIMATION": 1560,
+        "TURN_RESOLUTION": 90,
+        "BURN_ANIMATION": 329,
+        "CAPTURE_ANIMATION": 2370,
+        "CHAIN_CAPTURE": 7,
+        "PROMOTION_ANIMATION": 133,
+        "GAME_OVER": 2
+      }
+    }
+  },
+  "arena/camera": {
+    "anticipation": {
+      "t": 0.32545454544250413,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.2586936157234013,
+        0.5564587213993073,
+        -1.717491950750351
+      ],
+      "dist": 1.2411750163593127,
+      "sparks": 0,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.996194490192345,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.1393755415948607,
+        0.745,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "wind-up": {
+      "t": 0.4820202020081607,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        0.1823543544560671,
+        1.4309098763465882,
+        -1.803266846895218
+      ],
+      "dist": 1.4710920906800362,
+      "sparks": 0,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.996194490192345,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.1393755415948607,
+        0.745,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "swing": {
+      "t": 0.54762626260218,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.5688302180171013,
+        1.2285899155139923,
+        -1.63070445561409
+      ],
+      "dist": 1.1327974950792559,
+      "sparks": 0,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.996194490192345,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.1393755415948607,
+        0.745,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "contact": {
+      "t": 0.6284848484728072,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.69170775192976,
+        0.8136745052337646,
+        -0.7196387778520583
+      ],
+      "dist": 0.29153568372723815,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.9959360785309124,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.1393755415948607,
+        0.7504179271632121,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "follow-through": {
+      "t": 0.6839898989658163,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.28472216346859935,
+        0.477261080801487,
+        -0.2708455626964569
+      ],
+      "dist": 0.28864359582456,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.996194490192345,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.1393755415948607,
+        0.745,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "floor": {
+      "t": 0.7394949494588254,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.3334397475719452,
+        0.2363955944776535,
+        -0.3684062297344207
+      ],
+      "dist": 0.2859943649683312,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.996194490192345,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.1393755415948607,
+        0.745,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 1,
+        "burns": 0,
+        "dust": 19,
+        "chips": 11
+      }
+    },
+    "reaction": {
+      "t": 0.7723232322871083,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.2883375715315342,
+        0.2792582051753998,
+        -0.33020304536819456
+      ],
+      "dist": 0.31250513558837145,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.9960716966971335,
+        1.161665913326141,
+        4.201695367554686,
+        0.5741451975075337,
+        -0.13933531008618952,
+        0.7447849516951319,
+        -0.8603760344710345,
+        0.000017859865022405833,
+        0.93
+      ],
+      "damage": {
+        "impacts": 1,
+        "burns": 0,
+        "dust": 19,
+        "chips": 11
+      }
+    },
+    "recovery": {
+      "t": 0.8152020201538548,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.3250326033830643,
+        0.7824065705537796,
+        -0.37884045004844663
+      ],
+      "dist": 0.31522059581528766,
+      "sparks": 47,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.9668761030814943,
+        1.1306585816329422,
+        4.624847442337889,
+        0.5694991272610284,
+        -0.1297697970621914,
+        0.6936546951140062,
+        -0.8013103306076156,
+        0.004693704402666215,
+        0.93
+      ],
+      "damage": {
+        "impacts": 1,
+        "burns": 0,
+        "dust": 19,
+        "chips": 11
+      }
+    },
+    "cues": [
+      [
+        "select",
+        0
+      ],
+      [
+        "step",
+        0.09565656564452431
+      ],
+      [
+        "step",
+        0.18909090907886775
+      ],
+      [
+        "swing",
+        0.5072222221981395
+      ],
+      [
+        "strike",
+        0.6006565656324829
+      ],
+      [
+        "fall",
+        0.7773737373376134
+      ],
+      [
+        "step",
+        0.8555555554953489
+      ],
+      [
+        "step",
+        0.9413636362913883
+      ]
+    ],
+    "reverse": {
+      "t": 0.6287878787878788,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.7196387778520583,
+        0.8136745052337646,
+        -0.3082923002243042
+      ],
+      "dist": 0.29153564943182186,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.415063017876198,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -0.8606244584051392,
+        0.7499935705566039,
+        -0.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "crowd": {
+      "t": 0.6287878787878788,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -1.6917076997756957,
+        0.8136745052337646,
+        0.28036123984307054
+      ],
+      "dist": 0.2915356361005657,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -2.4058593446710943,
+        1.1617963267948965,
+        4.2,
+        0.5741647383742849,
+        -1.1393755415948608,
+        0.7499935705566039,
+        0.1393755415948607,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 1,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "edges": [
+      {
+        "from": "A1",
+        "to": "C3",
+        "t": 0.6161111111291732,
+        "side": "Cyan",
+        "locked": true,
+        "crown": true,
+        "height": 1.15,
+        "hammer": 1.25,
+        "head": [
+          -2.767085315465927,
+          0.9627323916554451,
+          -2.261543440341949
+        ],
+        "dist": 0.35804482482154004,
+        "sparks": 58,
+        "flame": 0,
+        "smoke": 0,
+        "camera": [
+          "combat",
+          -1.4165337154107738,
+          1.1617963267948965,
+          4.2,
+          0.6648526107681946,
+          -2.8606244584051392,
+          0.8582608862035495,
+          -2.8606244584051392,
+          0,
+          0.93
+        ],
+        "damage": {
+          "impacts": 0,
+          "burns": 0,
+          "dust": 0,
+          "chips": 0
+        }
+      },
+      {
+        "from": "H8",
+        "to": "F6",
+        "t": 0.6162121212241626,
+        "side": "Cyan",
+        "locked": true,
+        "crown": true,
+        "height": 1.15,
+        "hammer": 1.25,
+        "head": [
+          2.767085315465927,
+          0.9627323916554451,
+          2.261543440341949
+        ],
+        "dist": 0.35804482482154004,
+        "sparks": 58,
+        "flame": 0,
+        "smoke": 0,
+        "camera": [
+          "combat",
+          -0.8365728958829683,
+          1.1617963267948965,
+          4.2,
+          0.6648526107681946,
+          2.8606244584051392,
+          0.8583353455348298,
+          2.8606244584051392,
+          0,
+          0.93
+        ],
+        "damage": {
+          "impacts": 0,
+          "burns": 0,
+          "dust": 0,
+          "chips": 0
+        }
+      },
+      {
+        "from": "F2",
+        "to": "H4",
+        "t": 0.6156060606241226,
+        "side": "Cyan",
+        "locked": true,
+        "crown": true,
+        "height": 1.15,
+        "hammer": 1.25,
+        "head": [
+          2.232914684534073,
+          0.9627323916554451,
+          -1.2615434403419494
+        ],
+        "dist": 0.3580448248215398,
+        "sparks": 58,
+        "flame": 0,
+        "smoke": 0,
+        "camera": [
+          "combat",
+          -1.4163236172617633,
+          1.1617963267948965,
+          4.2,
+          0.6648526107681946,
+          2.1393755415948608,
+          0.8580446944541442,
+          -1.8606244584051392,
+          0,
+          0.93
+        ],
+        "damage": {
+          "impacts": 0,
+          "burns": 0,
+          "dust": 0,
+          "chips": 0
+        }
+      },
+      {
+        "from": "C7",
+        "to": "A5",
+        "t": 0.6161616161616161,
+        "side": "Cyan",
+        "locked": true,
+        "crown": true,
+        "height": 1.15,
+        "hammer": 1.25,
+        "head": [
+          -2.232914684534073,
+          0.9627323916554451,
+          1.2615434403419494
+        ],
+        "dist": 0.3580448248215398,
+        "sparks": 58,
+        "flame": 0,
+        "smoke": 0,
+        "camera": [
+          "combat",
+          -0.8365534274606008,
+          1.1617963267948965,
+          4.2,
+          0.6648526107681946,
+          -2.1393755415948608,
+          0.8582968476105567,
+          1.8606244584051392,
+          0,
+          0.93
+        ],
+        "damage": {
+          "impacts": 0,
+          "burns": 0,
+          "dust": 0,
+          "chips": 0
+        }
+      }
+    ],
+    "edge-A1": {
+      "t": 0.6161111111291732,
+      "side": "Cyan",
+      "locked": true,
+      "crown": true,
+      "height": 1.15,
+      "hammer": 1.25,
+      "head": [
+        -2.767085315465927,
+        0.9627323916554451,
+        -2.261543440341949
+      ],
+      "dist": 0.35804482482154004,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.4165337154107738,
+        1.1617963267948965,
+        4.2,
+        0.6648526107681946,
+        -2.8606244584051392,
+        0.8582608862035495,
+        -2.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "edge-H8": {
+      "t": 0.6162121212241626,
+      "side": "Cyan",
+      "locked": true,
+      "crown": true,
+      "height": 1.15,
+      "hammer": 1.25,
+      "head": [
+        2.767085315465927,
+        0.9627323916554451,
+        2.261543440341949
+      ],
+      "dist": 0.35804482482154004,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -0.8365728958829683,
+        1.1617963267948965,
+        4.2,
+        0.6648526107681946,
+        2.8606244584051392,
+        0.8583353455348298,
+        2.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "edge-F2": {
+      "t": 0.6156060606241226,
+      "side": "Cyan",
+      "locked": true,
+      "crown": true,
+      "height": 1.15,
+      "hammer": 1.25,
+      "head": [
+        2.232914684534073,
+        0.9627323916554451,
+        -1.2615434403419494
+      ],
+      "dist": 0.3580448248215398,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -1.4163236172617633,
+        1.1617963267948965,
+        4.2,
+        0.6648526107681946,
+        2.1393755415948608,
+        0.8580446944541442,
+        -1.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "edge-C7": {
+      "t": 0.6161616161616161,
+      "side": "Cyan",
+      "locked": true,
+      "crown": true,
+      "height": 1.15,
+      "hammer": 1.25,
+      "head": [
+        -2.232914684534073,
+        0.9627323916554451,
+        1.2615434403419494
+      ],
+      "dist": 0.3580448248215398,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "combat",
+        -0.8365534274606008,
+        1.1617963267948965,
+        4.2,
+        0.6648526107681946,
+        -2.1393755415948608,
+        0.8582968476105567,
+        1.8606244584051392,
+        0,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    },
+    "restoredOrbit": [
+      "table",
+      -1.0507963267948965,
+      0.618,
+      17,
+      0.7735666759360793,
+      0,
+      0,
+      0,
+      0.6684236806661703,
+      1.0416
+    ],
+    "disabled": {
+      "t": 0.6185858585918793,
+      "side": "Cyan",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.69170775192976,
+        0.8136745052337646,
+        -0.7196387778520583
+      ],
+      "dist": 0.29153568372723815,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0,
+      "camera": [
+        "table",
+        -1.5707963267948966,
+        0.71,
+        17,
+        0.5064685724425811,
+        0,
+        0,
+        0,
+        0.25033569592634086,
+        0.93
+      ],
+      "damage": {
+        "impacts": 0,
+        "burns": 0,
+        "dust": 0,
+        "chips": 0
+      }
+    }
+  },
+  "arena/damage": {
+    "opening": {
+      "impacts": 0,
+      "burns": 0,
+      "pieces": 24,
+      "turn": 1,
+      "markVertices": 96,
+      "marksEnabled": false,
+      "dust": 0,
+      "debris": 0,
+      "smoke": 0,
+      "fx": 8,
+      "meshCount": 86,
+      "materials": 20,
+      "first": null,
+      "burn": null
+    },
+    "floor": {
+      "impacts": 1,
+      "burns": 0,
+      "pieces": 6,
+      "turn": 1,
+      "markVertices": 96,
+      "marksEnabled": true,
+      "dust": 19,
+      "debris": 11,
+      "smoke": 0,
+      "fx": 8,
+      "meshCount": 90,
+      "materials": 22,
+      "first": [
+        0.005768810864537954,
+        0.003000000026077032,
+        -0.8628751635551453,
+        0.18304204940795898,
+        0.003000000026077032,
+        -0.021344279870390892,
+        -0.6584888100624084,
+        0.003000000026077032,
+        0.15592896938323975,
+        -0.835762083530426,
+        0.003000000026077032,
+        -0.6856018900871277
+      ],
+      "burn": null
+    },
+    "burned": {
+      "impacts": 1,
+      "burns": 1,
+      "pieces": 4,
+      "turn": 3,
+      "markVertices": 96,
+      "marksEnabled": true,
+      "dust": 0,
+      "debris": 0,
+      "smoke": 10,
+      "fx": 8,
+      "meshCount": 91,
+      "materials": 23,
+      "first": [
+        0.005768810864537954,
+        0.003000000026077032,
+        -0.8628751635551453,
+        0.18304204940795898,
+        0.003000000026077032,
+        -0.021344279870390892,
+        -0.6584888100624084,
+        0.003000000026077032,
+        0.15592896938323975,
+        -0.835762083530426,
+        0.003000000026077032,
+        -0.6856018900871277
+      ],
+      "burn": [
+        0.27030202746391296,
+        0.003000000026077032,
+        -2.265303134918213,
+        1.265303134918213,
+        0.003000000026077032,
+        -1.7296979427337646,
+        0.7296980023384094,
+        0.003000000026077032,
+        -0.7346969246864319,
+        -0.2653031051158905,
+        0.003000000026077032,
+        -1.2703020572662354
+      ]
+    },
+    "actions": [
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 0,
+        "burns": 0
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 0,
+        "burns": 0
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 0,
+        "burns": 0
+      },
+      {
+        "victim": 26,
+        "burn": null,
+        "chain": null,
+        "impacts": 1,
+        "burns": 0
+      },
+      {
+        "victim": 33,
+        "burn": null,
+        "chain": null,
+        "impacts": 2,
+        "burns": 0
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 2,
+        "burns": 0
+      },
+      {
+        "victim": 19,
+        "burn": null,
+        "chain": 12,
+        "impacts": 2,
+        "burns": 0
+      },
+      {
+        "victim": 21,
+        "burn": null,
+        "chain": null,
+        "impacts": 3,
+        "burns": 0
+      },
+      {
+        "victim": 30,
+        "burn": null,
+        "chain": null,
+        "impacts": 4,
+        "burns": 0
+      },
+      {
+        "victim": null,
+        "burn": 35,
+        "chain": null,
+        "impacts": 4,
+        "burns": 1
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 4,
+        "burns": 1
+      },
+      {
+        "victim": 37,
+        "burn": null,
+        "chain": null,
+        "impacts": 5,
+        "burns": 1
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 5,
+        "burns": 1
+      },
+      {
+        "victim": 21,
+        "burn": null,
+        "chain": null,
+        "impacts": 6,
+        "burns": 1
+      },
+      {
+        "victim": null,
+        "burn": 5,
+        "chain": null,
+        "impacts": 6,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 6,
+        "burns": 2
+      },
+      {
+        "victim": 14,
+        "burn": null,
+        "chain": null,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": 35,
+        "burn": null,
+        "chain": 44,
+        "impacts": 7,
+        "burns": 2
+      },
+      {
+        "victim": 53,
+        "burn": null,
+        "chain": null,
+        "impacts": 8,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 8,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 8,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 8,
+        "burns": 2
+      },
+      {
+        "victim": 44,
+        "burn": null,
+        "chain": null,
+        "impacts": 9,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 9,
+        "burns": 2
+      },
+      {
+        "victim": 53,
+        "burn": null,
+        "chain": null,
+        "impacts": 10,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 10,
+        "burns": 2
+      },
+      {
+        "victim": 46,
+        "burn": null,
+        "chain": null,
+        "impacts": 11,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 11,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 11,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 11,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 11,
+        "burns": 2
+      },
+      {
+        "victim": 17,
+        "burn": null,
+        "chain": null,
+        "impacts": 12,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 12,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 12,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 12,
+        "burns": 2
+      },
+      {
+        "victim": 33,
+        "burn": null,
+        "chain": 26,
+        "impacts": 12,
+        "burns": 2
+      },
+      {
+        "victim": 19,
+        "burn": null,
+        "chain": null,
+        "impacts": 13,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 13,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 13,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 13,
+        "burns": 2
+      },
+      {
+        "victim": null,
+        "burn": null,
+        "chain": null,
+        "impacts": 13,
+        "burns": 2
+      }
+    ],
+    "endgame": {
+      "impacts": 13,
+      "burns": 2,
+      "pieces": 6,
+      "turn": 44,
+      "markVertices": 96,
+      "marksEnabled": true,
+      "dust": 0,
+      "debris": 0,
+      "smoke": 0,
+      "fx": 8,
+      "meshCount": 91,
+      "materials": 23,
+      "first": [
+        -2.1832034587860107,
+        0.003000000026077032,
+        0.9596091508865356,
+        -1.9324960708618164,
+        0.003000000026077032,
+        0.13696354627609253,
+        -1.1098504066467285,
+        0.003000000026077032,
+        0.3876709043979645,
+        -1.3605577945709229,
+        0.003000000026077032,
+        1.21031653881073
+      ],
+      "burn": [
+        -2.0985729694366455,
+        0.003000000026077032,
+        -0.12152964621782303,
+        -2.905583620071411,
+        0.003000000026077032,
+        -0.41873979568481445,
+        -2.6083734035491943,
+        0.003000000026077032,
+        -1.22575044631958,
+        -1.8013628721237183,
+        0.003000000026077032,
+        -0.9285402297973633
+      ]
+    },
+    "restart": {
+      "impacts": 0,
+      "burns": 0,
+      "pieces": 24,
+      "turn": 1,
+      "markVertices": 96,
+      "marksEnabled": false,
+      "dust": 0,
+      "debris": 0,
+      "smoke": 0,
+      "fx": 8,
+      "meshCount": 91,
+      "materials": 23,
+      "first": null,
+      "burn": null
+    }
+  },
+  "arena/rig": {
+    "dimensions": {
+      "sole": 0.07900000363588333,
+      "top": 1.1365400552749634,
+      "shoulderWidth": 0.6524918675422668,
+      "baseDiameter": 0.97
+    },
+    "guards": 24,
+    "geometries": 1,
+    "materials": 2,
+    "crowns": 1,
+    "rigs": 24,
+    "influences": 1,
+    "boneTextures": 0,
+    "triangles": 15460,
+    "vertices": 25985,
+    "runs": [
+      {
+        "king": false,
+        "poses": 603,
+        "gripError": 1.0137162737341441e-7,
+        "closestHead": 0.09424505092693945,
+        "closestHaft": 0.010467085377971294,
+        "minSpacing": 0.10800002345529669,
+        "maxSpacing": 0.24300002661852682,
+        "maxStretch": 1.146969092868767,
+        "maxStep": 0.03878158101852667,
+        "floorHeight": -5.425317084473136e-9,
+        "impactDistance": 0.11173078700098277,
+        "impactHeight": 0.8257047175355255,
+        "closestSample": {
+          "phase": "strike",
+          "t": 0.545,
+          "j": 8
+        }
+      },
+      {
+        "king": true,
+        "poses": 603,
+        "gripError": 7.230722061737498e-8,
+        "closestHead": 0.18379608800191372,
+        "closestHaft": 0.0021736902099299057,
+        "closestCrown": 0.11106376752934435,
+        "minSpacing": 0.08640001329130942,
+        "maxSpacing": 0.19440003683426071,
+        "maxStretch": 1.146969092868767,
+        "maxStep": 0.03878158101852667,
+        "floorHeight": 1.103015634384974e-7,
+        "impactDistance": 0.13700192675217399,
+        "impactHeight": 0.9800258420087397,
+        "closestSample": {
+          "phase": "strike",
+          "t": 0.545,
+          "j": 8
+        }
+      }
+    ]
+  },
+  "combat-styles/combat": {
+    "captures": [
+      {
+        "style": "fists",
+        "side": "Cyan",
+        "queen": false,
+        "to": "C5",
+        "cues": [
+          [
+            "step",
+            0.09571717172409548
+          ],
+          [
+            "step",
+            0.1886464646533884
+          ],
+          [
+            "swing",
+            0.5052449495157209
+          ],
+          [
+            "punch",
+            0.6010202020271258
+          ],
+          [
+            "fall",
+            0.7782247474955187
+          ],
+          [
+            "step",
+            0.8566338384046096
+          ],
+          [
+            "step",
+            0.9408510101217814
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.04929976653077761,
+          0.606168388454972,
+          0.20157048438559305
+        ],
+        "hit": {
+          "t": 0.6010202020271258,
+          "tilt": 0.023148301019688074,
+          "msFromFirstFrame": 1028,
+          "height": 1,
+          "crown": false,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.3925
+          ],
+          "targetHeight": 0.8390078013357909,
+          "distance": 0.16290650768692047,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.3180661333318564,
+        "recovered": 0.27051637170821197,
+        "impacts": 1
+      },
+      {
+        "style": "fists",
+        "side": "Cyan",
+        "queen": true,
+        "to": "C5",
+        "cues": [
+          [
+            "step",
+            0.09583333333333334
+          ],
+          [
+            "step",
+            0.18876262626262627
+          ],
+          [
+            "swing",
+            0.5053030303030303
+          ],
+          [
+            "punch",
+            0.6011363636363635
+          ],
+          [
+            "fall",
+            0.7782828282828281
+          ],
+          [
+            "step",
+            0.8567499999792286
+          ],
+          [
+            "step",
+            0.9408510100871624
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.0492594896056223,
+          0.6062260779202211,
+          0.20156189506521155
+        ],
+        "hit": {
+          "t": 0.6011363636363635,
+          "tilt": 0.02318359789955328,
+          "msFromFirstFrame": 1030,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.4177391304347826
+          ],
+          "targetHeight": 0.8351774901896715,
+          "distance": 0.16292082691905882,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.32802152885173486,
+        "recovered": 0.2703795950123555,
+        "impacts": 1
+      },
+      {
+        "style": "fists",
+        "side": "Amber",
+        "queen": false,
+        "to": "E3",
+        "cues": [
+          [
+            "step",
+            0.09583333333333334
+          ],
+          [
+            "step",
+            0.18876262626262627
+          ],
+          [
+            "swing",
+            0.5053611110903398
+          ],
+          [
+            "punch",
+            0.6011944444236732
+          ],
+          [
+            "fall",
+            0.7782828282828282
+          ],
+          [
+            "step",
+            0.8567499999792287
+          ],
+          [
+            "step",
+            0.9409090909090909
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.049259489605622285,
+          0.6062260779202212,
+          0.20156189506521152
+        ],
+        "hit": {
+          "t": 0.6011944444236732,
+          "tilt": 0.023202638607725826,
+          "msFromFirstFrame": 1030,
+          "height": 1,
+          "crown": false,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.3925
+          ],
+          "targetHeight": 0.8390078013357909,
+          "distance": 0.16292597915204302,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.3178239516351722,
+        "recovered": 0.2703795950123552,
+        "impacts": 1
+      },
+      {
+        "style": "fists",
+        "side": "Amber",
+        "queen": true,
+        "to": "E3",
+        "cues": [
+          [
+            "step",
+            0.09583333333333334
+          ],
+          [
+            "step",
+            0.1887045454753168
+          ],
+          [
+            "swing",
+            0.5052449495157207
+          ],
+          [
+            "punch",
+            0.6011363636363637
+          ],
+          [
+            "fall",
+            0.7782247474955187
+          ],
+          [
+            "step",
+            0.8566919191919192
+          ],
+          [
+            "step",
+            0.9408510101217814
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.04927969089222042,
+          0.6061972857517947,
+          0.20156618189917727
+        ],
+        "hit": {
+          "t": 0.6011363636363637,
+          "tilt": 0.023183597899553352,
+          "msFromFirstFrame": 1030,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.4177391304347826
+          ],
+          "targetHeight": 0.8351774901896715,
+          "distance": 0.162920831995939,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.32802152885173463,
+        "recovered": 0.2703795950123552,
+        "impacts": 1
+      },
+      {
+        "style": "fists",
+        "side": "Cyan",
+        "queen": true,
+        "to": "E5",
+        "cues": [
+          [
+            "step",
+            0.09594949494257117
+          ],
+          [
+            "step",
+            0.18893686865917358
+          ],
+          [
+            "swing",
+            0.5054191919122681
+          ],
+          [
+            "punch",
+            0.6011944444236732
+          ],
+          [
+            "fall",
+            0.7783989898920662
+          ],
+          [
+            "step",
+            0.8568080808011572
+          ],
+          [
+            "step",
+            0.9410252525183289
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.049259489605622285,
+          0.6062260779202212,
+          0.20156189506521152
+        ],
+        "hit": {
+          "t": 0.6011944444236732,
+          "tilt": 0.023202638607725833,
+          "msFromFirstFrame": 1030,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.4177391304347826
+          ],
+          "targetHeight": 0.8351774901896715,
+          "distance": 0.1629276128730316,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.3280215288517343,
+        "recovered": 0.27010601822671754,
+        "impacts": 0
+      },
+      {
+        "style": "fists",
+        "side": "Cyan",
+        "queen": true,
+        "to": "H2",
+        "cues": [
+          [
+            "step",
+            0.09589141415526167
+          ],
+          [
+            "step",
+            0.18876262626262627
+          ],
+          [
+            "swing",
+            0.5053611111249586
+          ],
+          [
+            "punch",
+            0.6011363636363637
+          ],
+          [
+            "fall",
+            0.7782828282828282
+          ],
+          [
+            "step",
+            0.8566919191919192
+          ],
+          [
+            "step",
+            0.9409090909090909
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.049239162754828626,
+          0.6062547649453306,
+          0.20155762388591747
+        ],
+        "hit": {
+          "t": 0.6011363636363637,
+          "tilt": 0.023183597899553345,
+          "msFromFirstFrame": 1029,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.4177391304347826
+          ],
+          "targetHeight": 0.8351774901896715,
+          "distance": 0.1629207717744475,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.32802152885173463,
+        "recovered": 0.2703795950123552,
+        "impacts": 1
+      },
+      {
+        "style": "hammers",
+        "side": "Cyan",
+        "queen": false,
+        "to": "C5",
+        "cues": [
+          [
+            "step",
+            0.09585858586460654
+          ],
+          [
+            "step",
+            0.189343434331393
+          ],
+          [
+            "swing",
+            0.5075252525132112
+          ],
+          [
+            "strike",
+            0.6009595959475547
+          ],
+          [
+            "fall",
+            0.7777272727152313
+          ],
+          [
+            "step",
+            0.8560101009980596
+          ],
+          [
+            "step",
+            0.9418686868566455
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 58,
+        "trail": true,
+        "load": [
+          -0.051481770373376624,
+          -1.315587064555735,
+          0.2673646448927039
+        ],
+        "hit": {
+          "t": 0.6009595959475547,
+          "tilt": 0,
+          "msFromFirstFrame": 1184,
+          "height": 1,
+          "crown": false,
+          "camera": "combat",
+          "power": [
+            0.013000000000000001,
+            -0.192,
+            0.29
+          ],
+          "targetHeight": 0.7180041022048049,
+          "distance": 0.11173078203776692,
+          "offset": 0.748353718869931,
+          "pulse": true,
+          "message": "מכת פטיש!"
+        },
+        "pullback": 0.27176063072308976,
+        "recovered": 0.2450000004526806,
+        "impacts": 1
+      },
+      {
+        "style": "hammers",
+        "side": "Cyan",
+        "queen": true,
+        "to": "C5",
+        "cues": [
+          [
+            "step",
+            0.09595959595959595
+          ],
+          [
+            "step",
+            0.189343434331393
+          ],
+          [
+            "swing",
+            0.5075252525132112
+          ],
+          [
+            "strike",
+            0.6009595959475547
+          ],
+          [
+            "fall",
+            0.7777777777777778
+          ],
+          [
+            "step",
+            0.8560606060606061
+          ],
+          [
+            "step",
+            0.9419191919191919
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 58,
+        "trail": true,
+        "load": [
+          -0.051481770373376624,
+          -1.315587064555735,
+          0.2673646448927039
+        ],
+        "hit": {
+          "t": 0.6009595959475547,
+          "tilt": 0,
+          "msFromFirstFrame": 1185,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.013000000000000001,
+            -0.192,
+            0.29
+          ],
+          "targetHeight": 0.9800258210673929,
+          "distance": 0.1370018947861949,
+          "offset": 0.9359802697597072,
+          "pulse": true,
+          "message": "מכת פטיש!"
+        },
+        "pullback": 0.2717901022163818,
+        "recovered": 0.2689999895883463,
+        "impacts": 1
+      },
+      {
+        "style": "hammers",
+        "side": "Amber",
+        "queen": false,
+        "to": "E3",
+        "cues": [
+          [
+            "step",
+            0.09565656564452431
+          ],
+          [
+            "step",
+            0.18914141414141414
+          ],
+          [
+            "swing",
+            0.507272727260686
+          ],
+          [
+            "strike",
+            0.6007070706950294
+          ],
+          [
+            "fall",
+            0.7774747474627062
+          ],
+          [
+            "step",
+            0.8558080808080808
+          ],
+          [
+            "step",
+            0.9416161616041203
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 58,
+        "trail": true,
+        "load": [
+          -0.051503372491206824,
+          -1.3151830134616211,
+          0.2673975576525251
+        ],
+        "hit": {
+          "t": 0.6007070706950294,
+          "tilt": 0,
+          "msFromFirstFrame": 1185,
+          "height": 1,
+          "crown": false,
+          "camera": "combat",
+          "power": [
+            0.013000000000000001,
+            -0.192,
+            0.29
+          ],
+          "targetHeight": 0.7180041022048049,
+          "distance": 0.11173072722907774,
+          "offset": 0.748353718869931,
+          "pulse": true,
+          "message": "מכת פטיש!"
+        },
+        "pullback": 0.2719079180694792,
+        "recovered": 0.24500001130528204,
+        "impacts": 1
+      },
+      {
+        "style": "hammers",
+        "side": "Amber",
+        "queen": true,
+        "to": "E3",
+        "cues": [
+          [
+            "step",
+            0.09606060605458538
+          ],
+          [
+            "step",
+            0.1894949494889288
+          ],
+          [
+            "swing",
+            0.5050505050505051
+          ],
+          [
+            "strike",
+            0.6010606060726474
+          ],
+          [
+            "fall",
+            0.7778282828403241
+          ],
+          [
+            "step",
+            0.8561111111231524
+          ],
+          [
+            "step",
+            0.9419696969817383
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 58,
+        "trail": true,
+        "load": [
+          -0.05147311603670009,
+          -1.3157439655218255,
+          0.2673518471769748
+        ],
+        "hit": {
+          "t": 0.6010606060726474,
+          "tilt": 0,
+          "msFromFirstFrame": 1185,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.013000000000000001,
+            -0.192,
+            0.29
+          ],
+          "targetHeight": 0.9800258210673929,
+          "distance": 0.13700183028039484,
+          "offset": 0.9359802697597072,
+          "pulse": true,
+          "message": "מכת פטיש!"
+        },
+        "pullback": 0.27173115374014883,
+        "recovered": 0.26897531249210815,
+        "impacts": 1
+      },
+      {
+        "style": "hammers",
+        "side": "Cyan",
+        "queen": true,
+        "to": "E5",
+        "cues": [
+          [
+            "step",
+            0.09590909092715293
+          ],
+          [
+            "step",
+            0.1893939393939394
+          ],
+          [
+            "swing",
+            0.505000000018062
+          ],
+          [
+            "strike",
+            0.600959595977658
+          ],
+          [
+            "fall",
+            0.7777777777777778
+          ],
+          [
+            "step",
+            0.8560606060606061
+          ],
+          [
+            "step",
+            0.9419191919191919
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 58,
+        "trail": true,
+        "load": [
+          -0.05148177037079858,
+          -1.315587064602898,
+          0.2673646448888584
+        ],
+        "hit": {
+          "t": 0.600959595977658,
+          "tilt": 0,
+          "msFromFirstFrame": 1185,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.013000000000000001,
+            -0.192,
+            0.29
+          ],
+          "targetHeight": 0.9800258210673929,
+          "distance": 0.13700184345382777,
+          "offset": 0.9359802697597072,
+          "pulse": true,
+          "message": "מכת פטיש!"
+        },
+        "pullback": 0.2869587569636554,
+        "recovered": 0.2689999895883587,
+        "impacts": 0
+      },
+      {
+        "style": "hammers",
+        "side": "Cyan",
+        "queen": true,
+        "to": "H2",
+        "cues": [
+          [
+            "step",
+            0.09595959595959595
+          ],
+          [
+            "step",
+            0.1893939393939394
+          ],
+          [
+            "swing",
+            0.505000000018062
+          ],
+          [
+            "strike",
+            0.600959595977658
+          ],
+          [
+            "fall",
+            0.7777777777777778
+          ],
+          [
+            "step",
+            0.8560606060606061
+          ],
+          [
+            "step",
+            0.9418686868867489
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 58,
+        "trail": true,
+        "load": [
+          -0.05148177037079858,
+          -1.315587064602898,
+          0.2673646448888584
+        ],
+        "hit": {
+          "t": 0.600959595977658,
+          "tilt": 0,
+          "msFromFirstFrame": 1185,
+          "height": 1.15,
+          "crown": true,
+          "camera": "combat",
+          "power": [
+            0.013000000000000001,
+            -0.192,
+            0.29
+          ],
+          "targetHeight": 0.9800258210673929,
+          "distance": 0.1370018223763538,
+          "offset": 0.935980269759707,
+          "pulse": true,
+          "message": "מכת פטיש!"
+        },
+        "pullback": 0.2717901021988172,
+        "recovered": 0.26897430129959476,
+        "impacts": 1
+      },
+      {
+        "style": "fists",
+        "side": "Amber",
+        "queen": false,
+        "to": "E3",
+        "cues": [
+          [
+            "step",
+            0.09577525254602384
+          ],
+          [
+            "step",
+            0.18876262626262627
+          ],
+          [
+            "swing",
+            0.5052449495157209
+          ],
+          [
+            "punch",
+            0.6011363636363638
+          ],
+          [
+            "fall",
+            0.7782247474955188
+          ],
+          [
+            "step",
+            0.8566919191919193
+          ],
+          [
+            "step",
+            0.940909090909091
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.049259489605622264,
+          0.6062260779202212,
+          0.20156189506521152
+        ],
+        "hit": {
+          "t": 0.6011363636363638,
+          "tilt": 0.023183597899553383,
+          "msFromFirstFrame": 1030,
+          "height": 1,
+          "crown": false,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.406
+          ],
+          "targetHeight": 0.8401366558670997,
+          "distance": 0.16392845069643805,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.3233160082971558,
+        "recovered": 0.2703795950123549,
+        "impacts": 0
+      },
+      {
+        "style": "fists",
+        "side": "Amber",
+        "queen": false,
+        "to": "G5",
+        "cues": [
+          [
+            "step",
+            0.09577525251140499
+          ],
+          [
+            "step",
+            0.18870454544069792
+          ],
+          [
+            "swing",
+            0.5052449494811019
+          ],
+          [
+            "punch",
+            0.6010782828144352
+          ],
+          [
+            "fall",
+            0.7782247474608999
+          ],
+          [
+            "step",
+            0.8566338383699907
+          ],
+          [
+            "step",
+            0.9409090909090908
+          ]
+        ],
+        "preTilt": 0,
+        "sparks": 24,
+        "trail": false,
+        "load": [
+          -0.04927969090422386,
+          0.6061972857346016,
+          0.20156618190173708
+        ],
+        "hit": {
+          "t": 0.6010782828144352,
+          "tilt": 0.023165484610686703,
+          "msFromFirstFrame": 1030,
+          "height": 1,
+          "crown": false,
+          "camera": "combat",
+          "power": [
+            0.075,
+            -0.72,
+            0.406
+          ],
+          "targetHeight": 0.8401366558670997,
+          "distance": 0.16392200147745115,
+          "offset": 0,
+          "pulse": true,
+          "message": "מכת אגרוף!"
+        },
+        "pullback": 0.3234054891672661,
+        "recovered": 0.27051637178973503,
+        "impacts": 1
+      }
+    ],
+    "default": {
+      "count": 24,
+      "shared": true,
+      "fists": true,
+      "weaponTriangles": 0,
+      "style": "fists"
+    },
+    "restored": {
+      "count": 24,
+      "shared": true,
+      "fists": false,
+      "weaponTriangles": 3088,
+      "style": "hammers"
+    }
+  },
+  "idle/poses": {
+    "sweep": [
+      {
+        "king": false,
+        "side": "Cyan",
+        "samples": 1115,
+        "extent": 0.4834909396859081,
+        "head": 0.031013491994681383,
+        "shaft": 0.010467085377971294,
+        "grip": 1.0137162737341441e-7,
+        "boots": 0,
+        "maxStretch": 1.146969092868767,
+        "step": 0.03901949696810324
+      },
+      {
+        "king": true,
+        "side": "Cyan",
+        "samples": 1216,
+        "extent": 0.48382147104072304,
+        "head": 0.00510742454386269,
+        "shaft": 0.0021736902099299057,
+        "grip": 7.230722061737498e-8,
+        "boots": 0,
+        "maxStretch": 1.146969092868767,
+        "step": 0.03835974680776029
+      },
+      {
+        "king": false,
+        "side": "Amber",
+        "samples": 1115,
+        "extent": 0.48370786779155506,
+        "head": 0.031013491994681383,
+        "shaft": 0.010467085377971294,
+        "grip": 1.0137162737341441e-7,
+        "boots": 0,
+        "maxStretch": 1.146969092868767,
+        "step": 0.03905712000933608
+      },
+      {
+        "king": true,
+        "side": "Amber",
+        "samples": 1216,
+        "extent": 0.48382147104072304,
+        "head": 0.00510742454386269,
+        "shaft": 0.0021736902099299057,
+        "grip": 7.230722061737498e-8,
+        "boots": 0,
+        "maxStretch": 1.146969092868767,
+        "step": 0.038408301049321684
+      }
+    ],
+    "interrupt": [
+      "MOVE_ANIMATION",
+      0
+    ],
+    "impact": {
+      "t": 0.601010101010101,
+      "side": "Amber",
+      "locked": true,
+      "crown": false,
+      "height": 1,
+      "hammer": 1,
+      "head": [
+        -0.3082923002243042,
+        0.8136745052337646,
+        -0.28036123984307054
+      ],
+      "dist": 0.29153563610056576,
+      "sparks": 58,
+      "flame": 0,
+      "smoke": 0
+    },
+    "promotion": {
+      "t": 0.553538461465102,
+      "side": "Cyan",
+      "locked": true,
+      "crown": true,
+      "height": 1.0870001155682076,
+      "hammer": 1.1450001926136795,
+      "head": [
+        -0.814001169681549,
+        1.4305694847106933,
+        3.7242949231564997
+      ],
+      "dist": null,
+      "sparks": 0,
+      "flame": 0,
+      "smoke": 0
+    }
+  },
+  "rings/verification": {
+    "cyan": {
+      "normal": {
+        "outer": {
+          "degreesInHalfSecond": -36,
+          "brightness": 438,
+          "fixedError": 158,
+          "returnError": 0
+        },
+        "inner": {
+          "degreesInHalfSecond": 22.5,
+          "brightness": 454,
+          "fixedError": 123,
+          "returnError": 0
+        },
+        "sight": {
+          "degreesInHalfSecond": 0,
+          "brightness": 219,
+          "fixedError": 0,
+          "returnError": 0
+        }
+      },
+      "chosen": {
+        "outer": {
+          "degreesInHalfSecond": -36,
+          "brightness": 508,
+          "fixedError": 180,
+          "returnError": 0
+        },
+        "inner": {
+          "degreesInHalfSecond": 22.5,
+          "brightness": 517,
+          "fixedError": 138,
+          "returnError": 0
+        },
+        "sight": {
+          "degreesInHalfSecond": 0,
+          "brightness": 290,
+          "fixedError": 0,
+          "returnError": 0
+        }
+      }
+    },
+    "amber": {
+      "normal": {
+        "outer": {
+          "degreesInHalfSecond": -36,
+          "brightness": 387,
+          "fixedError": 146,
+          "returnError": 0
+        },
+        "inner": {
+          "degreesInHalfSecond": 22.5,
+          "brightness": 386,
+          "fixedError": 117,
+          "returnError": 0
+        },
+        "sight": {
+          "degreesInHalfSecond": 0,
+          "brightness": 225,
+          "fixedError": 0,
+          "returnError": 0
+        }
+      },
+      "chosen": {
+        "outer": {
+          "degreesInHalfSecond": -36,
+          "brightness": 526,
+          "fixedError": 207,
+          "returnError": 0
+        },
+        "inner": {
+          "degreesInHalfSecond": 22.5,
+          "brightness": 521,
+          "fixedError": 155,
+          "returnError": 0
+        },
+        "sight": {
+          "degreesInHalfSecond": 0,
+          "brightness": 286,
+          "fixedError": 0,
+          "returnError": 0
+        }
+      }
+    },
+    "checks": {
+      "phases": {
+        "SELECTED": 2,
+        "CAPTURE_ANIMATION": 1720,
+        "TURN_RESOLUTION": 6,
+        "CHAIN_CAPTURE": 158,
+        "READY": 8,
+        "PROMOTION_ANIMATION": 128,
+        "MOVE_ANIMATION": 131,
+        "BURN_ANIMATION": 326
+      },
+      "errors": [],
+      "combat": 1720,
+      "clockResumed": true
+    }
+  }
+}

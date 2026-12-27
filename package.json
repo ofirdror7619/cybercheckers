@@ -8,6 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.ts",
+    "test:computer": "node tests/computer.mjs",
+    "test:rules": "node tests/rule-variants.mjs",
+    "test:tournament": "node tests/tournament.mjs",
     "test:browser": "node tests/browser.mjs && node tests/localization.mjs && node tests/custom.mjs && node tests/matches.mjs && node tests/combat-styles.mjs",
     "profile": "node tests/profile.mjs"
   },

@@ -1,124 +1,129 @@
-import { initializeLanguage, t } from './i18n/index.ts'
-import { Match } from './game/match.ts'
-import { Renderer } from './view/renderer.ts'
-import { loadWarrior } from './view/warrior-skin.ts'
+import type { ComputerConfig } from './ai/computer.ts'
+import type { Level } from './ai/search.ts'
+import type { Side } from './game/rules.ts'
 import { Sound } from './audio.ts'
-import { controls } from './input.ts'
-import { element, HUD } from './ui.ts'
-import { scenario } from '../tests/scenarios.ts'
+import { initializeLanguage, t } from './i18n/index.ts'
+import { element } from './ui.ts'
+import { icon } from './icons.ts'
+import './menu.css'
 
 initializeLanguage()
-element('loadText').textContent = t.loading
-element('retry').textContent = t.reload
-const canvas = element<HTMLCanvasElement>('arena')
+const menu = element('menu')
+const match = element('match')
 const loading = element('loading')
-element('retry').onclick = () => location.reload()
+const levels = element('levels')
+const colors = element('colors')
+const modes = element('modes')
+const setup = element('setup')
+let level: Level = 1
+let side: Side = 'Amber'
+
 function error(message: string, reason?: unknown) {
   if (reason) console.error(reason)
-  if (element<HTMLDialogElement>('panel').open) element<HTMLDialogElement>('panel').close()
+  element<HTMLDialogElement>('panel').close()
+  match.inert = true
   element('loadText').textContent = message
   loading.hidden = false
   element('retry').hidden = false
 }
 
-function start() {
-  const game = new Match()
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) game.speed = 'reduced'
+async function play(config: ComputerConfig | null) {
+  menu.hidden = true
+  loading.hidden = false
+  match.inert = true
+  match.hidden = false
+  element('loadText').textContent = t.loading
+  element('retry').textContent = t.reload
   const audio = new Sound()
-  const view = new Renderer(canvas, game, audio)
-  if (import.meta.env.DEV || import.meta.env.MODE === 'validation') {
-    const review = scenario(new URLSearchParams(location.search).get('scenario') ?? '')
-    if (review) game.reset(review)
-  }
-  const ui = new HUD(game, view, audio)
-  const events = new AbortController()
-  const { signal } = events
-  const resize = new ResizeObserver(() => view.resize())
-  resize.observe(canvas)
-  controls(canvas, game, view, audio, signal)
-  let last = performance.now(),
-    recovering = false,
-    ready = false
-  const timeout = setTimeout(() => {
-    if (!ready) error(t.slow)
-  }, 20000)
-  let lostTimeout: ReturnType<typeof setTimeout>
-  view.engine.onContextLostObservable.add(() => {
-    recovering = true
-    view.combat.restore()
-    game.finish()
-    error(t.restoring)
-    lostTimeout = setTimeout(() => error(t.lost), 10000)
-  })
-  view.engine.onContextRestoredObservable.add(() => {
-    clearTimeout(lostTimeout)
-    view.resize()
-    recovering = false
-    loading.hidden = true
-  })
-  document.addEventListener(
-    'visibilitychange',
-    () => {
-      if (document.hidden && !ui.paused) game.finish()
-      last = performance.now()
-    },
-    { signal },
-  )
-
-  if (import.meta.env.MODE === 'validation') {
-    void Promise.all([
-      import('@babylonjs/core/Instrumentation/sceneInstrumentation'),
-      import('./view/import.ts'),
-    ]).then(([{ SceneInstrumentation }, { importModel }]) => {
-      const stats = new SceneInstrumentation(view.scene)
-      signal.addEventListener('abort', () => stats.dispose())
-      Object.assign(window, { arenaTest: { game, view, ui, stats, importModel, audio } })
-    })
-  }
-  view.engine.runRenderLoop(() => {
-    if (recovering) return
-    try {
-      const now = performance.now()
-      const ms = Math.min(now - last, 80)
-      last = now
-      if (ui.paused && ready) return
-      if (ready) {
-        // Keep the punch, reaction, sound and camera on the same capture clock.
-        const punch = game.phase === 'CAPTURE_ANIMATION' && view.director.combatStyle === 'fists'
-        game.tick(punch && game.speed !== 'reduced' ? ms * 1.15 : ms)
-      }
-      ui.update()
-      view.paint(game, ms)
-      if (!ready && view.scene.isReady()) {
-        ready = true
-        clearTimeout(timeout)
-        loading.hidden = true
-      }
-    } catch (e) {
-      if (game.action) {
-        // The planned result already exists. Recover a failed visual frame once,
-        // even when the failure occurred halfway through the camera move.
-        console.warn('Interrupted animation', e)
-        view.combat.restore()
-        game.finish()
-        return
-      }
-      view.engine.stopRenderLoop()
-      game.finish()
-      error(t.stopped, e)
-    }
-  })
-  window.addEventListener('pagehide', (e) => {
-    if (e.persisted) return
-    clearTimeout(timeout)
-    clearTimeout(lostTimeout)
-    events.abort()
-    resize.disconnect()
-    view.engine.stopRenderLoop()
+  try {
+    if (config) audio.unlock()
+    const session = await import('./session.ts')
+    await session.start(config, audio, showMenu, error)
+  } catch (e) {
     audio.dispose()
-    view.dispose()
-  })
+    error(t.failed, e)
+  }
 }
-void loadWarrior()
-  .then(start)
-  .catch((e) => error(t.failed, e))
+
+function select(group: HTMLElement, index: number) {
+  Array.from(group.children).forEach((button, i) =>
+    button.setAttribute('aria-pressed', String(i === index)),
+  )
+}
+
+function configure() {
+  level = 1
+  side = 'Amber'
+  select(levels, 0)
+  select(colors, 1)
+  modes.hidden = true
+  setup.hidden = false
+  menu.scrollTop = 0
+  element('level1').focus({ preventScroll: true })
+}
+
+function back() {
+  modes.hidden = false
+  setup.hidden = true
+  menu.scrollTop = 0
+  element('vsComputer').focus({ preventScroll: true })
+}
+
+function card(symbol: string, title: string) {
+  return `<span class="art"></span><span class="caption">
+    <span class="symbol">${icon(symbol)}</span>${title}${icon('chevrons')}</span>`
+}
+
+function showMenu() {
+  const returning = menu.hidden
+  match.hidden = true
+  menu.hidden = false
+  modes.hidden = false
+  setup.hidden = true
+  menu.scrollTop = 0
+  element('signature').textContent = t.credit
+  element('modeTitle').textContent = t.mode
+  element('twoPlayers').innerHTML = card('users', t.local)
+  element('vsComputer').innerHTML = card('cpu', t.versus)
+  element('setupTitle').textContent = t.versus
+  element('difficulty').textContent = t.difficulty
+  element('faction').textContent = t.faction
+  element('goesFirst').textContent = t.first
+  element('play').innerHTML = t.start + icon('chevrons')
+  element('back').innerHTML = icon('arrow') + t.back
+  levels.replaceChildren()
+  t.levels.forEach((title, i) => {
+    const button = document.createElement('button')
+    button.id = 'level' + (i + 1)
+    const bars = '<i></i>'.repeat(i + 1) + '<i class="empty"></i>'.repeat(4 - i)
+    button.innerHTML = `<b>${i + 1}</b>${title}<span aria-hidden="true">${bars}</span>`
+    button.onclick = () => {
+      level = (i + 1) as Level
+      select(levels, i)
+    }
+    levels.append(button)
+  })
+  for (const faction of ['Cyan', 'Amber'] as const) {
+    const blue = faction === 'Cyan'
+    const button = element(blue ? 'blue' : 'orange')
+    button.innerHTML = icon('helmet') + t.colors[faction] + icon('check')
+    button.onclick = () => {
+      side = faction
+      select(colors, blue ? 0 : 1)
+    }
+  }
+  if (returning) element('twoPlayers').focus({ preventScroll: true })
+}
+
+document
+  .querySelectorAll<HTMLElement>('[data-icon]')
+  .forEach((e) => e.insertAdjacentHTML('afterbegin', icon(e.dataset.icon!)))
+element('twoPlayers').onclick = () => play(null)
+element('vsComputer').onclick = configure
+element('play').onclick = () => play({ side, level })
+element('back').onclick = back
+element('retry').onclick = () => location.reload()
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !menu.hidden && !setup.hidden) back()
+})
+showMenu()

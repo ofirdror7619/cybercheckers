@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="steel">
+      <stop stop-color="#162630"/><stop offset="1" stop-color="#172332" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rail">
+      <stop stop-color="#10a0c9" stop-opacity=".2"/><stop offset=".55" stop-color="#52dffd"/>
+      <stop offset="1" stop-color="#19c6fd" stop-opacity=".1"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path stroke="#99e6ff" stroke-opacity=".05" d="M48 0H0v48"/>
+      <path stroke="#99e6ff" stroke-opacity=".12" d="M22 24h4m-2-2v4"/>
+    </pattern>
+    <pattern id="stripe" width="12" height="18" patternUnits="userSpaceOnUse">
+      <path d="M0 0v18" stroke="#7fcbef" stroke-width="8" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <path fill="url(#grid)" d="M0 0h800v1000H0z"/>
+  <path fill="url(#steel)" stroke="#709aae" stroke-opacity=".18" d="M0 510 256 58h240l36-58H0zm0 172 178 270h284l38 48H0z"/>
+  <path stroke="#060b11" stroke-width="26" d="M0 330 190 0M0 804l120 196"/>
+  <path stroke="url(#rail)" stroke-width="3" d="M0 330 190 0M0 804l120 196M310 58h120"/>
+  <path stroke="#90e5ff" stroke-opacity=".21" d="M0 386 218 0M0 782l134 218M0 569 276 84h231l26-38h250M0 640l192 290h289l28 34h269"/>
+  <path fill="url(#stripe)" transform="skewX(-30)" d="M301 101h114v14H301zM550 921h130v12H550z"/>
+  <path fill="#45eaff" d="M265 82h22v4h-22zm-82 846h22v4h-22z"/>
+</svg>

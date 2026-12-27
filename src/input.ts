@@ -35,7 +35,7 @@ export function controls(
       canvas.focus({ preventScroll: true })
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
       dragging = pointers.size > 1
-      valid = !game.locked
+      valid = !game.locked && !game.computerTurn
       startX = e.clientX
       startY = e.clientY
       canvas.setPointerCapture(e.pointerId)
@@ -50,6 +50,10 @@ export function controls(
       const x = e.clientX,
         y = e.clientY
       if (!pos) {
+        if (game.computerTurn) {
+          canvas.style.cursor = ''
+          return
+        }
         const i = view.pick(x, y, game)
         const allowed = game.choices.some((m) => m.to === i) || game.canPlay(i)
         canvas.style.cursor = allowed ? 'pointer' : ''
@@ -75,7 +79,7 @@ export function controls(
   canvas.addEventListener(
     'pointerup',
     (e) => {
-      if (!pointers.delete(e.pointerId) || dragging || !valid || game.locked) return
+      if (!pointers.delete(e.pointerId) || dragging || !valid || game.locked || game.computerTurn) return
       view.cursor()
       choose(view.pick(e.clientX, e.clientY, game))
     },
@@ -108,6 +112,7 @@ export function controls(
         if (view.rotated) view.home()
         return
       }
+      if (game.computerTurn) return
       if (e.key === 'Escape') {
         game.cancel()
         view.cursor()

@@ -1,4 +1,5 @@
-import { opening, legal, plan, type Action, type Position } from './rules.ts'
+import { opening, legal, plan, type Action, type Position, type Side } from './rules.ts'
+import { defaultRules, snapshotRules, type GameRules } from './config.ts'
 
 export type Phase =
   | 'READY'
@@ -20,7 +21,7 @@ const durations = {
 }
 
 export class Match {
-  private state: Position = opening()
+  private state: Position
   private pending: Action | null = null
   private stage: Phase = 'READY'
   private elapsed = 0
@@ -30,6 +31,15 @@ export class Match {
   revision = 0
   speed: Speed = 'cinematic'
   drawLimit = 0
+  computer: Side | null = null
+
+  constructor(rules: GameRules = defaultRules) {
+    this.state = opening(rules)
+  }
+
+  get computerTurn() {
+    return !this.state.result && this.state.side === this.computer
+  }
 
   get position() {
     return this.state
@@ -63,8 +73,10 @@ export class Match {
     return this.selected === null || this.locked ? [] : legal(this.state, this.selected)
   }
 
-  reset(position = opening()) {
-    this.state = position
+  reset(position = opening(this.state.rules)) {
+    // Deserialized review positions lose their frozen property descriptors.
+    const rules = snapshotRules(position.rules)
+    this.state = rules === position.rules ? position : { ...position, rules }
     this.pending = this.last = null
     this.settle()
   }
@@ -81,11 +93,11 @@ export class Match {
   }
 
   cancel() {
-    if (!this.locked && this.state.chain === null) this.settle()
+    if (!this.computerTurn && !this.locked && this.state.chain === null) this.settle()
   }
 
-  choose(square: number): boolean {
-    if (this.locked) return false
+  choose(square: number, actor: 'human' | 'computer' = 'human'): boolean {
+    if (this.locked || this.computerTurn !== (actor === 'computer')) return false
     if (this.selected !== null) {
       const action = plan(this.state, this.selected, square, this.drawLimit)
       if (action) {
