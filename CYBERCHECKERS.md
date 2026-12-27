@@ -2,16 +2,17 @@
 
 ## Configurable game rules
 
-In **הגדרות → חוקי המשחק**, show [two animated switches](evidence/rules/defaults.png). Each displays **כן** or **לא** and explains its saved setting. Both start at **כן**, preserving the original CYBERCHECKERS game.
+In **הגדרות → חוקי המשחק**, show [three animated switches](evidence/rules/defaults.png). Each displays **כן** or **לא** and explains its saved setting. All start at **כן**, preserving the original CYBERCHECKERS game.
 
 | Setting | Identifier | כן | לא |
 | --- | --- | --- | --- |
 | תנועה חופשית של מלכה | `allowFlyingQueen` | A queen can travel along a clear diagonal and capture from a distance. | A queen walks one diagonal square and can jump only an adjacent enemy. |
+| אכילה מרחוק במהלך קומבו של מלכה | `allowLongRangeQueenCombos` | A flying queen can capture from a distance on every jump. | After the first capture, each enemy must be diagonally adjacent. |
 | אכילה לאחור ברצף אכילות | `allowBackwardContinuationCapture` | A regular warrior can jump backward after its first capture in that turn. | Every regular warrior jump must be forward. |
 
-Both queen types can walk and capture in either direction, including backward on their first jump. Neither setting changes the model, crown, scale, capture landing, promotion test, combat style or animation.
+Both queen types can walk and capture in either direction, including backward on their first jump. The settings leave the model, crown, scale, capture landing, promotion test, combat style and animation unchanged.
 
-Save only the two flags under `cybercheckers.rules` in local storage. **שחזור ברירת המחדל** restores both to **כן** and leaves all other preferences intact. After an edit show **שינויים בחוקי המשחק ייכנסו לתוקף במשחק חדש.** A confirmed restart, play again or a new local or computer match takes the saved values. With storage unavailable, keep changes for the current page.
+Save the three flags under `cybercheckers.rules` in local storage. Missing flags default to **כן**. **שחזור ברירת המחדל** restores all three to **כן** and leaves all other preferences intact. After an edit show **שינויים בחוקי המשחק ייכנסו לתוקף במשחק חדש.** A confirmed restart, play again or a new local or computer match takes the saved values. With storage unavailable, keep changes for the current page.
 
 Freeze one [typed snapshot](src/game/config.ts) for the match. Carry it on every position, including intermediate jumps and worker requests. Movement, captures, indicators, burns, promotion, victory, search and evaluation use the same move generator. The worker restores the freeze after cloning. Each search owns its transposition table. **איך משחקים?** describes the active match in either language even when [different preferences are pending](evidence/rules/short-forward.png).
 
@@ -108,7 +109,7 @@ These rules take precedence over other checkers variants. Play on the 32 dark sq
 - With `allowFlyingQueen` enabled, walk forward or backward any distance along a clear diagonal. For a jump, the first occupied square in either direction must contain an enemy.
 - With it disabled, walk one square on a clear diagonal in either direction. A jump requires an adjacent enemy. Both kinds of queen can jump backward at any point in a turn.
 - Land **immediately behind that enemy** on an empty square. From A1 with an enemy on D4 and clear B2, C3 and E5, a flying queen can capture only onto E5. F6, G7 and H8 are illegal landings. A short-range queen can walk to B2 and cannot attack D4 from A1.
-- Apply the same range and landing rules after every jump. Never cross two warriors in one action.
+- After the first jump, only a flying queen with `allowLongRangeQueenCombos` enabled can cross empty squares before the next enemy. Otherwise, continue only over adjacent enemies. The same landing rule applies to every jump. Never cross two warriors in one action.
 
 ### Free choice and required continuation
 
@@ -158,7 +159,7 @@ Use explicit phases `READY`, `SELECTED`, `MOVE_ANIMATION`, `CAPTURE_ANIMATION`, 
 Target smooth 60 FPS at 1080p on RTX 4060 as a proposed benchmark, not a guaranteed result. Profile a full 24-warrior board with shadows and simultaneous effects. Reuse geometry/materials, share textures, pool particles, cap particle counts and pixel ratio, avoid per-frame allocations, dispose Babylon.js meshes, materials, textures, particle systems, animation groups, observers and scene/engine resources on teardown as appropriate. Use instancing where appropriate for static repeated geometry; do not compromise independent skeletal animation. Provide quality presets and reduced effects. Measure frame time, 1% lows, draw calls, triangles and memory where available; report actual environment and results. No fabricated measurements or reliance on empty scenes.
 
 ## Acceptance tests
-- Run `npm test` and `npm run test:rules` for all four switch combinations. Verify frozen snapshots, pending settings, both guides, restart, replay, persistence across browser launches, restoration, rendered indicators, burning, chains, promotion, victory and actual worker paths. See the [configuration checks](docs/rule-variants.md).
+- Run `npm test` and `npm run test:rules` for all eight switch combinations. Verify frozen snapshots, pending settings, both guides, restart, replay, persistence across browser launches, restoration, rendered indicators, burning, chains, promotion, victory and actual worker paths. See the [configuration checks](docs/rule-variants.md).
 - Initial setup, legal and illegal moves, occupied squares, board edges, turn alternation.
 - Single capture, multi-jump, promotion, queen movement, no-move and no-piece victory.
 - Cover forward-only starts, both directions in a chain, one-, two- and three-jump paths, distant queen attacks, occupied and off-board landings, intervening friends, and no skipping a second victim.

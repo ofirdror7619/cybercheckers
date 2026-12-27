@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { search } from '../src/ai/search.ts'
-import { evaluate, win } from '../src/ai/evaluation.ts'
+import { evaluate, weights, win } from '../src/ai/evaluation.ts'
 import { defaultRules, type GameRules } from '../src/game/config.ts'
 import { Match } from '../src/game/match.ts'
 import { coordinate, legal, opening, plan, turnStart, type Position } from '../src/game/rules.ts'
 import { turns } from '../src/game/turns.ts'
+import { readRules, saveRules } from '../src/rule-preferences.ts'
 import { boardAt, scenarios } from './scenarios.ts'
 
 const sq = (s: string) => 'ABCDEFGH'.indexOf(s[0]) + 8 * (8 - Number(s[1]))
@@ -20,8 +21,12 @@ function step(p: Position, from: string, to: string) {
   return action
 }
 
-test('default match uses the original flags, and caller edits cannot affect a snapshot', () => {
-  assert.deepEqual(defaultRules, { allowFlyingQueen: true, allowBackwardContinuationCapture: true })
+test('all rules default to on, and caller edits cannot affect a snapshot', () => {
+  assert.deepEqual(defaultRules, {
+    allowFlyingQueen: true,
+    allowLongRangeQueenCombos: true,
+    allowBackwardContinuationCapture: true,
+  })
   assert.deepEqual(new Match().position, opening(defaultRules))
   const input = { ...defaultRules }
   const game = new Match(input)
@@ -38,13 +43,36 @@ test('default match uses the original flags, and caller edits cannot affect a sn
   assert.deepEqual(game.position.rules, input)
 })
 
-for (const flying of [true, false])
+test('older saved preferences enable distant combos and round-trip either choice independently', (t) => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
+    else Reflect.deleteProperty(globalThis, 'localStorage')
+  })
+  const key = 'cybercheckers.rules'
+  const legacy = { allowFlyingQueen: false, allowBackwardContinuationCapture: false }
+  const storage = new Map([[key, JSON.stringify(legacy)]])
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: storage.get.bind(storage), setItem: storage.set.bind(storage) },
+  })
+  assert.deepEqual(readRules(), { ...legacy, allowLongRangeQueenCombos: true })
+  for (const allowLongRangeQueenCombos of [false, true]) {
+    const rules = { ...legacy, allowLongRangeQueenCombos }
+    saveRules(rules)
+    assert.deepEqual(JSON.parse(storage.get(key)!), rules)
+    assert.deepEqual(readRules(), rules)
+  }
+})
+
+for (const [flying, longCombos] of [[true, true], [true, false], [false, true], [false, false]])
   for (const backward of [true, false]) {
     const rules: GameRules = {
       allowFlyingQueen: flying,
+      allowLongRangeQueenCombos: longCombos,
       allowBackwardContinuationCapture: backward,
     }
-    const name = 'flying=' + flying + ', backward=' + backward + ' — '
+    const name = `flying=${flying}, long combos=${longCombos}, backward=${backward} — `
     const start = (p: Position) => turnStart(p.board, p.side, 1, 0, 0, rules)
 
     test(name + 'regular movement, first jump and forced continuation in both armies', () => {
@@ -89,7 +117,7 @@ for (const flying of [true, false])
       assert.deepEqual(options(next, 'E5'), ['G3'])
       assert.equal(step(next, 'E5', 'G3').next.result?.winner, 'Cyan')
       const longSecond = start(boardAt('Cyan', ['C3'], ['D4', 'G3'], ['C3']))
-      assert.equal(step(longSecond, 'C3', 'E5').next.chain, flying ? sq('E5') : null)
+      assert.equal(step(longSecond, 'C3', 'E5').next.chain, flying && longCombos ? sq('E5') : null)
     })
 
     test(name + 'burn targets, terminal scores, blockades and optional draws', () => {
@@ -151,6 +179,73 @@ for (const flying of [true, false])
       assert.deepEqual(material.path, (backward ? ['C5', 'E3', 'G5'] : ['C5', 'E3']).map(sq))
     })
   }
+
+for (const allowLongRangeQueenCombos of [true, false]) {
+  test(`human and Minimax finish the same queen turn with long combos=${allowLongRangeQueenCombos}`, () => {
+    const { board } = scenarios['king-chain']()
+    const rules = { ...defaultRules, allowLongRangeQueenCombos }
+    const position = turnStart(board, 'Cyan', 1, 0, 0, rules)
+    const game = new Match()
+    game.reset(position)
+    assert.deepEqual(position.threats, [sq('A1')])
+    assert.equal(step(position, 'A3', 'B4').burn, sq('A1'))
+    assert(game.choose(sq('A1')) && game.choose(sq('E5')))
+    game.finish()
+    assert.equal(game.position.board[sq('D4')], null)
+    const path = ['A1', 'E5']
+    if (allowLongRangeQueenCombos) {
+      assert.equal(game.phase, 'CHAIN_CAPTURE')
+      assert.deepEqual(game.choices, [{ from: sq('E5'), to: sq('H2'), victim: sq('G3') }])
+      assert(!game.choose(sq('A3')))
+      assert(game.choose(sq('H2')))
+      game.finish()
+      path.push('H2')
+    } else {
+      assert.equal(game.phase, 'READY')
+      assert.equal(game.selected, null)
+      assert(!game.choose(sq('H2')))
+    }
+    assert.equal(game.position.board[sq('G3')] === null, allowLongRangeQueenCombos)
+    assert.equal(game.position.side, 'Amber')
+    assert.equal(game.position.turn, 2)
+    const captures = [...turns(position)].filter((turn) => turn.captures)
+    assert.deepEqual(captures.map((turn) => turn.path), [path.map(sq)])
+    assert.deepEqual(captures[0].next, game.position)
+    const decision = search({ position, level: 3, drawLimit: 0 }, { random: () => 0.5, now: () => 0 })
+    assert.deepEqual(decision.path, path.map(sq))
+  })
+}
+
+test('only distant branches lose mobility and threat value, including after an adjacent jump', () => {
+  const { board } = boardAt('Cyan', ['A1'], ['D4', 'F4', 'C7'], ['A1'])
+  const afterFirst = (allowLongRangeQueenCombos: boolean) => {
+    const rules = { ...defaultRules, allowLongRangeQueenCombos }
+    return step(turnStart(board, 'Cyan', 1, 0, 0, rules), 'A1', 'E5').next
+  }
+  const on = afterFirst(true)
+  const off = afterFirst(false)
+  assert.deepEqual(options(on, 'E5'), ['B8', 'G3'])
+  assert.deepEqual(options(off, 'E5'), ['G3'])
+  assert.equal(plan(off, sq('E5'), sq('B8')), null)
+  assert.equal(evaluate(on) - evaluate(off), weights.mobility + weights.threat)
+  const third = step(on, 'E5', 'G3').next
+  assert.deepEqual(options(third, 'G3'), ['B8'])
+  assert.equal(step(third, 'G3', 'B8').next.result?.winner, 'Cyan')
+  const end = step(off, 'E5', 'G3').next
+  assert.equal(end.chain, null)
+  assert.equal(end.side, 'Amber')
+  assert.equal(end.board[sq('C7')]?.side, 'Amber')
+})
+
+test('a flying queen cannot cross a friendly piece or skip a blocked landing during a combo', () => {
+  for (const obstacle of ['E5', 'G7']) {
+    const start = boardAt('Cyan', ['A1', obstacle], ['C3', 'F6'], ['A1'])
+    const end = step(start, 'A1', 'D4').next
+    assert.equal(end.side, 'Amber')
+    assert.equal(end.chain, null)
+    assert.equal(end.board[sq('F6')]?.side, 'Amber')
+  }
+})
 
 test('evaluation uses the configured range even when the opposing queen is the only queen', () => {
   const p = boardAt('Amber', ['A1'], ['D4'], ['A1'])

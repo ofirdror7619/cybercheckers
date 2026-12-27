@@ -38,7 +38,7 @@ const settingsShot = async (name) => {
 }
 async function switches(page, rules, messages = he) {
   assert.equal(await page.innerText('#rulesTitle'), messages.rules.title)
-  assert.equal(await page.locator('#gameRules [role=switch]').count(), 2)
+  assert.equal(await page.locator('#gameRules [role=switch]').count(), ids.length)
   assert.equal(await page.locator('#gameRules input, #gameRules select').count(), 0)
   for (const id of ids) {
     const button = page.locator('#' + id)
@@ -70,6 +70,10 @@ async function guide(rules, messages = he) {
     assert(!text.includes(enabled ? alternate : normal))
   }
   assert(text.includes(h.kingChain))
+  assert.equal(
+    text.includes(messages.rules.allowLongRangeQueenCombos.off),
+    rules.allowFlyingQueen && !rules.allowLongRangeQueenCombos,
+  )
   assert.equal(
     await p.locator('#content li').count(),
     rules.allowBackwardContinuationCapture ? 3 : 0,
@@ -192,10 +196,7 @@ async function rendered() {
 }
 const squares = (numbers) => numbers.map(coordinate).sort()
 async function invertPreferences(rules) {
-  const next = {
-    allowFlyingQueen: !rules.allowFlyingQueen,
-    allowBackwardContinuationCapture: !rules.allowBackwardContinuationCapture,
-  }
+  const next = Object.fromEntries(ids.map((id) => [id, !rules[id]]))
   await p.click('#settings')
   for (const id of ids) await p.click('#' + id)
   await switches(p, next)
@@ -270,6 +271,26 @@ async function human(rules) {
     await wait('READY')
     assert.deepEqual((await rendered()).crowns, [])
   }
+  // Short-range queens start next to D4 so both types can reach the same branch.
+  await load(flying ? scenarios['king-chain']() : boardAt('Cyan', ['C3'], ['D4', 'G3'], ['C3']))
+  await click(flying ? 'A1' : 'C3')
+  await wait('SELECTED')
+  assert.deepEqual(squares((await rendered()).jumps), ['E5'])
+  await click('E5')
+  const continues = flying && rules.allowLongRangeQueenCombos
+  await wait(continues ? 'CHAIN_CAPTURE' : 'READY')
+  const combo = await rendered()
+  assert.deepEqual(squares(combo.jumps), continues ? ['H2'] : [])
+  assert.deepEqual(combo.steps, [])
+  assert.equal(combo.chain, continues ? sq('E5') : null)
+  assert.equal(combo.side, continues ? 'Cyan' : 'Amber')
+  await click('H2')
+  await wait('READY')
+  const after = await rendered()
+  assert.equal(after.side, 'Amber')
+  assert.deepEqual(squares(after.crowns), continues ? ['H2'] : ['E5'])
+  assert.equal(sq('G3') in after.bases, !continues)
+
   await load(boardAt('Cyan', ['C3'], ['D4', 'F4'], ['C3']))
   await click('C3')
   await click('E5')
@@ -286,7 +307,7 @@ async function human(rules) {
   await wait('READY')
   assert.deepEqual(await active(), pending)
   await invertPreferences(pending)
-  return { regular, unselected, queen, penalty, follow, crown, end }
+  return { regular, unselected, queen, penalty, follow, crown, combo, end }
 }
 
 async function workerRestart(rules) {
@@ -346,7 +367,7 @@ async function persistence() {
       await page.goto(root)
       await page.click('#twoPlayers')
       await ready(page)
-      const off = { allowFlyingQueen: false, allowBackwardContinuationCapture: false }
+      const off = Object.fromEntries(ids.map((id) => [id, false]))
       assert.deepEqual(await active(page), first ? defaultRules : off)
       await page.click('#settings')
       if (first) {
@@ -394,16 +415,21 @@ try {
     }
   })
   assert.deepEqual(await active(), defaultRules)
-  for (const [allowFlyingQueen, allowBackwardContinuationCapture] of [
-    [false, false],
-    [false, true],
-    [true, false],
-    [true, true],
+  for (const [allowFlyingQueen, allowBackwardContinuationCapture, allowLongRangeQueenCombos] of [
+    [false, false, true],
+    [false, false, false],
+    [false, true, false],
+    [false, true, true],
+    [true, false, true],
+    [true, false, false],
+    [true, true, false],
+    [true, true, true],
   ]) {
-    const rules = { allowFlyingQueen, allowBackwardContinuationCapture }
+    const rules = { allowFlyingQueen, allowBackwardContinuationCapture, allowLongRangeQueenCombos }
     const label =
       (allowFlyingQueen ? 'flying' : 'short') +
-      (allowBackwardContinuationCapture ? '-both' : '-forward')
+      (allowBackwardContinuationCapture ? '-both' : '-forward') +
+      (allowLongRangeQueenCombos ? '' : '-adjacent')
     await configure(rules, label)
     const frames = await human(rules)
     const queen = await computer(
@@ -412,6 +438,14 @@ try {
       '#blue',
       (allowFlyingQueen ? ['A1', 'E5'] : ['A1', 'B2']).map(sq),
     )
+    const combo = allowFlyingQueen
+      ? await computer(
+          rules,
+          'king-chain',
+          '#blue',
+          (allowLongRangeQueenCombos ? ['A1', 'E5', 'H2'] : ['A1', 'E5']).map(sq),
+        )
+      : null
     const chain = await computer(
       rules,
       'amber-chain',
@@ -424,12 +458,13 @@ try {
     assert.deepEqual(await active(), rules)
     assert.equal(await p.evaluate(() => arenaTest.game.computer), 'Amber')
     const restart = await workerRestart(rules)
-    report.combinations.push({ rules, frames, queen, chain, restart })
+    report.combinations.push({ rules, frames, queen, combo, chain, restart })
     console.log(
       'PASS',
       label,
       'human moves, effects, help, restart, worker paths',
       queen.searches,
+      combo?.searches,
       chain.searches,
     )
     await p.goto(root)

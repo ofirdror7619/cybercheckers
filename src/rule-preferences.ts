@@ -12,6 +12,7 @@ export function readRules(): GameRules {
       typeof stored[name] === 'boolean' ? stored[name] : defaultRules[name]
     return snapshotRules({
       allowFlyingQueen: flag('allowFlyingQueen'),
+      allowLongRangeQueenCombos: flag('allowLongRangeQueenCombos'),
       allowBackwardContinuationCapture: flag('allowBackwardContinuationCapture'),
     })
   } catch {

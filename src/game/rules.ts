@@ -43,7 +43,8 @@ function moves(board: Board, from: number, phase: MovePhase, rules: GameRules): 
   const forward = piece.side === 'Cyan' ? -1 : 1
   const bothWays =
     piece.king || (phase === 'continuation' && rules.allowBackwardContinuationCapture)
-  const flying = piece.king && rules.allowFlyingQueen
+  const canCrossEmptySquares =
+    piece.king && rules.allowFlyingQueen && (phase === 'initial' || rules.allowLongRangeQueenCombos)
   for (const dy of [-1, 1]) {
     if (!bothWays && dy !== forward) continue
     for (const dx of [-1, 1]) {
@@ -61,7 +62,7 @@ function moves(board: Board, from: number, phase: MovePhase, rules: GameRules): 
           break
         }
         if (phase === 'initial') out.push({ from, to: square, victim: null })
-        if (!flying) break
+        if (!canCrossEmptySquares) break
         x += dx
         y += dy
       }

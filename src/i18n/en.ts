@@ -102,6 +102,11 @@ export const en = {
       on: 'A queen can move several squares diagonally.',
       off: 'A queen can move one square diagonally.',
     },
+    allowLongRangeQueenCombos: {
+      title: 'Allow long-range captures during king combos',
+      on: 'A flying queen can capture from a distance on every jump.',
+      off: 'After the first jump of a turn, a queen can only capture an adjacent enemy.',
+    },
     allowBackwardContinuationCapture: {
       title: 'Backward jumps in a chain',
       on: 'A regular warrior can jump backward after its first capture.',

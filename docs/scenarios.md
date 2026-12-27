@@ -2,7 +2,7 @@
 
 Open a link with the local Vite development server running. If Vite printed another address, keep the query string and use that address. Choose **שני שחקנים** to play both sides, or **נגד המחשב** and assign the side you want the computer to play. Reload and choose a mode to repeat the position. The in-game restart button starts a normal 24-warrior game. Production ignores the scenario parameter.
 
-The examples below assume both switches in **חוקי המשחק** are enabled. Use **שחזור ברירת המחדל** and reopen a scenario to restore those rules. For the alternative outcomes see [the four combinations](rule-variants.md).
+The examples below assume all switches in **חוקי המשחק** are enabled. Use **שחזור ברירת המחדל** and reopen a scenario to restore those rules. For the alternative outcomes see [the rule combinations](rule-variants.md).
 
 Choose the first square, then each destination in order. During a chain the moving warrior stays selected. The numbers on the board run from 8 at the top to 1 at the bottom. Cyan moves up and Amber moves down.
 
@@ -22,7 +22,7 @@ Choose the first square, then each destination in order. During a chain the movi
 | --- | --- | --- |
 | [Open diagonals](http://localhost:5173/?scenario=king-travel) | D4 → H8 or D4 → A1 | All 13 reachable diagonal squares are marked. Both long moves work. |
 | [Distant capture](http://localhost:5173/?scenario=king-capture) | Select A1, try F6, G7 and H8, then choose E5 | The queen approaches D4, strikes there and lands on E5. The only quiet destinations are B2 and C3. |
-| [Distant continuation](http://localhost:5173/?scenario=king-chain) | A1 → E5 → H2 | The queen takes D4, changes direction and crosses F4 to take G3. A3 must wait. |
+| [Distant continuation](http://localhost:5173/?scenario=king-chain) | A1 → E5 → H2 | The queen takes D4, changes direction and crosses F4 to take G3. A3 must wait. Turn off **אכילה מרחוק במהלך קומבו של מלכה** and reopen the scenario. The first capture still works, then Amber plays with G3 intact. |
 | [Blocked diagonals](http://localhost:5173/?scenario=king-blocked) | Select D4 | A friendly warrior at F6 blocks the ray. The squares behind B6 and F2 are occupied. The queen has six walks and no jump. |
 | [Backward capture and burn](http://localhost:5173/?scenario=king-burn) | F6 → B2, then reload and try F6 → H8 | The first move captures C3. The second skips it and burns the queen on H8 before Amber can play. Moving A3 to B4 burns the queen on F6 instead. |
 

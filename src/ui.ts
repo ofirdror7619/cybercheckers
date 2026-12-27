@@ -30,9 +30,16 @@ function label(id: string, name: string, title = name) {
   e.title = title
 }
 
-function help({ allowFlyingQueen, allowBackwardContinuationCapture }: GameRules) {
+function help({
+  allowFlyingQueen,
+  allowLongRangeQueenCombos,
+  allowBackwardContinuationCapture,
+}: GameRules) {
   const h = t.help
   const variant = t.ruleHelp
+  const queenCapture = allowFlyingQueen
+    ? h.kingJump + (allowLongRangeQueenCombos ? '' : ' ' + t.rules.allowLongRangeQueenCombos.off)
+    : variant.shortCapture
   const promotion = allowBackwardContinuationCapture
     ? `<p>${h.promotion}</p><ul>${h.promotionCases.map((example) => `<li><p>${example}</p></li>`).join('')}</ul>`
     : `<p>${variant.forwardPromotion}</p>`
@@ -43,7 +50,7 @@ function help({ allowFlyingQueen, allowBackwardContinuationCapture }: GameRules)
     <h3 class="hot">${icon('flame')}${h.burnTitle}</h3><p>${h.burn}</p><p>${h.burnTarget}</p>
     <h3 id="promotionTitle">${icon('crown')}${h.promotionTitle}</h3>${promotion}
     <h3>${h.kingTitle}</h3><p>${allowFlyingQueen ? h.king : variant.shortQueen}</p>
-    <p>${allowFlyingQueen ? h.kingJump : variant.shortCapture}</p><p>${h.kingChain}</p>
+    <p>${queenCapture}</p><p>${h.kingChain}</p>
     <h3>${h.controlsTitle}</h3><p>${h.controls}</p><p>${h.keyboard}</p>
     <div class="actions"><button id="done" class="primary">${t.done}</button></div>`
 }

@@ -42,9 +42,13 @@ Choose **שני שחקנים** for pass-and-play or **נגד המחשב** for [c
 
 Restart keeps your mode, difficulty, computer color and current settings. Use **תפריט ראשי** to change opponents. Leaving an active match requires confirmation.
 
-Open **הגדרות → חוקי המשחק** to adjust [the two rules](evidence/rules/defaults.png). **תנועה חופשית של מלכה** lets queens move and capture from a distance. Turn it off for one-square moves and adjacent captures. **אכילה לאחור ברצף אכילות** lets regular warriors jump backward after their first capture. Turn it off for forward-only chains. Queens can always capture backward. Both switches default to **כן**.
+Open **הגדרות → חוקי המשחק** to adjust [the game rules](evidence/rules/defaults.png). All three switches default to **כן**.
 
-Changes apply on the next new game, including a confirmed restart or Play again. The guide keeps explaining the game in progress. **שחזור ברירת המחדל** restores the two original rules. [See all four combinations and the verification results](docs/rule-variants.md).
+- **תנועה חופשית של מלכה** lets queens move and capture from a distance. Turn it off for one-square moves and adjacent captures throughout the turn.
+- **אכילה מרחוק במהלך קומבו של מלכה** lets a flying queen capture from a distance on every jump. Turn it off to require an adjacent enemy after the first capture. Try [A1 → E5 → H2](http://localhost:5173/?scenario=king-chain) with each setting.
+- **אכילה לאחור ברצף אכילות** lets regular warriors jump backward after their first capture. Turn it off for forward-only chains. Queens can always capture backward.
+
+Changes apply on the next new game, including a confirmed restart or Play again. The guide keeps explaining the game in progress. **שחזור ברירת המחדל** restores all three defaults. [See the rule combinations and verification results](docs/rule-variants.md).
 
 **סגנון קרב** (Combat style) in Settings starts on **אגרופים** (Fists). Select **פטישים** (Hammers) to use the original hammer attacks. This choice applies to all warriors and queens and is saved in this browser when local storage is available. [Watch two punches with game sound](evidence/combat-styles/punch.mp4).
 
